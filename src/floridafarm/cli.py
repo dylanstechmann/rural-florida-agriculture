@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 from .config import load_scenario
-from .indoor import IndoorScenarioError, load_indoor_scenario, simulate_day
+from .indoor import (
+    RECOVERY_COUPLING_MODEL, IndoorScenarioError, load_indoor_scenario, simulate_day,
+)
 from .indoor_report import render_indoor_json, render_indoor_markdown
 from .report import render_report
 
@@ -42,16 +44,17 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.cmd == "simulate-day":
+        values = [args.config, args.json_out, args.markdown_out]
         if args.water_handoff_out is not None:
-            paths = [Path(value).resolve() for value in
-                     (args.config, args.json_out, args.markdown_out, args.water_handoff_out)]
-            if len(set(paths)) != len(paths) or any(
-                a.exists() and b.exists() and a.samefile(b)
-                for i, a in enumerate(paths) for b in paths[:i]
-            ):
-                parser.error("config and the three output files must have distinct paths")
-        indoor_cfg = load_indoor_scenario(args.config)
+            values.append(args.water_handoff_out)
+        paths = [Path(value).resolve() for value in values]
+        if len(set(paths)) != len(paths) or any(
+            a.exists() and b.exists() and a.samefile(b)
+            for i, a in enumerate(paths) for b in paths[:i]
+        ):
+            day.error("config and output files must have distinct paths")
         try:
+            indoor_cfg = load_indoor_scenario(args.config)
             result = simulate_day(indoor_cfg, makeup_outage=args.makeup_outage)
         except IndoorScenarioError as error:
             day.error(str(error))
@@ -65,6 +68,12 @@ def main(argv=None):
                 "report_sha256": hashlib.sha256(report_bytes).hexdigest(),
                 "reservoir_capacity_l": indoor_cfg["water"]["capacity_l"],
             }
+            if result["schema_version"] == 2:
+                handoff.update({
+                    "schema": "synthetic-farm-water-handoff/2",
+                    "recovery_power_load": indoor_cfg["water"]["recovery_power_load"],
+                    "coupling_model": RECOVERY_COUPLING_MODEL,
+                })
             args.water_handoff_out.write_bytes((json.dumps(handoff, indent=2) + "\n").encode("utf-8"))
         print("wrote", args.json_out, "and", args.markdown_out)
         return 0

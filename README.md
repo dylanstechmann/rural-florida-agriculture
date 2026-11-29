@@ -57,7 +57,9 @@ rural-florida-agriculture/
 ├── .gitignore
 ├── config/
 │   ├── scenario.json               # original labeled daily-model assumptions
-│   └── indoor-simulation.json      # separate synthetic interval fixture
+│   ├── indoor-simulation.json      # separate synthetic interval fixture
+│   ├── indoor-power-coupled-recovery.json # opt-in schema-v2 recovery coupling
+│   └── indoor-96.json              # 96 quarter-hour interval fixture
 ├── docs/
 │   ├── crop-system-matrix.md          # hand-written crop reasoning
 │   ├── water-energy-model.md          # model equations and regen instructions
@@ -119,6 +121,19 @@ separate trait-evidence layer rather than an environmental-control
 substitute. See `docs/indoor-simulation.md` for equations, validation and
 all unvalidated assumptions. Both indoor outputs are deterministic and
 pinned by `tests/test_indoor_report.py`.
+
+For an explicit, invented same-interval recovery/power assumption, use
+`config/indoor-power-coupled-recovery.json`. It emits schema v2 and scales
+scheduled recovery by the existing pump load's `served_kwh / requested_kwh`
+without adding energy or changing water-stock recurrence. Its
+`synthetic-farm-water-handoff/2` includes the report digest, reservoir
+capacity, load identity and coupling model. The current Habitat Resource
+Sandbox consumer accepts matching v1 or v2 report and handoff pairs, verifies
+the handoff's exact report SHA-256 against the report bytes, and rejects mixed
+schemas. Schema v2 remains opt-in and synthetic. This single-load gate is not
+an agronomic, sustainability or water-quality claim and does not model all
+water-power dependencies. See `docs/indoor-simulation.md` for the v2 command
+and exact metadata.
 
 `tests/test_indoor_blackout.py` also pins the studied schema-v1 blackout
 artifact: with grid and solar disabled and the battery at its reserve floor,

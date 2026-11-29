@@ -33,6 +33,26 @@ JSON report. Supply both files to the habitat water-budget comparison.
 The capacity matters when comparing a different makeup schedule because
 overflow can discard water before a later interval needs it.
 
+To prepare a fresh pair for Habitat Resource Sandbox's Earth, Moon and Mars
+site comparison, generate the report and its handoff in the same invocation.
+
+```sh
+exchange_dir=$(mktemp -d)
+PYTHONPATH=src python3 -B -m floridafarm simulate-day \
+  --config config/indoor-simulation.json \
+  --json-out "$exchange_dir/farm-day.json" \
+  --markdown-out "$exchange_dir/farm-day.md" \
+  --water-handoff-out "$exchange_dir/farm-water.json"
+```
+
+Pass the generated JSON files to `site_comparison.py` as `--farm-report`
+and `--farm-handoff`. Preserve their bytes when copying them between project
+containers. The handoff checks the JSON report's exact bytes, including
+line endings. The replay treats this modeled day as a repeatable farm
+withdrawal and recovery schedule. Habitat treatment supplies an alternative
+makeup stream to that farm, while internal farm recovery keeps its original
+schedule.
+
 Use `--makeup-outage 510 630` to interrupt scheduled makeup from 08:30 until
 10:30. The model prorates the configured hourly makeup rate by the minutes
 available in each interval. Internal farm recovery follows its own schedule.
@@ -61,6 +81,30 @@ its interruption, on every modeled day.
   Stocks, powers and rates cannot be negative. Battery efficiencies are in
   `(0, 1]`; charge bounds and list lengths are checked. Unknown keys are
   rejected instead of being silently interpreted.
+
+## 96-interval quarter-hour fixture
+
+`config/indoor-96.json` is a separate schema-v1 fixture that exercises the
+upper interval bound. It uses 96 quarter-hour intervals over the same invented
+day:
+
+- Lighting profiles, timer and continuous-load powers, schedule windows,
+  battery parameters and chemical inventory are reused unchanged from
+  `config/indoor-simulation.json`.
+- Each hourly solar power value is repeated across its four quarter-hour
+  sub-intervals, and the three-hour grid outage becomes 12 consecutive
+  quarter-hour intervals.
+- Per-hour water recovery and makeup rates are unchanged; the simulator
+  multiplies them by each interval's 0.25-hour duration.
+
+These are invented conventions, not measured solar, load or water data.
+Keeping power in kW and rates in L/h means per-interval energy and water are
+one quarter of the hourly fixture while nominal daily totals are unchanged
+before dispatch effects. Finer battery and shedding granularity can change the
+dispatch result. `tests/test_indoor_96_intervals.py` checks the 1-96 interval
+bound, the 96-interval boundaries and the exact-length interval series. The
+fixture is not a new pinned artifact and does not alter the committed
+24-interval JSON or Markdown.
 
 ## Lighting arithmetic
 
@@ -154,6 +198,58 @@ habitat importer interprets those 21 observations as power/water-coupling
 conflicts under its delayed, power-coupled consumer model. That consumer
 classification is verified by the external comparison reproducer, not by
 pretending the producer and consumer share a water model.
+
+## Opt-in schema-v2 power-coupled recovery
+
+`config/indoor-power-coupled-recovery.json` derives from the schema-v1 fixture
+but has distinct scenario version/source labels identifying its recovery
+coupling as an invented modeling assumption. Its optional water field is:
+
+```json
+"recovery_power_load": "continuous: pump skid (synthetic load)"
+```
+
+The value must be a nonempty string naming exactly one existing electrical
+load in the simulator's emitted load namespace. Each timer needs a unique name
+among timers, and each continuous load needs a unique name among continuous
+loads. The report uses these names to associate each energy total with its
+source and criticality. A timer and continuous load may share a plain name
+because their report identifiers include the load kind.
+
+Generate a separate artifact set with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B -m floridafarm simulate-day \
+  --config config/indoor-power-coupled-recovery.json \
+  --json-out farm-day-v2.json \
+  --markdown-out farm-day-v2.md \
+  --water-handoff-out farm-water-v2.json
+```
+
+For each interval, v2 computes `scheduled recovery x served_kwh /
+requested_kwh` using that load's same-interval energy. Positive scheduled
+recovery with zero requested energy is rejected instead of assigning a
+fraction. The existing pump load already contributes to requested, served and
+shed energy; no recovery energy is added. Withdrawal, stock, overflow,
+shortfall and reserve recurrence are unchanged except that actual recovery
+replaces scheduled recovery as the recovery input.
+
+Only the opted-in report uses `schema_version: 2`, top-level
+`water_power_coupling` metadata, and per-interval `water_recovery_coupling`
+records with scheduled litres, requested/served kWh and service fraction. Its
+handoff is `synthetic-farm-water-handoff/2` and adds `recovery_power_load` and
+`coupling_model` (`same-interval-recovery-service-fraction/1`) to the exact
+report SHA-256 and reservoir capacity. Without `recovery_power_load`, strict
+schema-v1 validation, output bytes and `synthetic-farm-water-handoff/1` remain
+unchanged.
+
+**The current Habitat Resource Sandbox consumer accepts matching schema-v1
+and schema-v2 report and handoff pairs.** It verifies the handoff's report
+SHA-256 against the exact report bytes and rejects mixed report/handoff
+schemas; the v2 path remains opt-in and synthetic. This remains synthetic
+bookkeeping with no agronomic, sustainability or water-quality claim. Gating
+recovery on one load's allocated service does not model every pump, treatment,
+storage, control or other water-power dependency.
 
 ## Chemical/nutrient inventory metadata
 

@@ -58,6 +58,29 @@ class IndoorSimulationTests(unittest.TestCase):
         self.assertEqual(basil["dli_mol_m2_day"], 180.0 * 13.0 * 3600.0 / 1_000_000.0)
         self.assertEqual(basil["requested_kwh"], 78.0)
 
+    def test_load_names_are_unique_within_a_kind(self):
+        for field in ("timers", "continuous_loads"):
+            for coupled in (False, True):
+                with self.subTest(field=field, coupled=coupled):
+                    cfg = self.cfg()
+                    if coupled:
+                        cfg["water"]["recovery_power_load"] = (
+                            "continuous: " + cfg["continuous_loads"][-1]["name"]
+                        )
+                    duplicate = dict(cfg[field][0], source_label="another synthetic source")
+                    cfg[field].append(duplicate)
+                    with self.assertRaisesRegex(IndoorScenarioError, "duplicate.*name"):
+                        simulate_day(cfg)
+
+    def test_timer_and_continuous_load_can_share_a_plain_name(self):
+        cfg = self.cfg()
+        label = cfg["timers"][0]["name"]
+        cfg["continuous_loads"][0]["name"] = label
+        totals = {row["name"]: row for row in simulate_day(cfg)["load_totals"]}
+        self.assertEqual(totals["timer: " + label]["requested_kwh"], 18.0)
+        self.assertEqual(totals["continuous: " + label]["requested_kwh"],
+                         24 * cfg["continuous_loads"][0]["power_kw"])
+
     def test_timer_gaps_overlaps_and_midnight_wrap(self):
         timer = self.result["timer_audits"][0]
         self.assertEqual(timer["active_hours"], 9.0)

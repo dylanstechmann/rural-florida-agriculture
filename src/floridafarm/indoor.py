@@ -14,6 +14,7 @@ MINUTES_PER_DAY = 24 * 60
 MAX_INTERVALS = 96
 ALLOWED_UNITS = ("kg", "g", "L", "mL")
 CRITICALITIES = ("critical", "noncritical")
+RECOVERY_COUPLING_MODEL = "same-interval-recovery-service-fraction/1"
 
 LIMITATIONS = [
     "NON-OPERATIONAL synthetic arithmetic; no actuator, hardware, network or real-time clock interface.",
@@ -192,6 +193,11 @@ def validate_indoor_scenario(cfg):
         _criticality(load, path)
         _string(load, "source_label", path)
 
+    for section in ("timers", "continuous_loads"):
+        names = [entry["name"] for entry in cfg[section]]
+        if len(set(names)) != len(names):
+            raise IndoorScenarioError(f"duplicate load name in {section}")
+
     _keys(cfg["grid"], ("available_by_interval",), "grid")
     _grid_series(cfg["grid"], count)
     _keys(cfg["solar"], ("power_kw_by_interval",), "solar")
@@ -220,10 +226,12 @@ def validate_indoor_scenario(cfg):
     _number(battery, "grid_recovery_power_kw", "battery", lo=0)
 
     water = cfg["water"]
-    water_fields = (
+    water_fields = [
         "capacity_l", "initial_stock_l", "reserve_l", "withdrawal_l_per_hour",
         "recovery_l_per_hour_by_interval", "makeup_l_per_hour_by_interval",
-    )
+    ]
+    if "recovery_power_load" in water:
+        water_fields.append("recovery_power_load")
     _keys(water, water_fields, "water")
     water_capacity = _number(water, "capacity_l", "water", lo=0, lo_open=True)
     _number(water, "initial_stock_l", "water", lo=0, hi=water_capacity)
@@ -231,6 +239,13 @@ def validate_indoor_scenario(cfg):
     _number(water, "withdrawal_l_per_hour", "water", lo=0)
     _series(water, "recovery_l_per_hour_by_interval", "water", count)
     _series(water, "makeup_l_per_hour_by_interval", "water", count)
+    if "recovery_power_load" in water:
+        recovery_power_load = _string(water, "recovery_power_load", "water")
+        load_names = [spec["name"] for spec in _load_specs(cfg)]
+        if load_names.count(recovery_power_load) != 1:
+            raise IndoorScenarioError(
+                "water.recovery_power_load must name exactly one existing electrical load"
+            )
 
     inventory = cfg["chemical_inventory"]
     if not isinstance(inventory, list):
@@ -410,6 +425,7 @@ def simulate_day(cfg, *, makeup_outage=None):
     specs = _load_specs(cfg)
     battery_cfg = cfg["battery"]
     water_cfg = cfg["water"]
+    recovery_power_load = water_cfg.get("recovery_power_load")
     charge = float(battery_cfg["initial_charge_kwh"])
     initial_charge = charge
     water_stock = float(water_cfg["initial_stock_l"])
@@ -541,7 +557,30 @@ def simulate_day(cfg, *, makeup_outage=None):
         )
         maximum_residual = max(maximum_residual, residual)
 
-        water_recovery = float(water_cfg["recovery_l_per_hour_by_interval"][index]) * duration_h
+        scheduled_water_recovery = (
+            float(water_cfg["recovery_l_per_hour_by_interval"][index]) * duration_h
+        )
+        water_recovery = scheduled_water_recovery
+        recovery_coupling = None
+        if recovery_power_load is not None:
+            recovery_load = next(row for row in rows if row["name"] == recovery_power_load)
+            recovery_requested = recovery_load["requested_kwh"]
+            recovery_served = recovery_load["served_kwh"]
+            if scheduled_water_recovery > 0 and recovery_requested == 0:
+                raise IndoorScenarioError(
+                    "positive scheduled water recovery requires nonzero "
+                    f"recovery load requested_kwh in interval {index}"
+                )
+            service_fraction = recovery_served / recovery_requested if recovery_requested else 0.0
+            water_recovery = scheduled_water_recovery * service_fraction
+            recovery_coupling = {
+                "model": RECOVERY_COUPLING_MODEL,
+                "recovery_power_load": recovery_power_load,
+                "scheduled_recovery_l": scheduled_water_recovery,
+                "requested_kwh": recovery_requested,
+                "served_kwh": recovery_served,
+                "service_fraction": service_fraction,
+            }
         outage_minutes = _active_minutes(outage_schedule, start, end)
         makeup_hours = (interval_minutes - outage_minutes) / 60.0
         water_makeup = float(water_cfg["makeup_l_per_hour_by_interval"][index]) * makeup_hours
@@ -587,6 +626,8 @@ def simulate_day(cfg, *, makeup_outage=None):
             "water_below_reserve": water_end < float(water_cfg["reserve_l"]),
             "loads": rows,
         }
+        if recovery_coupling is not None:
+            interval["water_recovery_coupling"] = recovery_coupling
         intervals.append(interval)
 
         local_totals = {
@@ -695,7 +736,7 @@ def simulate_day(cfg, *, makeup_outage=None):
         })
 
     result = {
-        "schema_version": 1,
+        "schema_version": 2 if recovery_power_load is not None else 1,
         "scenario": dict(cfg["scenario"]),
         "interval_count": count,
         "interval_minutes": interval_minutes,
@@ -712,6 +753,12 @@ def simulate_day(cfg, *, makeup_outage=None):
         "intervals": intervals,
         "limitations": list(LIMITATIONS),
     }
+    if recovery_power_load is not None:
+        result["water_power_coupling"] = {
+            "model": RECOVERY_COUPLING_MODEL,
+            "recovery_power_load": recovery_power_load,
+            "energy_accounting": "existing electrical load only; no additional recovery energy",
+        }
     if outage_schedule:
         result["scenario"]["source_label"] += (
             f". Scheduled makeup water interrupted from minute {makeup_outage[0]} "

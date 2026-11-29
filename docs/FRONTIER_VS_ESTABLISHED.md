@@ -56,3 +56,60 @@ update and record the applicable commit, fixture/schema versions, commands,
 source provenance and reviewer status. Keep a changed software result separate
 from a new physical or agronomic claim; new evidence must not be retroactively
 inferred from these synthetic observations.
+
+## Update — chain re-verification (2026-11-27, agent-run)
+
+Re-ran `floridarm simulate-day` — typo-safe: `floridafarm simulate-day` — with
+JSON, Markdown and water-handoff outputs: the producer report still hashes to
+the recorded `82981f9df5227450aa41d4b4620494564cc56c90f05fe6198d4ba0d3ffc78ba5`.
+The 52-test suite passed, and the habitat `farm_water.py` 30-day comparison
+reproduced the recorded magnitudes exactly (6,300 L scheduled makeup fully
+served; 4,650 L unmet without makeup from hour 42; 348 L reclaimed received
+with 4,302 L unmet from hour 44; 354 L produced, 6 L pending, 59 kWh
+treatment). No source change was needed; these remain synthetic bookkeeping
+results only.
+
+## Update — collision validation (2026-11-27, agent-run)
+
+Applied the prepared path-collision continuation and ran
+`PYTHONPATH=src python3 -B -m unittest discover -s tests -v`: **53/53 tests
+passed**. A fresh local scratch `simulate-day` run generated JSON, Markdown and
+water handoff without replacing committed artifacts. JSON and Markdown matched
+the pinned files byte-for-byte. Producer JSON SHA-256 remained
+`82981f9df5227450aa41d4b4620494564cc56c90f05fe6198d4ba0d3ffc78ba5`;
+Markdown SHA-256 was
+`a95851f641e136dda7fe61da6014e036e8f258c7dc9d4d78e88ddd0d932f99c3`, and
+water-handoff SHA-256 was
+`f2b3f72ea64d3858744acdb4a0a090c595e85525e6a08ff6e349aa6223608aea`.
+The handoff pinned the same producer digest and the configured 1000.0 L
+reservoir capacity.
+
+The locally recomputed complete-blackout artifact retained SHA-256
+`3996c10f0ccb3944bee2e6c53bdf84c8cc544d7f3d47d45dda654692e79bf3bf` and its
+established totals: 643.2 kWh requested and shed, 0 kWh served, with 360.0 kWh
+critical and 283.2 kWh noncritical shed. The independent water ledger retained
+480.0 L requested and served withdrawal, 315.0 L recovered and zero shortfall.
+No habitat consumer was run in this wave. These are software-only regression
+observations and do not upgrade any engineering or agronomic claim.
+
+## Update — opt-in producer schema v2 (2026-11-28, agent-run)
+
+Added an invented, explicitly labelled same-interval recovery/load service
+fraction in a separate fixture. Focused coupling, CLI and historical blackout
+checks passed **17/17**; full discovery passed **63/63** with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B`. Fresh v1 generation
+stayed byte-identical to the committed JSON and Markdown, with producer and
+blackout SHA-256 pins unchanged. Two fresh v2 generations were byte-identical;
+JSON SHA-256 was
+`8dacc6cab27189ecfac324c34d0cb638706b1752c35ca7e87acae60eff168685`,
+Markdown SHA-256 was
+`fe1004e7be8cdb398d504b4a30f9c2f7872140e20adb05a689fd891d75f24517`,
+and handoff SHA-256 was
+`cef23782e8d8de52ccba512461f8f303c11bfe676fe4eb0068c6881a4b26ad32`.
+
+These are deterministic software checks only. No habitat consumer was edited
+or run in this producer increment. The current habitat consumer tree accepts
+matching v1/v2 report and handoff pairs with exact-byte report SHA-256
+verification and rejects mixed schemas. The single-load recovery gate
+establishes no agronomic, sustainability or water-quality outcome and does not
+represent all water-power dependencies.
