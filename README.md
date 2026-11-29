@@ -1,5 +1,21 @@
 # Rural Florida high-tech agriculture concept
 
+The coincident recovery/outage fixture exercises how pump service changes
+the water balance during the same electrical outage.
+
+```sh
+PYTHONPATH=src python3 -m floridafarm simulate-day \
+  --config config/indoor-coincident-recovery-outage.json \
+  --json-out /tmp/coincident.json --markdown-out /tmp/coincident.md \
+  --water-handoff-out /tmp/coincident-water.json
+```
+
+Its three outage intervals serve 100%, 80% and 0% of the pump load.
+The invented 15 L/h recovery schedule loses 18 L, leading to 13 L of unmet
+withdrawal. The Markdown report shows scheduled and delivered recovery
+beside pump service. These agent-run fixture results can be consumed by
+Habitat Resource Sandbox through the existing v2 water handoff.
+
 Standalone scenario track: rural Florida, USA — flood-aware, storm-rated,
 solar-plus-storage controlled-environment agriculture for higher-value crops.
 
@@ -59,6 +75,9 @@ rural-florida-agriculture/
 │   ├── scenario.json               # original labeled daily-model assumptions
 │   ├── indoor-simulation.json      # separate synthetic interval fixture
 │   ├── indoor-power-coupled-recovery.json # opt-in schema-v2 recovery coupling
+│   ├── indoor-coincident-recovery-outage.json # pinned v2 coincident outage fixture
+│   ├── florida-elevated-humid-storm.json # synthetic elevated FL humid/storm/solar-surplus v2 fixture
+│   ├── yard-schedule-example.json  # synthetic BF-001 + pocket-pal multi-task yard schedule
 │   └── indoor-96.json              # 96 quarter-hour interval fixture
 ├── docs/
 │   ├── crop-system-matrix.md          # hand-written crop reasoning
@@ -171,3 +190,45 @@ This is concept visualization and placeholder arithmetic. Real deployment
 needs site selection, soil and water-table
 studies, wind and flood design to real codes, permits, water rights, market
 research, food-safety plans and local agronomy.
+
+
+### Above-ground yard energy
+
+The `yard-window` command uses the OCE BUNKER-01 manifest's BF-001 fleet
+identity for a synthetic tagged tote transfer in a dry yard. Supply the
+SHA-256 recorded by the producer and a placeholder constant task load.
+From the farm repository, read the JSON report on stdout with
+
+```sh
+PYTHONPATH=src python3 -m floridafarm yard-window --config config/indoor-simulation.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 e295a1fd6c7e1519a96bbef4bf86736b5f6d16b393f0f9151eaa8df93b44c736 \
+  --window 690 780 --task-power-kw 2
+```
+
+The window includes its start minute and ends before its end minute.
+The report credits only curtailed solar remaining after the farm's own
+dispatch, assuming that energy is spread evenly inside each farm interval.
+Unused energy in one interval cannot satisfy a later shortage. The default
+farm fixture has no curtailed solar and all 3 kWh of this invented task
+remain unserved. Its task load is independent of OCE's one-time construction
+assumptions. The farm report digest supports comparison with `simulate-day`.
+
+For a synthetic Florida-context elevated campus (no below-grade rooms) with
+midday curtailed solar surplus and a late-afternoon convective storm outage,
+use `config/florida-elevated-humid-storm.json` with `simulate-day` or the
+multi-task `yard-schedule` command (`schema: "synthetic-farm-yard-schedule/1"`):
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm yard-schedule \
+  --config config/florida-elevated-humid-storm.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --tasks config/yard-schedule-example.json
+```
+
+`yard-schedule` deducts credited energy from each interval's remaining curtailed
+solar budget so overlapping tasks cannot double-count surplus energy, flags
+same-zone and shared-charger overlaps, and remains strictly `simulation_only`
+with no physical operation authorization or measured field performance claims.
+See `docs/indoor-simulation.md` for details.

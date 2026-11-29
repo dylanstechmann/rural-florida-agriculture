@@ -264,6 +264,54 @@ These records are not nutrient recipes, application rates, compatibility
 instructions or crop-specific dosing recommendations. They do not model
 consumption or claim that reserve status is sufficient for any operation.
 
+## Rural Florida elevated humid/storm fixture and multi-task yard schedule
+
+`config/florida-elevated-humid-storm.json` is an additive, explicitly synthetic
+schema-v2 fixture for an above-ground elevated rural Florida protected-growing
+campus (no below-grade rooms; 1.2 m raised-floor placeholder). All rainwater
+makeup, recirculation/condensate recovery, critical dehumidification and
+pump-skid loads, solar generation, and afternoon convective storm outage values
+are invented software inputs—not measured site data, storm certification, or
+agronomic guidance.
+
+```sh
+exchange_dir=$(mktemp -d)
+PYTHONPATH=src python3 -B -m floridafarm simulate-day \
+  --config config/florida-elevated-humid-storm.json \
+  --json-out "$exchange_dir/fl-day.json" \
+  --markdown-out "$exchange_dir/fl-day.md" \
+  --water-handoff-out "$exchange_dir/fl-water.json"
+```
+
+In this synthetic 24-hour day, late-morning/midday solar produces 170.2 kWh of
+curtailed surplus across 09:00–14:00 (after serving farm loads and filling the
+battery), while a four-hour afternoon convective storm grid outage (15:00–19:00)
+sheds 26.5 kWh of critical load and 48.4 kWh of noncritical load, reduces pump
+service to 0.675 and 0.000 in hours 17–18, cuts 23.85 L of coupled water
+recovery, and leaves 7.85 L of unmet withdrawal.
+
+To rehearse multiple above-ground dry-yard equipment and humanoid tasks against
+otherwise curtailed solar without double-counting surplus energy, run
+`yard-schedule` with a pinned OCE component manifest and task list (such as
+`config/yard-schedule-example.json`):
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm yard-schedule \
+  --config config/florida-elevated-humid-storm.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --tasks config/yard-schedule-example.json
+```
+
+`yard-schedule` evaluates tasks in listed order, deducts each credited kWh from
+the remaining curtailed solar budget of its farm interval so overlapping tasks
+cannot claim the same surplus twice, checks `zone` and `charger_id` overlaps as
+scheduling conflicts, verifies the equipment manifest SHA-256 and any referenced
+`component_id`, and emits `synthetic-farm-yard-schedule/1` with
+`scope: "simulation_only"`, `below_grade_rooms: false`,
+`physical_operation_authorized: false`, and `measured_field_performance: false`.
+The existing single-task `yard-window` command remains unchanged.
+
 ## Exact exclusions and unvalidated assumptions
 
 - **NON-OPERATIONAL:** there is no actuator interface, device driver, network

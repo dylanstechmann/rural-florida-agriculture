@@ -11,6 +11,7 @@ from .indoor import (
 )
 from .indoor_report import render_indoor_json, render_indoor_markdown
 from .report import render_report
+from .yard import yard_schedule, yard_window
 
 
 def main(argv=None):
@@ -42,7 +43,43 @@ def main(argv=None):
     day.add_argument("--water-handoff-out", type=Path,
                      help="Write reservoir capacity and the exact JSON report digest for water-budget replay")
 
+    yard = sub.add_parser("yard-window", help="compare an above-ground mock tote transfer with curtailed farm solar")
+    yard.add_argument("--config", default="config/indoor-simulation.json")
+    yard.add_argument("--equipment-manifest", required=True, type=Path)
+    yard.add_argument("--expect-equipment-sha256", required=True)
+    yard.add_argument("--window", required=True, nargs=2, type=int, metavar=("START_MINUTE", "END_MINUTE"))
+    yard.add_argument("--task-power-kw", required=True, type=float,
+                      help="Invented constant task load for the window")
+
+    sched = sub.add_parser(
+        "yard-schedule",
+        help="evaluate multiple synthetic above-ground yard tasks without double-counting curtailed solar",
+    )
+    sched.add_argument("--config", default="config/florida-elevated-humid-storm.json")
+    sched.add_argument("--equipment-manifest", required=True, type=Path)
+    sched.add_argument("--expect-equipment-sha256", required=True)
+    sched.add_argument("--tasks", required=True, type=Path,
+                       help="JSON file containing a list of synthetic dry-yard tasks or an object with a 'tasks' list")
+
     args = parser.parse_args(argv)
+    if args.cmd == "yard-window":
+        try:
+            report = yard_window(args.config, args.equipment_manifest, args.expect_equipment_sha256,
+                                 *args.window, args.task_power_kw)
+        except (OSError, ValueError) as error:
+            yard.error(str(error))
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0
+
+    if args.cmd == "yard-schedule":
+        try:
+            report = yard_schedule(args.config, args.equipment_manifest,
+                                   args.expect_equipment_sha256, args.tasks)
+        except (OSError, ValueError) as error:
+            sched.error(str(error))
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0
+
     if args.cmd == "simulate-day":
         values = [args.config, args.json_out, args.markdown_out]
         if args.water_handoff_out is not None:

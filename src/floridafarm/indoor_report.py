@@ -172,7 +172,8 @@ def render_indoor_markdown(result):
         "outputs. Requested = served + shed, source-to-load energy = served energy, and "
         "solar = loads + battery + curtailment, within floating-point tolerance.",
         "",
-        "## 5. Independent water stock ledger",
+        "## 5. Power-coupled water stock ledger" if "water_power_coupling" in result
+        else "## 5. Independent water stock ledger",
         "",
         "This interval ledger is deliberately separate from the existing daily water balance; "
         "it does not duplicate its crop-area uptake model or claim hydraulic coupling. "
@@ -210,6 +211,31 @@ def render_indoor_markdown(result):
         "## 7. Exact scope and unvalidated assumptions",
         "",
     ])
+    if "water_power_coupling" in result:
+        coupling = result["water_power_coupling"]
+        water_section = lines.index("## 6. Chemical/nutrient inventory metadata only")
+        lines[water_section:water_section] = [
+            "### Recovery during electrical service losses",
+            "",
+            f"Recovery uses the existing load `{coupling['recovery_power_load']}`. "
+            "Scheduled recovery in each interval is multiplied by that load's served/requested "
+            "electrical energy fraction. Lost recovery is scheduled recovery minus recovered water. "
+            "The existing electrical load carries the recovery energy. The proportional relation "
+            "is an invented software assumption.",
+            "",
+            _table(
+                ["Interval", "Pump service fraction", "Scheduled recovery L", "Recovered L", "Lost recovery L"],
+                [[
+                    f"{_clock(row['start_minute'])}-{_clock(row['end_minute'])}",
+                    f"{row['water_recovery_coupling']['service_fraction']:.3f}",
+                    f"{row['water_recovery_coupling']['scheduled_recovery_l']:.3f}",
+                    f"{row['water_recovered_l']:.3f}",
+                    f"{row['water_recovery_coupling']['scheduled_recovery_l'] - row['water_recovered_l']:.3f}",
+                ] for row in result["intervals"]
+                 if row["water_recovery_coupling"]["scheduled_recovery_l"] > 0],
+            ),
+            "",
+        ]
     lines.extend(f"- {item}" for item in result["limitations"])
     lines.extend([
         "- Timer, PPFD, efficacy, power, outage, solar, battery, water and reserve values are invented "

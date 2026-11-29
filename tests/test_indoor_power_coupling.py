@@ -22,6 +22,27 @@ LOAD = "continuous: pump skid (synthetic load)"
 
 
 class IndoorPowerCouplingTests(unittest.TestCase):
+    def test_coincident_fixture_recovery_loss_reaches_water_shortfall(self):
+        from floridafarm.indoor_report import render_indoor_markdown
+        config = load_indoor_scenario(os.path.join(ROOT, "config", "indoor-coincident-recovery-outage.json"))
+        result = simulate_day(config)
+        outage = [row for row in result["intervals"] if not row["grid_available"]]
+        self.assertEqual([round(row["water_recovery_coupling"]["service_fraction"], 6)
+                          for row in outage], [1, 0.8, 0])
+        self.assertAlmostEqual(sum(row["water_recovery_coupling"]["scheduled_recovery_l"]
+                                   - row["water_recovered_l"] for row in outage), 18)
+        self.assertAlmostEqual(sum(row["water_shortfall_l"] for row in result["intervals"]), 13)
+        self.assert_water_conservation(result)
+        uncoupled = copy.deepcopy(config)
+        del uncoupled["water"]["recovery_power_load"]
+        reference = simulate_day(uncoupled)
+        self.assertEqual(reference["energy_summary"], result["energy_summary"])
+        self.assertEqual(sum(row["water_shortfall_l"] for row in reference["intervals"]), 0)
+        text = render_indoor_markdown(result)
+        self.assertIn("Power-coupled water stock ledger", text)
+        self.assertIn("Pump service fraction", text)
+        self.assertIn("| 0.800 | 15.000 | 12.000 | 3.000 |", text)
+
     @classmethod
     def setUpClass(cls):
         cls.base = load_indoor_scenario(BASE_PATH)

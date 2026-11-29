@@ -1,0 +1,39 @@
+{
+  "schema": "synthetic-farm-yard-tasks/1",
+  "description": "Synthetic above-ground dry-yard rehearsal schedule coordinating a BF-001 tracked loader staging task and a pocket-pal inert tote-handoff task against midday Florida solar surplus, plus an afternoon storm-window contrast task.",
+  "notes": "NON-OPERATIONAL placeholder tasks only. No real equipment control, physical authorization, or field capability claim; above-ground elevated campus with no below-grade rooms.",
+  "tasks": [
+    {
+      "task_id": "bf001-dry-yard-loader-staging",
+      "role_class": "tracked-concept",
+      "component_id": "BF-001",
+      "zone": "dry-yard-staging-pad-A",
+      "charger_id": "yard-charger-1",
+      "start_minute": 600,
+      "end_minute": 690,
+      "power_kw": 8.0,
+      "notes": "Synthetic BF-001 OCE-CTL-01 dry-yard staging and recharge window during midday solar surplus"
+    },
+    {
+      "task_id": "pocket-pal-inert-tote-handoff",
+      "role_class": "humanoid-concept",
+      "zone": "dry-yard-zone-C",
+      "charger_id": "yard-charger-2",
+      "start_minute": 660,
+      "end_minute": 750,
+      "power_kw": 2.0,
+      "notes": "Synthetic pocket-pal inert tagged tote-handoff rehearsal overlapping interval 11 without zone or charger conflict"
+    },
+    {
+      "task_id": "bf001-storm-standby-contrast",
+      "role_class": "tracked-concept",
+      "component_id": "BF-001",
+      "zone": "dry-yard-staging-pad-A",
+      "charger_id": "yard-charger-1",
+      "start_minute": 900,
+      "end_minute": 960,
+      "power_kw": 4.0,
+      "notes": "Synthetic convective-storm outage contrast window where curtailed solar is 0 kWh and load remains unserved"
+    }
+  ]
+}
