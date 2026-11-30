@@ -347,6 +347,33 @@ deferral ledger, and remains `scope: "simulation_only"` with
 `physical_operation_authorized: false`, `agronomic_claim_allowed: false`, and
 `measured_field_performance: false`.
 
+A day whose sequence entry declares no yard-task record (the `yard_tasks` key
+is absent or null) is reported with `yard_tasks_status: "missing"` instead of
+silently reading as zero work, and its totals are flagged: `totals` gains
+`yard_task_records_missing` (affected `day_index`/`label` entries) and
+`yard_totals_complete: false`. The numeric totals still sum only days with
+declared task records, so a missing day can never be mistaken for a measured
+zero. An explicit empty `yard_tasks` list stays a declared zero with no
+marker. The three-day example declares task records on every day, so its
+receipt bytes and SHA-256
+(`587c9cffaec1baf8a4bdc1f217e93bee49c5c05367055ec1f2c85a83e36bf4e5`) are
+unchanged; `tests/test_storm_sequence.py` pins that digest by regenerating the
+receipt with the byte-copied synthetic manifest in
+`tests/fixtures/component-manifest.json`.
+
+Add `--report-out FILE` to also write
+`synthetic-farm-storm-sequence-report/1`, a synthetic served-versus-deferred
+summary derived from the receipt. It keeps per-day battery/water carry,
+backlog opening/recredited/closing figures, role-level `requested_kwh`,
+`served_kwh`, `deferred_kwh` and `backlog_recredited_kwh` totals (served plus
+deferred equals requested), explicit units, the 1440-minute day time basis,
+the sequence and receipt input digests, and the missing-record markers. A
+missing day keeps `roles: null` and `newly_deferred_kwh: null` in the report
+and is listed under `totals.missing_task_record_days` with `complete: false`;
+its backlog re-credit still flows to the origin role. All of this remains
+bookkeeping: no task completion, equipment capability, physical operation or
+agronomic result is established.
+
 ## Exact exclusions and unvalidated assumptions
 
 - **NON-OPERATIONAL:** there is no actuator interface, device driver, network

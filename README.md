@@ -252,3 +252,13 @@ PYTHONPATH=src python3 -B -m floridafarm simulate-storm-days \
   --expect-equipment-sha256 <producer-sha256> \
   --json-out /tmp/storm-days.json
 ```
+
+A day whose sequence entry omits (or nulls) `yard_tasks` is marked
+`yard_tasks_status: "missing"` with `totals.yard_task_records_missing` and
+`yard_totals_complete: false`, so an absent task record can never read as zero
+served or deferred work; an explicit empty list stays a declared zero. Adding
+`--report-out /tmp/storm-days-report.json` writes a
+`synthetic-farm-storm-sequence-report/1` served-versus-deferred summary with
+role-level kWh totals, units, time basis and input provenance across
+consecutive days. The existing three-day example output remains byte-identical
+(receipt SHA-256 starts `587c9cff`).

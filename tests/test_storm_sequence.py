@@ -22,8 +22,11 @@ from floridafarm.indoor import (  # noqa: E402
 from floridafarm.storm_sequence import (  # noqa: E402
     MAX_SEQUENCE_DAYS,
     STORM_SEQUENCE_INPUT_SCHEMA,
+    STORM_SEQUENCE_REPORT_SCHEMA,
     STORM_SEQUENCE_SCHEMA,
     load_storm_sequence,
+    receipt_bytes,
+    render_storm_sequence_report,
     simulate_storm_days,
 )
 
@@ -33,6 +36,19 @@ PINNED_COINCIDENT_CONFIG = ROOT / "config/indoor-coincident-recovery-outage.json
 PINNED_COINCIDENT_SHA256 = "40db548f113be5fa877a52855e5f4f4ce1cb4fcff30887b3d917f56b93769d7c"
 PINNED_BASELINE_JSON_SHA256 = "82981f9df5227450aa41d4b4620494564cc56c90f05fe6198d4ba0d3ffc78ba5"
 PINNED_BLACKOUT_SHA256 = "3996c10f0ccb3944bee2e6c53bdf84c8cc544d7f3d47d45dda654692e79bf3bf"
+# Byte-for-byte copy of the synthetic BUNKER-01 component manifest used when
+# the archived three-day receipt was generated (see docs/indoor-simulation.md).
+FIXTURE_MANIFEST = ROOT / "tests/fixtures/component-manifest.json"
+PINNED_FIXTURE_MANIFEST_SHA256 = "e295a1fd6c7e1519a96bbef4bf86736b5f6d16b393f0f9151eaa8df93b44c736"
+PINNED_EXAMPLE_RECEIPT_SHA256 = "587c9cffaec1baf8a4bdc1f217e93bee49c5c05367055ec1f2c85a83e36bf4e5"
+
+
+def _write_sequence_variant(directory, name, mutate):
+    sequence = json.loads(SEQUENCE_EXAMPLE.read_text(encoding="utf-8"))
+    mutate(sequence)
+    path = Path(directory) / name
+    path.write_text(json.dumps(sequence), encoding="utf-8")
+    return path
 
 
 def _write_manifest(directory):
@@ -313,6 +329,244 @@ class StormSequenceFixtureTests(unittest.TestCase):
                 json.dumps(first, indent=2, allow_nan=False),
                 json.dumps(second, indent=2, allow_nan=False),
             )
+
+    def test_example_receipt_bytes_remain_pinned(self):
+        # The archived three-day receipt must stay byte-identical: the fixture
+        # manifest digest and the regenerated receipt SHA-256 are both pinned.
+        self.assertEqual(
+            hashlib.sha256(FIXTURE_MANIFEST.read_bytes()).hexdigest(),
+            PINNED_FIXTURE_MANIFEST_SHA256,
+        )
+        receipt = simulate_storm_days(
+            FLORIDA_CONFIG, SEQUENCE_EXAMPLE, FIXTURE_MANIFEST, PINNED_FIXTURE_MANIFEST_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(receipt_bytes(receipt)).hexdigest(),
+            PINNED_EXAMPLE_RECEIPT_SHA256,
+        )
+        # The complete example carries no missing-record markers at all.
+        for day in receipt["days"]:
+            self.assertNotIn("yard_tasks_status", day)
+        self.assertNotIn("yard_task_records_missing", receipt["totals"])
+        self.assertNotIn("yard_totals_complete", receipt["totals"])
+
+    def test_missing_task_record_is_marked_not_zero(self):
+        # A day whose sequence entry declares no yard-task record must carry an
+        # explicit missing marker; its absence must never read as zero work.
+        with tempfile.TemporaryDirectory() as td:
+            manifest, digest = _write_manifest(td)
+            path = _write_sequence_variant(td, "sequence-missing.json", lambda seq: seq["days"][1].pop("yard_tasks"))
+            receipt = simulate_storm_days(FLORIDA_CONFIG, path, manifest, digest)
+
+        days = receipt["days"]
+        self.assertEqual(days[1]["yard_tasks_status"], "missing")
+        self.assertEqual(days[1]["yard_tasks"], [])
+        self.assertNotIn("yard_tasks_status", days[0])
+        self.assertNotIn("yard_tasks_status", days[2])
+        totals = receipt["totals"]
+        self.assertEqual(
+            totals["yard_task_records_missing"],
+            [{"day_index": 2, "label": "storm-day-2"}],
+        )
+        self.assertIs(totals["yard_totals_complete"], False)
+        # Known-day sums exclude the missing day and are explicitly incomplete;
+        # they must not silently equal the complete example's totals.
+        self.assertAlmostEqual(totals["yard_requested_kwh"], 30.0, places=6)
+        self.assertAlmostEqual(totals["yard_credited_kwh"], 24.0, places=6)
+        self.assertAlmostEqual(totals["newly_deferred_kwh"], 6.0, places=6)
+
+    def test_declared_empty_and_null_task_records_stay_distinct(self):
+        # An explicit empty list is a declared zero (no marker); a null or
+        # absent list is missing (marker plus incomplete totals).
+        with tempfile.TemporaryDirectory() as td:
+            manifest, digest = _write_manifest(td)
+            empty_path = _write_sequence_variant(
+                td, "sequence-empty.json", lambda seq: seq["days"][1].update({"yard_tasks": []}),
+            )
+            empty_receipt = simulate_storm_days(FLORIDA_CONFIG, empty_path, manifest, digest)
+            null_path = _write_sequence_variant(
+                td, "sequence-null.json", lambda seq: seq["days"][1].update({"yard_tasks": None}),
+            )
+            null_receipt = simulate_storm_days(FLORIDA_CONFIG, null_path, manifest, digest)
+
+        empty_totals = empty_receipt["totals"]
+        self.assertNotIn("yard_tasks_status", empty_receipt["days"][1])
+        self.assertNotIn("yard_task_records_missing", empty_totals)
+        self.assertNotIn("yard_totals_complete", empty_totals)
+        self.assertEqual(empty_receipt["days"][1]["yard_tasks"], [])
+
+        self.assertEqual(null_receipt["days"][1]["yard_tasks_status"], "missing")
+        self.assertIs(null_receipt["totals"]["yard_totals_complete"], False)
+        # Both cases sum to the same known-day total, but only the missing case
+        # is flagged incomplete: the numeric total alone is never the signal.
+        self.assertAlmostEqual(
+            empty_totals["yard_requested_kwh"],
+            null_receipt["totals"]["yard_requested_kwh"],
+            places=6,
+        )
+
+    def test_carry_and_backlog_conservation_hold_across_missing_day(self):
+        # Battery/water carry and the FIFO backlog ledger stay consistent even
+        # when the middle day has no declared task record.
+        with tempfile.TemporaryDirectory() as td:
+            manifest, digest = _write_manifest(td)
+            path = _write_sequence_variant(td, "sequence-missing.json", lambda seq: seq["days"][1].pop("yard_tasks"))
+            receipt = simulate_storm_days(FLORIDA_CONFIG, path, manifest, digest)
+
+        days = receipt["days"]
+        self.assertEqual(days[0]["state_carry_in"], {"battery_charge_kwh": 80.5, "water_stock_l": 40.0})
+        for previous, current in zip(days, days[1:]):
+            self.assertEqual(current["state_carry_in"], previous["state_carry_out"])
+        self.assertEqual(days[0]["state_carry_out"]["water_stock_l"], 12.0)
+        self.assertEqual(days[1]["state_carry_out"]["water_stock_l"], 30.0)
+
+        self.assertAlmostEqual(days[0]["yard_tasks"][1]["unserved_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(days[0]["backlog"]["closing_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(days[1]["backlog"]["opening_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(days[1]["backlog"]["recredited_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(days[1]["backlog"]["closing_kwh"], 0.0, places=6)
+        self.assertAlmostEqual(days[2]["backlog"]["opening_kwh"], 0.0, places=6)
+        entry = days[1]["backlog"]["entries"][0]
+        self.assertEqual(entry["task_id"], "storm-day1-afternoon-contrast")
+        self.assertEqual(entry["origin_day_index"], 1)
+        self.assertAlmostEqual(entry["closing_owed_kwh"], 0.0, places=6)
+        for day in (days[0], days[2]):
+            backlog = day["backlog"]
+            self.assertAlmostEqual(
+                backlog["closing_kwh"],
+                backlog["opening_kwh"] - backlog["recredited_kwh"] + backlog["newly_deferred_kwh"],
+                places=6,
+            )
+        totals = receipt["totals"]
+        self.assertAlmostEqual(totals["backlog_recredited_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(totals["final_backlog_kwh"], 0.0, places=6)
+        self.assertAlmostEqual(totals["final_battery_charge_kwh"], 80.5, places=6)
+        self.assertAlmostEqual(totals["final_water_stock_l"], 30.0, places=6)
+
+    def test_summary_report_role_served_vs_deferred_totals(self):
+        receipt = simulate_storm_days(
+            FLORIDA_CONFIG, SEQUENCE_EXAMPLE, FIXTURE_MANIFEST, PINNED_FIXTURE_MANIFEST_SHA256,
+        )
+        report = render_storm_sequence_report(receipt)
+
+        self.assertEqual(report["schema"], STORM_SEQUENCE_REPORT_SCHEMA)
+        self.assertEqual(report["scope"], "simulation_only")
+        self.assertIs(report["below_grade_rooms"], False)
+        self.assertIs(report["physical_operation_authorized"], False)
+        self.assertIs(report["agronomic_claim_allowed"], False)
+        self.assertIs(report["measured_field_performance"], False)
+        self.assertEqual(
+            report["source_receipt"]["sha256"],
+            hashlib.sha256(receipt_bytes(receipt)).hexdigest(),
+        )
+        self.assertEqual(
+            report["sequence"]["input_sha256"],
+            hashlib.sha256(SEQUENCE_EXAMPLE.read_bytes()).hexdigest(),
+        )
+        self.assertEqual(report["sequence"]["labels"], ["storm-day-1", "storm-day-2", "storm-day-3"])
+        self.assertEqual(report["units"], {"energy": "kWh", "water": "L", "time": "minutes"})
+        self.assertIn("1440-minute", report["time_basis"])
+
+        roles = report["totals"]["roles"]
+        self.assertEqual(roles["tracked-concept"], {
+            "requested_kwh": 30.0, "served_kwh": 24.0,
+            "deferred_kwh": 6.0, "backlog_recredited_kwh": 6.0,
+        })
+        self.assertEqual(roles["humanoid-concept"], {
+            "requested_kwh": 3.0, "served_kwh": 3.0,
+            "deferred_kwh": 0.0, "backlog_recredited_kwh": 0.0,
+        })
+        for role in roles.values():
+            self.assertAlmostEqual(
+                role["served_kwh"] + role["deferred_kwh"], role["requested_kwh"], places=6,
+            )
+        totals = report["totals"]
+        self.assertIs(totals["complete"], True)
+        self.assertEqual(totals["missing_task_record_days"], [])
+        self.assertAlmostEqual(totals["requested_kwh"], 33.0, places=6)
+        self.assertAlmostEqual(totals["served_kwh"], 27.0, places=6)
+        self.assertAlmostEqual(totals["deferred_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(
+            totals["deferred_kwh"] - totals["backlog_recredited_kwh"],
+            totals["final_backlog_kwh"],
+            places=6,
+        )
+
+        day1, day2, day3 = report["days"]
+        self.assertEqual(day1["task_record_status"], "declared")
+        self.assertEqual(day1["roles"]["tracked-concept"]["requested_kwh"], 18.0)
+        self.assertEqual(day1["roles"]["tracked-concept"]["served_kwh"], 12.0)
+        self.assertEqual(day1["roles"]["tracked-concept"]["deferred_kwh"], 6.0)
+        self.assertEqual(day2["roles"]["humanoid-concept"]["served_kwh"], 3.0)
+        self.assertEqual(day2["roles"]["tracked-concept"]["backlog_recredited_kwh"], 6.0)
+        self.assertEqual(day3["roles"]["tracked-concept"]["served_kwh"], 12.0)
+        self.assertEqual(day1["state_carry_in"], {"battery_charge_kwh": 80.5, "water_stock_l": 40.0})
+        self.assertEqual(day3["state_carry_out"], {"battery_charge_kwh": 80.5, "water_stock_l": 30.0})
+
+    def test_summary_report_keeps_missing_day_missing(self):
+        with tempfile.TemporaryDirectory() as td:
+            manifest, digest = _write_manifest(td)
+            path = _write_sequence_variant(td, "sequence-missing.json", lambda seq: seq["days"][1].pop("yard_tasks"))
+            receipt = simulate_storm_days(FLORIDA_CONFIG, path, manifest, digest)
+        report = render_storm_sequence_report(receipt)
+
+        day2 = report["days"][1]
+        self.assertEqual(day2["task_record_status"], "missing")
+        self.assertIsNone(day2["roles"])
+        self.assertIsNone(day2["backlog"]["newly_deferred_kwh"])
+        self.assertAlmostEqual(day2["backlog"]["opening_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(day2["backlog"]["recredited_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(day2["backlog"]["closing_kwh"], 0.0, places=6)
+        totals = report["totals"]
+        self.assertIs(totals["complete"], False)
+        self.assertEqual(totals["days_with_task_records"], 2)
+        self.assertEqual(totals["days_missing_task_records"], 1)
+        self.assertEqual(totals["missing_task_record_days"], [{"day_index": 2, "label": "storm-day-2"}])
+        # Known-day served/deferred totals exclude the missing day explicitly.
+        self.assertAlmostEqual(totals["served_kwh"], 24.0, places=6)
+        self.assertAlmostEqual(totals["deferred_kwh"], 6.0, places=6)
+        self.assertAlmostEqual(totals["backlog_recredited_kwh"], 6.0, places=6)
+
+    def test_cli_report_out_links_to_receipt_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            manifest, digest = _write_manifest(td)
+            receipt_path = Path(td) / "storm.json"
+            report_path = Path(td) / "storm-report.json"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                rc = main([
+                    "simulate-storm-days",
+                    "--config", str(FLORIDA_CONFIG),
+                    "--sequence", str(SEQUENCE_EXAMPLE),
+                    "--equipment-manifest", str(manifest),
+                    "--expect-equipment-sha256", digest,
+                    "--json-out", str(receipt_path),
+                    "--report-out", str(report_path),
+                ])
+            self.assertEqual(rc, 0)
+            receipt_file = receipt_path.read_bytes()
+            self.assertEqual(receipt_file, stdout.getvalue().encode("utf-8"))
+            report = json.loads(report_path.read_bytes())
+            self.assertEqual(report["schema"], STORM_SEQUENCE_REPORT_SCHEMA)
+            self.assertEqual(
+                report["source_receipt"]["sha256"],
+                hashlib.sha256(receipt_file).hexdigest(),
+            )
+
+            # Colliding receipt and report paths fail closed before writing.
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as error:
+                main([
+                    "simulate-storm-days",
+                    "--config", str(FLORIDA_CONFIG),
+                    "--sequence", str(SEQUENCE_EXAMPLE),
+                    "--equipment-manifest", str(manifest),
+                    "--expect-equipment-sha256", digest,
+                    "--json-out", str(receipt_path),
+                    "--report-out", str(receipt_path),
+                ])
+            self.assertEqual(error.exception.code, 2)
+            self.assertIn("distinct paths", stderr.getvalue())
 
 
 if __name__ == "__main__":
