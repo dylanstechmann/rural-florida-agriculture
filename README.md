@@ -78,6 +78,7 @@ rural-florida-agriculture/
 │   ├── indoor-coincident-recovery-outage.json # pinned v2 coincident outage fixture
 │   ├── florida-elevated-humid-storm.json # synthetic elevated FL humid/storm/solar-surplus v2 fixture
 │   ├── yard-schedule-example.json  # synthetic BF-001 + pocket-pal multi-task yard schedule
+│   ├── storm-sequence-example.json # synthetic three-day consecutive-storm sequence with deferred yard backlog
 │   └── indoor-96.json              # 96 quarter-hour interval fixture
 ├── docs/
 │   ├── crop-system-matrix.md          # hand-written crop reasoning
@@ -232,3 +233,22 @@ solar budget so overlapping tasks cannot double-count surplus energy, flags
 same-zone and shared-charger overlaps, and remains strictly `simulation_only`
 with no physical operation authorization or measured field performance claims.
 See `docs/indoor-simulation.md` for details.
+
+For a multi-day consecutive-storm rehearsal, `simulate-storm-days` repeats the
+bounded `simulate_day` simulation over a per-day sequence
+(`config/storm-sequence-example.json`, schema
+`synthetic-farm-storm-sequence-input/1`), deep-copying the base scenario each
+day and carrying the previous day's final battery charge and water stock
+forward. Unserved yard-task energy on a storm day rolls into a FIFO backlog
+that later days re-attempt from any remaining curtailed solar. The receipt
+(schema `synthetic-farm-storm-sequence/1`) stays `simulation_only` with
+`physical_operation_authorized: false` and `agronomic_claim_allowed: false`:
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm simulate-storm-days \
+  --config config/florida-elevated-humid-storm.json \
+  --sequence config/storm-sequence-example.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --json-out /tmp/storm-days.json
+```

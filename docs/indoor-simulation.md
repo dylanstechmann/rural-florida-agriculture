@@ -312,6 +312,41 @@ scheduling conflicts, verifies the equipment manifest SHA-256 and any referenced
 `physical_operation_authorized: false`, and `measured_field_performance: false`.
 The existing single-task `yard-window` command remains unchanged.
 
+## Consecutive-storm day sequence (`simulate-storm-days`)
+
+`simulate-storm-days` repeats the bounded `simulate_day` simulation over a
+sequence of consecutive synthetic storm days. The sequence document
+(`config/storm-sequence-example.json`, schema
+`synthetic-farm-storm-sequence-input/1`) lists per-day entries with an optional
+`makeup_outage` window, optional full-length `grid_available_by_interval` and
+`solar_power_kw_by_interval` overrides, and an optional `yard_tasks` list in the
+yard-schedule task shape (task IDs unique across the sequence):
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm simulate-storm-days \
+  --config config/florida-elevated-humid-storm.json \
+  --sequence config/storm-sequence-example.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --json-out /tmp/storm-days.json
+```
+
+Each day deep-copies the base scenario and injects the previous day's final
+battery charge and water stock as `battery.initial_charge_kwh` and
+`water.initial_stock_l`; the base config bytes and `simulate_day` defaults are
+never modified. The day's own yard tasks are evaluated first with the
+yard-schedule interval math, then unserved task kWh rolls into a FIFO backlog
+re-attempted on later days from any remaining interval surplus. In the example
+sequence the day-1 14:00-15:00 contrast task defers 6.0 kWh, and the day-2
+extended outage (12:00-19:00) both sheds more noncritical load and re-credits
+that backlog from its midday surplus; the three-hour evening makeup-water
+interruption drops the carried water stock from 40 L to 12 L and raises
+subsequent-day shortfalls. The receipt (`synthetic-farm-storm-sequence/1`)
+records per-day carry state, energy/water summaries, yard tasks, and the
+deferral ledger, and remains `scope: "simulation_only"` with
+`physical_operation_authorized: false`, `agronomic_claim_allowed: false`, and
+`measured_field_performance: false`.
+
 ## Exact exclusions and unvalidated assumptions
 
 - **NON-OPERATIONAL:** there is no actuator interface, device driver, network

@@ -11,6 +11,7 @@ from .indoor import (
 )
 from .indoor_report import render_indoor_json, render_indoor_markdown
 from .report import render_report
+from .storm_sequence import simulate_storm_days
 from .yard import yard_schedule, yard_window
 
 
@@ -61,6 +62,17 @@ def main(argv=None):
     sched.add_argument("--tasks", required=True, type=Path,
                        help="JSON file containing a list of synthetic dry-yard tasks or an object with a 'tasks' list")
 
+    storm = sub.add_parser(
+        "simulate-storm-days",
+        help="run a consecutive-storm day sequence with carried battery/water state and a deferred yard backlog",
+    )
+    storm.add_argument("--config", default="config/florida-elevated-humid-storm.json")
+    storm.add_argument("--sequence", default="config/storm-sequence-example.json",
+                       help="synthetic-farm-storm-sequence-input/1 document with per-day overrides and yard tasks")
+    storm.add_argument("--equipment-manifest", required=True, type=Path)
+    storm.add_argument("--expect-equipment-sha256", required=True)
+    storm.add_argument("--json-out", required=True, type=Path)
+
     args = parser.parse_args(argv)
     if args.cmd == "yard-window":
         try:
@@ -78,6 +90,21 @@ def main(argv=None):
         except (OSError, ValueError) as error:
             sched.error(str(error))
         print(json.dumps(report, indent=2, allow_nan=False))
+        return 0
+
+    if args.cmd == "simulate-storm-days":
+        paths = [Path(args.config).resolve(), Path(args.sequence).resolve(),
+                 Path(args.equipment_manifest).resolve(), Path(args.json_out).resolve()]
+        if len(set(paths)) != len(paths):
+            storm.error("config, sequence, manifest and output files must have distinct paths")
+        try:
+            report = simulate_storm_days(args.config, args.sequence,
+                                         args.equipment_manifest, args.expect_equipment_sha256)
+        except (OSError, ValueError) as error:
+            storm.error(str(error))
+        payload = json.dumps(report, indent=2, allow_nan=False) + "\n"
+        Path(args.json_out).write_bytes(payload.encode("utf-8"))
+        print(payload, end="")
         return 0
 
     if args.cmd == "simulate-day":

@@ -1,0 +1,95 @@
+{
+  "schema": "synthetic-farm-storm-sequence-input/1",
+  "description": "Synthetic three-day consecutive-storm sequence for the elevated rural Florida fixture: per-day grid/solar overrides, optional makeup-water outage windows, and dry-yard task lists with a deferred-backlog ledger.",
+  "notes": "NON-OPERATIONAL placeholder days only. Day 1 uses the base storm scenario plus a three-hour evening makeup-water interruption; day 2 extends the convective grid outage across 12:00-19:00 with a full-length grid override; day 3 returns to the base storm day. No real equipment control, physical authorization, or agronomic claim.",
+  "days": [
+    {
+      "label": "storm-day-1",
+      "makeup_outage": [
+        1140,
+        1320
+      ],
+      "yard_tasks": [
+        {
+          "task_id": "storm-day1-loader-staging",
+          "role_class": "tracked-concept",
+          "component_id": "BF-001",
+          "zone": "dry-yard-staging-pad-A",
+          "charger_id": "yard-charger-1",
+          "start_minute": 600,
+          "end_minute": 690,
+          "power_kw": 8.0,
+          "notes": "Synthetic BF-001 midday staging during the day-1 solar surplus"
+        },
+        {
+          "task_id": "storm-day1-afternoon-contrast",
+          "role_class": "tracked-concept",
+          "component_id": "BF-001",
+          "zone": "dry-yard-staging-pad-B",
+          "charger_id": "yard-charger-2",
+          "start_minute": 840,
+          "end_minute": 900,
+          "power_kw": 6.0,
+          "notes": "Synthetic 14:00-15:00 contrast task with zero curtailed solar on day 1; deferred into the day-2 backlog"
+        }
+      ]
+    },
+    {
+      "label": "storm-day-2",
+      "grid_available_by_interval": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "yard_tasks": [
+        {
+          "task_id": "storm-day2-tote-handoff",
+          "role_class": "humanoid-concept",
+          "zone": "dry-yard-zone-C",
+          "charger_id": "yard-charger-3",
+          "start_minute": 660,
+          "end_minute": 750,
+          "power_kw": 2.0,
+          "notes": "Synthetic pocket-pal inert tote-handoff rehearsal during the extended storm midday surplus"
+        }
+      ]
+    },
+    {
+      "label": "storm-day-3",
+      "yard_tasks": [
+        {
+          "task_id": "storm-day3-loader-recovery-staging",
+          "role_class": "tracked-concept",
+          "component_id": "BF-001",
+          "zone": "dry-yard-staging-pad-A",
+          "charger_id": "yard-charger-1",
+          "start_minute": 600,
+          "end_minute": 690,
+          "power_kw": 8.0,
+          "notes": "Synthetic BF-001 recovery-day staging with an empty opening backlog"
+        }
+      ]
+    }
+  ]
+}
