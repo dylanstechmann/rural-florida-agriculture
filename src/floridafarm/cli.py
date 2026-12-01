@@ -23,6 +23,10 @@ from .settlement import (
     emit_settlement_contribution,
     sha256_bytes,
 )
+from .settlement_multisite import (
+    DEFAULT_SCENARIO_V2_PATH,
+    emit_settlement_multisite_contribution,
+)
 from .storm_sequence import (
     receipt_bytes, render_storm_sequence_report, simulate_storm_days,
 )
@@ -122,7 +126,53 @@ def main(argv=None):
     settle.add_argument("--rollup-out", type=Path, default=None,
                         help="Optional output path for the farm daily settlement rollup JSON")
 
+    settle2 = sub.add_parser(
+        "emit-settlement-002",
+        help="compute 7-site farm profiles and opt-in caloric sensitivity and emit settlement-contribution/2 JSON",
+    )
+    settle2.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V2_PATH,
+                         help="Path to vendored settlement-scenario/2 JSON file")
+    settle2.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the v2 scenario file")
+    settle2.add_argument("--campus-config", type=Path, default=DEFAULT_CAMPUS_CONFIG_PATH)
+    settle2.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH)
+    settle2.add_argument("--machinery-schedule", type=Path, default=DEFAULT_MACHINERY_SCHEDULE_PATH)
+    settle2.add_argument("--yard-tasks", type=Path, default=DEFAULT_YARD_TASKS_PATH)
+    settle2.add_argument("--equipment-manifest", type=Path, default=DEFAULT_EQUIPMENT_MANIFEST_PATH)
+    settle2.add_argument("--expect-equipment-sha256", default=PINNED_EQUIPMENT_MANIFEST_SHA256)
+    settle2.add_argument("--out", required=True, type=Path,
+                         help="Output path for canonical settlement-contribution/2 JSON")
+    settle2.add_argument("--caloric-out", type=Path, default=None,
+                         help="Optional output path for canonical synthetic-farm-caloric-sensitivity/1 JSON")
+    settle2.add_argument("--rollup-out", type=Path, default=None,
+                         help="Optional output path for the farm daily settlement rollup JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-settlement-002":
+        try:
+            contrib_payload, caloric_payload, _, _, _ = emit_settlement_multisite_contribution(
+                args.out,
+                caloric_out_path=args.caloric_out,
+                rollup_out_path=args.rollup_out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                campus_config_path=args.campus_config,
+                indoor_config_path=args.indoor_config,
+                machinery_schedule_path=args.machinery_schedule,
+                yard_tasks_path=args.yard_tasks,
+                equipment_manifest_path=args.equipment_manifest,
+                expected_equipment_sha256=args.expect_equipment_sha256,
+            )
+        except (OSError, ValueError) as error:
+            settle2.error(str(error))
+        print(
+            f"wrote {args.out} ({len(contrib_payload)} bytes, sha256={sha256_bytes(contrib_payload)})"
+        )
+        if args.caloric_out is not None:
+            print(
+                f"wrote {args.caloric_out} ({len(caloric_payload)} bytes, sha256={sha256_bytes(caloric_payload)})"
+            )
+        return 0
     if args.cmd == "emit-settlement":
         try:
             payload, _, _ = emit_settlement_contribution(

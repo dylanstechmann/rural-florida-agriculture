@@ -92,10 +92,15 @@ rural-florida-agriculture/
 │   ├── indoor-simulation-report.md    # GENERATED indoor Markdown (tests pin it)
 │   ├── plant-trait-evidence-linkage.md # link-only map to sibling plant trait-evidence records
 │   ├── settlement-001.md              # synthetic settlement-001 farm rollup and provenance notes
+│   ├── settlement-002.md              # synthetic settlement-002 7-site profile and caloric sensitivity notes
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
 ├── examples/settlement-001/
 │   ├── scenario.json                  # vendored canonical settlement-scenario/1 contract
 │   └── contribution.json              # GENERATED farm settlement-contribution/1 JSON (tests pin it)
+├── examples/settlement-002/
+│   ├── scenario.json                  # vendored canonical settlement-scenario/2 contract
+│   ├── caloric-sensitivity.json       # GENERATED opt-in low/ref/high kcal sensitivity JSON (tests pin it)
+│   └── contribution.json              # GENERATED 7-site farm settlement-contribution/2 JSON (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
 └── viz/
@@ -328,3 +333,24 @@ See `docs/settlement-001.md` for the resource breakdown (4 `derived`, 0
 links, open gates (`BG-001..015` UNRESOLVED, `sustainability: not_assessed`),
 and pinned SHA-256 digests. All outputs remain agent-run synthetic prototypes
 with no agronomic, physical, construction, or habitation readiness claims.
+
+### Settlement-002 multi-site contribution (`emit-settlement-002`)
+
+`src/floridafarm/settlement_multisite.py` extends the deterministic farm rollup
+across all 7 modeled sites in `examples/settlement-002/scenario.json`
+(`earth-subsurface`, `earth-underwater`, `mars-subsurface`, `moon-subsurface`,
+`orbital-station`, `satellite-platform`, `sky-island`; `deep-space-ship`
+deferred) and adds an opt-in low/reference/high caloric-band sensitivity table
+(`examples/settlement-002/caloric-sensitivity.json`) emitted strictly as
+`declared_assumption` while keeping `examples/settlement-001/*` unchanged:
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm emit-settlement-002 \
+  --out examples/settlement-002/contribution.json \
+  --caloric-out examples/settlement-002/caloric-sensitivity.json
+```
+
+See `docs/settlement-002.md` for the 7-site scaling table, USDA-FoodData-Central-style
+placeholder caloric sensitivity bands, cross-zone services (including planned
+`fabrication_bay_time`), open gates (`BG-001..015` UNRESOLVED,
+`sustainability: not_assessed`), and pinned SHA-256 digests.

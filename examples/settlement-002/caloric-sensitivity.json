@@ -1,0 +1,405 @@
+{
+  "aggregates": {
+    "enclosed_indoor_5_crops": {
+      "annual_fresh_kg": 19048.0,
+      "crop_count": 5,
+      "daily_edible_kg": 46.283836,
+      "daily_fresh_kg": 52.186301,
+      "daily_kcal_band": {
+        "high": 14198.860274,
+        "low": 9480.854795,
+        "reference": 11417.293151
+      },
+      "excluded_crops": [
+        "oranges (citrus)"
+      ],
+      "fraction_of_24_resident_reference_demand": {
+        "high": 0.268918,
+        "low": 0.179562,
+        "reference": 0.216237
+      }
+    },
+    "full_campus_6_crops": {
+      "annual_fresh_kg": 19948.0,
+      "crop_count": 6,
+      "daily_edible_kg": 48.083836,
+      "daily_fresh_kg": 54.652055,
+      "daily_kcal_band": {
+        "high": 15152.860274,
+        "low": 10236.854795,
+        "reference": 12263.293151
+      },
+      "fraction_of_24_resident_reference_demand": {
+        "high": 0.286986,
+        "low": 0.19388,
+        "reference": 0.232259
+      }
+    }
+  },
+  "agronomic_claim_allowed": false,
+  "crops": [
+    {
+      "annual_fresh_kg": 6400.0,
+      "area_m2": 200.0,
+      "cycles_per_year": 20.0,
+      "daily_fresh_kg": 17.534247,
+      "daily_kcal_band": {
+        "high": 5207.671233,
+        "low": 3471.780822,
+        "reference": 4260.821918
+      },
+      "edible_fraction": 0.9,
+      "edible_fraction_note": "Excludes trimmed rootlets and lower stems (~10% refuse placeholder).",
+      "included_in_enclosed_indoor": true,
+      "kcal_per_kg_edible_band": {
+        "high": 330.0,
+        "low": 220.0,
+        "reference": 270.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 297.0,
+        "low": 198.0,
+        "reference": 243.0
+      },
+      "name": "pea shoots",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range for raw leafy pea shoots/greens (~22-33 kcal/100 g edible); placeholder band only, not measured harvest calorimetry.",
+      "screenhouse": false,
+      "status": "declared_assumption",
+      "system": "NFT multi-tier"
+    },
+    {
+      "annual_fresh_kg": 4608.0,
+      "area_m2": 160.0,
+      "cycles_per_year": 16.0,
+      "daily_fresh_kg": 12.624658,
+      "daily_kcal_band": {
+        "high": 3648.526027,
+        "low": 2146.191781,
+        "reference": 2682.739726
+      },
+      "edible_fraction": 0.85,
+      "edible_fraction_note": "Excludes trimmed woody herb stems (~15% refuse placeholder).",
+      "included_in_enclosed_indoor": true,
+      "kcal_per_kg_edible_band": {
+        "high": 340.0,
+        "low": 200.0,
+        "reference": 250.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 289.0,
+        "low": 170.0,
+        "reference": 212.5
+      },
+      "name": "basil and specialty herbs",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range spanning fresh basil (~23 kcal/100 g) and mixed culinary herbs (~20-34 kcal/100 g edible); placeholder band only.",
+      "screenhouse": false,
+      "status": "declared_assumption",
+      "system": "NFT multi-tier"
+    },
+    {
+      "annual_fresh_kg": 1920.0,
+      "area_m2": 120.0,
+      "cycles_per_year": 4.0,
+      "daily_fresh_kg": 5.260274,
+      "daily_kcal_band": {
+        "high": 1790.59726,
+        "low": 1355.046575,
+        "reference": 1548.624658
+      },
+      "edible_fraction": 0.92,
+      "edible_fraction_note": "Excludes calyx/hulls (~8% refuse placeholder near USDA raw strawberry category).",
+      "included_in_enclosed_indoor": true,
+      "kcal_per_kg_edible_band": {
+        "high": 370.0,
+        "low": 280.0,
+        "reference": 320.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 340.4,
+        "low": 257.6,
+        "reference": 294.4
+      },
+      "name": "strawberries",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range for raw strawberries (~28-37 kcal/100 g edible, ~32 kcal/100 g reference); placeholder band only.",
+      "screenhouse": false,
+      "status": "declared_assumption",
+      "system": "indoor stacked"
+    },
+    {
+      "annual_fresh_kg": 4800.0,
+      "area_m2": 200.0,
+      "cycles_per_year": 3.0,
+      "daily_fresh_kg": 13.150685,
+      "daily_kcal_band": {
+        "high": 2632.767123,
+        "low": 1914.739726,
+        "reference": 2154.082192
+      },
+      "edible_fraction": 0.91,
+      "edible_fraction_note": "Excludes stem/core trim (~9% refuse placeholder matching USDA raw tomato category).",
+      "included_in_enclosed_indoor": true,
+      "kcal_per_kg_edible_band": {
+        "high": 220.0,
+        "low": 160.0,
+        "reference": 180.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 200.2,
+        "low": 145.6,
+        "reference": 163.8
+      },
+      "name": "tomatoes",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range for raw red ripe tomatoes (~16-22 kcal/100 g edible, ~18 kcal/100 g reference); placeholder band only.",
+      "screenhouse": false,
+      "status": "declared_assumption",
+      "system": "drip substrate"
+    },
+    {
+      "annual_fresh_kg": 1320.0,
+      "area_m2": 120.0,
+      "cycles_per_year": 2.0,
+      "daily_fresh_kg": 3.616438,
+      "daily_kcal_band": {
+        "high": 919.29863,
+        "low": 593.09589,
+        "reference": 771.024658
+      },
+      "edible_fraction": 0.82,
+      "edible_fraction_note": "Excludes stem, core, and seeds (~18% refuse placeholder matching USDA sweet pepper category).",
+      "included_in_enclosed_indoor": true,
+      "kcal_per_kg_edible_band": {
+        "high": 310.0,
+        "low": 200.0,
+        "reference": 260.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 254.2,
+        "low": 164.0,
+        "reference": 213.2
+      },
+      "name": "sweet peppers",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range spanning raw green (~20 kcal/100 g) to red sweet bell peppers (~26-31 kcal/100 g edible); placeholder band only.",
+      "screenhouse": false,
+      "status": "declared_assumption",
+      "system": "drip substrate"
+    },
+    {
+      "annual_fresh_kg": 900.0,
+      "area_m2": 300.0,
+      "cycles_per_year": 1.0,
+      "daily_fresh_kg": 2.465753,
+      "daily_kcal_band": {
+        "high": 954.0,
+        "low": 756.0,
+        "reference": 846.0
+      },
+      "edible_fraction": 0.73,
+      "edible_fraction_note": "Excludes peel, pith, and seeds (~27% refuse placeholder matching USDA raw orange category).",
+      "included_in_enclosed_indoor": false,
+      "kcal_per_kg_edible_band": {
+        "high": 530.0,
+        "low": 420.0,
+        "reference": 470.0
+      },
+      "kcal_per_kg_fresh_as_harvested_band": {
+        "high": 386.9,
+        "low": 306.6,
+        "reference": 343.1
+      },
+      "name": "oranges (citrus)",
+      "reference_category_note": "Illustrative USDA-FoodData-Central-style range for raw sweet oranges (~42-53 kcal/100 g edible, ~47 kcal/100 g reference); outdoor screenhouse crop excluded on pressurized non-Earth and compact limited-envelope sites.",
+      "screenhouse": true,
+      "status": "declared_assumption",
+      "system": "screenhouse + protected enclosure"
+    }
+  ],
+  "derived_from_agronomic_measurement": false,
+  "disclaimer": "AI-assisted personal hobby and learning caloric sensitivity table for settlement-002. All kcal/kg bands and edible fractions are illustrative USDA-FoodData-Central-style placeholder ranges emitted strictly as declared_assumption—never derived or agronomically calibrated. settlement-001 artifacts remain unchanged with food_kcal_per_day=not_assessed. No agronomic, food-safety, yield, nutritional, or habitation readiness is claimed.",
+  "food_safety_claim_allowed": false,
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-settlement-002 --out examples/settlement-002/contribution.json --caloric-out examples/settlement-002/caloric-sensitivity.json",
+  "reference_population": {
+    "reference_dietary_kcal_per_resident_per_day": 2200.0,
+    "residents": 24,
+    "status": "declared_assumption",
+    "total_reference_demand_kcal_per_day": 52800.0
+  },
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "synthetic-farm-caloric-sensitivity/1",
+  "site_sensitivity": [
+    {
+      "applicability": "applicable",
+      "crop_scope": "full_campus_6_crops",
+      "daily_fresh_kg": 54.652055,
+      "daily_kcal_band": {
+        "high": 15152.860274,
+        "low": 10236.854795,
+        "reference": 12263.293151
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 620.0,
+      "deployed_indoor_zones": 4,
+      "emitted_contribution_kcal_per_day": 12263.293151,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.286986,
+        "low": 0.19388,
+        "reference": 0.232259
+      },
+      "indoor_zone_scale_fraction": 1.0,
+      "site_id": "earth-subsurface",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "limited_envelope",
+      "crop_scope": "enclosed_indoor_5_crops",
+      "daily_fresh_kg": 26.093151,
+      "daily_kcal_band": {
+        "high": 7099.430137,
+        "low": 4740.427397,
+        "reference": 5708.646575
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 120.0,
+      "deployed_indoor_zones": 2,
+      "emitted_contribution_kcal_per_day": 5708.646575,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.134459,
+        "low": 0.089781,
+        "reference": 0.108118
+      },
+      "indoor_zone_scale_fraction": 0.5,
+      "site_id": "earth-underwater",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "applicable",
+      "crop_scope": "enclosed_indoor_5_crops",
+      "daily_fresh_kg": 52.186301,
+      "daily_kcal_band": {
+        "high": 14198.860274,
+        "low": 9480.854795,
+        "reference": 11417.293151
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 320.0,
+      "deployed_indoor_zones": 4,
+      "emitted_contribution_kcal_per_day": 11417.293151,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.268918,
+        "low": 0.179562,
+        "reference": 0.216237
+      },
+      "indoor_zone_scale_fraction": 1.0,
+      "site_id": "mars-subsurface",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "applicable",
+      "crop_scope": "enclosed_indoor_5_crops",
+      "daily_fresh_kg": 52.186301,
+      "daily_kcal_band": {
+        "high": 14198.860274,
+        "low": 9480.854795,
+        "reference": 11417.293151
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 320.0,
+      "deployed_indoor_zones": 4,
+      "emitted_contribution_kcal_per_day": 11417.293151,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.268918,
+        "low": 0.179562,
+        "reference": 0.216237
+      },
+      "indoor_zone_scale_fraction": 1.0,
+      "site_id": "moon-subsurface",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "limited_envelope",
+      "crop_scope": "enclosed_indoor_5_crops",
+      "daily_fresh_kg": 13.046575,
+      "daily_kcal_band": {
+        "high": 3549.715068,
+        "low": 2370.213699,
+        "reference": 2854.323288
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 60.0,
+      "deployed_indoor_zones": 1,
+      "emitted_contribution_kcal_per_day": 2854.323288,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.067229,
+        "low": 0.04489,
+        "reference": 0.054059
+      },
+      "indoor_zone_scale_fraction": 0.25,
+      "site_id": "orbital-station",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "not_applicable",
+      "crop_scope": "none",
+      "daily_fresh_kg": 0.0,
+      "daily_kcal_band": {
+        "high": 0.0,
+        "low": 0.0,
+        "reference": 0.0
+      },
+      "demand_coverage_note": "Uncrewed/tended satellite platform has 0 resident dietary demand; coverage ratio is not applicable.",
+      "deployed_floor_area_m2": 0.0,
+      "deployed_indoor_zones": 0,
+      "emitted_contribution_kcal_per_day": 0.0,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": null,
+      "indoor_zone_scale_fraction": 0.0,
+      "site_id": "satellite-platform",
+      "site_reference_demand_kcal_per_day": 0.0,
+      "total_configured_indoor_zones": 4
+    },
+    {
+      "applicability": "limited_envelope",
+      "crop_scope": "enclosed_indoor_5_crops",
+      "daily_fresh_kg": 13.046575,
+      "daily_kcal_band": {
+        "high": 3549.715068,
+        "low": 2370.213699,
+        "reference": 2854.323288
+      },
+      "demand_coverage_note": "Specialty high-value fresh crops supplement crew diet only and do not satisfy bulk staple caloric demand.",
+      "deployed_floor_area_m2": 60.0,
+      "deployed_indoor_zones": 1,
+      "emitted_contribution_kcal_per_day": 2854.323288,
+      "emitted_status": "declared_assumption",
+      "fraction_of_site_reference_demand": {
+        "high": 0.067229,
+        "low": 0.04489,
+        "reference": 0.054059
+      },
+      "indoor_zone_scale_fraction": 0.25,
+      "site_id": "sky-island",
+      "site_reference_demand_kcal_per_day": 52800.0,
+      "total_configured_indoor_zones": 4
+    }
+  ],
+  "source_inputs": {
+    "campus_config": "config/scenario.json",
+    "campus_config_sha256": "d1b6cac993e02a4653816a0c48b7adf57badde21ad76df1560b7c4c1088b9672"
+  },
+  "status": "declared_assumption",
+  "sustainability": "not_assessed",
+  "synthetic": true,
+  "upstream_credit": "Illustrative order-of-magnitude kcal/100 g and refuse/edible-fraction category concepts informed by USDA FoodData Central public food-composition categories (https://fdc.nal.usda.gov/); exact band endpoints are synthetic agent-drafted placeholders, not laboratory harvest assays.",
+  "zone_id": "farm"
+}
