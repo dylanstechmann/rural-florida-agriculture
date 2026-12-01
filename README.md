@@ -91,7 +91,11 @@ rural-florida-agriculture/
 │   ├── indoor-simulation.md           # interval units, equations and exact scope
 │   ├── indoor-simulation-report.md    # GENERATED indoor Markdown (tests pin it)
 │   ├── plant-trait-evidence-linkage.md # link-only map to sibling plant trait-evidence records
+│   ├── settlement-001.md              # synthetic settlement-001 farm rollup and provenance notes
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
+├── examples/settlement-001/
+│   ├── scenario.json                  # vendored canonical settlement-scenario/1 contract
+│   └── contribution.json              # GENERATED farm settlement-contribution/1 JSON (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
 └── viz/
@@ -302,3 +306,25 @@ guide or dose, makes no agronomic claim, and records
 `substitutes_for_environmental_control: false`: trait evidence is a separate
 layer and never a substitute for this repository's environmental-control,
 energy, water or outage models.
+
+### Settlement-001 contribution (`emit-settlement`)
+
+`src/floridafarm/settlement.py` computes a deterministic daily farm resource
+rollup directly from the campus sizing model (`config/scenario.json`), indoor
+humid/storm simulator (`config/florida-elevated-humid-storm.json`), 3-day
+machinery dispatch (`config/machinery-schedule-example.json`), and single-day
+dry-yard rehearsal cross-check (`config/yard-schedule-example.json`) without
+double-counting overlapping yard schedules or imputing unmodeled quantities.
+Regenerate the pinned `farm` zone contribution for the vendored synthetic
+`settlement-001` scenario (`examples/settlement-001/scenario.json`) with:
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm emit-settlement \
+  --out examples/settlement-001/contribution.json
+```
+
+See `docs/settlement-001.md` for the resource breakdown (4 `derived`, 0
+`declared_assumption`, 5 `not_assessed` kept `null`), cross-zone service
+links, open gates (`BG-001..015` UNRESOLVED, `sustainability: not_assessed`),
+and pinned SHA-256 digests. All outputs remain agent-run synthetic prototypes
+with no agronomic, physical, construction, or habitation readiness claims.

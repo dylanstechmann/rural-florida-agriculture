@@ -12,6 +12,17 @@ from .indoor import (
 from .indoor_report import render_indoor_json, render_indoor_markdown
 from .machinery import machinery_dispatch_bytes, simulate_machinery_dispatch
 from .report import render_report
+from .settlement import (
+    DEFAULT_CAMPUS_CONFIG_PATH,
+    DEFAULT_EQUIPMENT_MANIFEST_PATH,
+    DEFAULT_INDOOR_CONFIG_PATH,
+    DEFAULT_MACHINERY_SCHEDULE_PATH,
+    DEFAULT_SCENARIO_PATH,
+    DEFAULT_YARD_TASKS_PATH,
+    PINNED_EQUIPMENT_MANIFEST_SHA256,
+    emit_settlement_contribution,
+    sha256_bytes,
+)
 from .storm_sequence import (
     receipt_bytes, render_storm_sequence_report, simulate_storm_days,
 )
@@ -90,7 +101,49 @@ def main(argv=None):
     mach.add_argument("--expect-equipment-sha256", required=True)
     mach.add_argument("--json-out", required=True, type=Path)
 
+    settle = sub.add_parser(
+        "emit-settlement",
+        help="compute daily farm resource rollup and emit a settlement-contribution/1 JSON file",
+    )
+    settle.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_PATH,
+                        help="Path to vendored settlement-scenario/1 JSON file")
+    settle.add_argument("--expect-scenario-sha256", default=None,
+                        help="Optional expected SHA-256 hex digest for the scenario file")
+    settle.add_argument("--site", default=None,
+                        help="Target site from scenario.sites (default: scenario.default_site)")
+    settle.add_argument("--campus-config", type=Path, default=DEFAULT_CAMPUS_CONFIG_PATH)
+    settle.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH)
+    settle.add_argument("--machinery-schedule", type=Path, default=DEFAULT_MACHINERY_SCHEDULE_PATH)
+    settle.add_argument("--yard-tasks", type=Path, default=DEFAULT_YARD_TASKS_PATH)
+    settle.add_argument("--equipment-manifest", type=Path, default=DEFAULT_EQUIPMENT_MANIFEST_PATH)
+    settle.add_argument("--expect-equipment-sha256", default=PINNED_EQUIPMENT_MANIFEST_SHA256)
+    settle.add_argument("--out", required=True, type=Path,
+                        help="Output path for canonical settlement-contribution/1 JSON")
+    settle.add_argument("--rollup-out", type=Path, default=None,
+                        help="Optional output path for the farm daily settlement rollup JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-settlement":
+        try:
+            payload, _, _ = emit_settlement_contribution(
+                args.out,
+                rollup_out_path=args.rollup_out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                site=args.site,
+                campus_config_path=args.campus_config,
+                indoor_config_path=args.indoor_config,
+                machinery_schedule_path=args.machinery_schedule,
+                yard_tasks_path=args.yard_tasks,
+                equipment_manifest_path=args.equipment_manifest,
+                expected_equipment_sha256=args.expect_equipment_sha256,
+            )
+        except (OSError, ValueError) as error:
+            settle.error(str(error))
+        print(
+            f"wrote {args.out} ({len(payload)} bytes, sha256={sha256_bytes(payload)})"
+        )
+        return 0
     if args.cmd == "yard-window":
         try:
             report = yard_window(args.config, args.equipment_manifest, args.expect_equipment_sha256,
