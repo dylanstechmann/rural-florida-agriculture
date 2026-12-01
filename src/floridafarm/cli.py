@@ -6,6 +6,12 @@ import json
 from pathlib import Path
 
 from .config import load_scenario
+from .farm_operations import (
+    DEFAULT_FARM_TASKS_PATH,
+    DEFAULT_OPERATIONS_CONTRIBUTION_PATH,
+    DEFAULT_SCENARIO_V3_PATH,
+    emit_settlement_003,
+)
 from .indoor import (
     RECOVERY_COUPLING_MODEL, IndoorScenarioError, load_indoor_scenario, simulate_day,
 )
@@ -147,7 +153,39 @@ def main(argv=None):
     settle2.add_argument("--rollup-out", type=Path, default=None,
                          help="Optional output path for the farm daily settlement rollup JSON")
 
+    settle3 = sub.add_parser(
+        "emit-settlement-003",
+        help="emit settlement-003 Florida parcel task catalog and operations-contribution/1 JSON",
+    )
+    settle3.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V3_PATH,
+                         help="Path to vendored settlement-operations-scenario/1 JSON file")
+    settle3.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the settlement-003 scenario file")
+    settle3.add_argument("--campus-config", type=Path, default=DEFAULT_CAMPUS_CONFIG_PATH)
+    settle3.add_argument("--out", type=Path, default=DEFAULT_OPERATIONS_CONTRIBUTION_PATH,
+                         help="Output path for canonical operations-contribution/1 JSON")
+    settle3.add_argument("--tasks-out", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                         help="Output path for canonical synthetic-farm-operations-tasks/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-settlement-003":
+        try:
+            contrib_payload, tasks_payload, _, _ = emit_settlement_003(
+                args.out,
+                tasks_out_path=args.tasks_out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                campus_config_path=args.campus_config,
+            )
+        except (OSError, ValueError) as error:
+            settle3.error(str(error))
+        print(
+            f"wrote {args.tasks_out} ({len(tasks_payload)} bytes, sha256={sha256_bytes(tasks_payload)})"
+        )
+        print(
+            f"wrote {args.out} ({len(contrib_payload)} bytes, sha256={sha256_bytes(contrib_payload)})"
+        )
+        return 0
     if args.cmd == "emit-settlement-002":
         try:
             contrib_payload, caloric_payload, _, _, _ = emit_settlement_multisite_contribution(

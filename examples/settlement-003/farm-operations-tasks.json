@@ -1,0 +1,417 @@
+{
+  "agronomic_claim_allowed": false,
+  "cea_habitat_scaling_reference": {
+    "source_ref": "examples/settlement-002/contribution.json",
+    "tiers": [
+      {
+        "irrigation_maintenance_hours_per_week": "6",
+        "planting_harvesting_hours_per_week": "12",
+        "scale_tier": "full_4_zones_1.0x",
+        "site_ids": [
+          "earth-subsurface",
+          "mars-subsurface",
+          "moon-subsurface"
+        ]
+      },
+      {
+        "irrigation_maintenance_hours_per_week": "3",
+        "planting_harvesting_hours_per_week": "6",
+        "scale_tier": "compact_2_zones_0.5x",
+        "site_ids": [
+          "earth-underwater"
+        ]
+      },
+      {
+        "irrigation_maintenance_hours_per_week": "1.5",
+        "planting_harvesting_hours_per_week": "3",
+        "scale_tier": "compact_1_zone_0.25x",
+        "site_ids": [
+          "orbital-station",
+          "sky-island"
+        ]
+      }
+    ],
+    "uncrewed_or_deferred_sites": [
+      "deep-space-ship",
+      "satellite-platform"
+    ]
+  },
+  "climate_context": {
+    "annual_rainfall_mm": 1300,
+    "design_hurricane_category_placeholder": 3,
+    "freeze_events_per_year": 2,
+    "humid_season_months": 6,
+    "indoor_grow_zone_footprint_m2": 240.0,
+    "location_placeholder": "rural central Florida, USA - no site chosen",
+    "packhouse_area_m2": 80,
+    "raised_floor_height_m": 1.2,
+    "screenhouse_area_m2": 300,
+    "source_ref": "config/scenario.json"
+  },
+  "disclaimer": "AI-assisted personal hobby and learning Florida parcel operations task catalog for settlement-003 (earth-surface-rural-florida). All weekly hours and wet/dry seasonal factors are synthetic illustrative declared_assumption placeholders. BG-001..015 remain UNRESOLVED and sustainability remains not_assessed. No agronomic, food-security, food-safety, storm-certification, sustainability, or physical operation readiness is claimed.",
+  "food_security_claim_allowed": false,
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-settlement-003 --out examples/settlement-003/operations-contribution.json --tasks-out examples/settlement-003/farm-operations-tasks.json",
+  "horizon": "week",
+  "physical_operation_authorized": false,
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-003",
+  "scenario_sha256": "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6",
+  "schema": "synthetic-farm-operations-tasks/1",
+  "seasons": {
+    "annual_weighted_formula": "(4 * wet_season_hours_per_week + 8 * dry_season_hours_per_week) / 12",
+    "dry_season": {
+      "label": "Dry season (Oct-May)",
+      "month_count": 8,
+      "months": [
+        "Oct",
+        "Nov",
+        "Dec",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May"
+      ],
+      "notes": "Lower rainfall and water table: primary window for palmetto/scrub clearing, perimeter fencing, irrigation trenching, raised-bed shaping, and Florida winter fresh-market planting and harvesting."
+    },
+    "wet_season": {
+      "label": "Wet season (Jun-Sep)",
+      "month_count": 4,
+      "months": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "notes": "Humid subtropical convective rain and peak Atlantic hurricane window: elevated drainage/retention-pond maintenance, hurricane prep and debris clearance, and weekly pest/disease crop scouting; reduced heavy earthworks and trenching on saturated soils."
+    }
+  },
+  "site_id": "earth-surface-rural-florida",
+  "status": "declared_assumption",
+  "summary": {
+    "annual_weighted_hours_per_week_total": "39",
+    "baseline_hours_per_week_total": "39",
+    "by_safety_class": {
+      "S1_supervised_low_risk": {
+        "baseline_hours_per_week": "20",
+        "dry_season_hours_per_week": "22.25",
+        "task_count": 4,
+        "wet_season_hours_per_week": "15.5"
+      },
+      "S2_human_in_loop": {
+        "baseline_hours_per_week": "19",
+        "dry_season_hours_per_week": "18.75",
+        "task_count": 5,
+        "wet_season_hours_per_week": "19.5"
+      }
+    },
+    "by_skill": {
+      "crop_scouting": {
+        "baseline_hours_per_week": "2",
+        "dry_season_hours_per_week": "1.75",
+        "task_count": 1,
+        "wet_season_hours_per_week": "2.5"
+      },
+      "earthmoving_bulk": {
+        "baseline_hours_per_week": "8",
+        "dry_season_hours_per_week": "8",
+        "task_count": 2,
+        "wet_season_hours_per_week": "8"
+      },
+      "grading": {
+        "baseline_hours_per_week": "8",
+        "dry_season_hours_per_week": "8",
+        "task_count": 2,
+        "wet_season_hours_per_week": "8"
+      },
+      "irrigation_maintenance": {
+        "baseline_hours_per_week": "4",
+        "dry_season_hours_per_week": "4.5",
+        "task_count": 1,
+        "wet_season_hours_per_week": "3"
+      },
+      "lifting_heavy": {
+        "baseline_hours_per_week": "4",
+        "dry_season_hours_per_week": "2",
+        "task_count": 1,
+        "wet_season_hours_per_week": "8"
+      },
+      "material_transport": {
+        "baseline_hours_per_week": "8",
+        "dry_season_hours_per_week": "7",
+        "task_count": 2,
+        "wet_season_hours_per_week": "10"
+      },
+      "planting_harvesting": {
+        "baseline_hours_per_week": "10",
+        "dry_season_hours_per_week": "11",
+        "task_count": 1,
+        "wet_season_hours_per_week": "8"
+      },
+      "trenching": {
+        "baseline_hours_per_week": "7",
+        "dry_season_hours_per_week": "8.75",
+        "task_count": 2,
+        "wet_season_hours_per_week": "3.5"
+      }
+    },
+    "by_skill_note": "Multi-skill tasks appear under each required skill bucket; do not sum across skills for total parcel hours (use the explicit total fields).",
+    "dry_season_hours_per_week_total": "41",
+    "reference_parcel_crew_hours_per_week": "80",
+    "reference_parcel_crew_note": "Baseline 80 h/wk terrestrial field-site crew capacity is declared by habitat-resource-sandbox alongside OCE construction equipment, follow-me drone, and humanoid robotics capabilities; rural-florida-agriculture declares no performer capabilities.",
+    "task_count": 9,
+    "wet_season_hours_per_week_total": "35"
+  },
+  "sustainability": "not_assessed",
+  "synthetic": true,
+  "tasks": [
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "perimeter_fencing",
+      "dry_season_factor": "1.25",
+      "dry_season_hours_per_week": "5",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/machinery-schedule-example.json",
+        "config/yard-schedule-example.json"
+      ],
+      "required_skills": [
+        "material_transport",
+        "trenching"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "seasonal_rationale": "Primary fence-line post-hole work and post/wire staging occur in dry season (Oct-May) above the lowered seasonal water table; wet season (Jun-Sep) shifts to spot fence repair only.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-fencing-post-holes",
+      "title": "Florida parcel perimeter fencing and post-hole installation",
+      "wet_season_factor": "0.5",
+      "wet_season_hours_per_week": "2",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "storm_preparedness",
+      "dry_season_factor": "0.5",
+      "dry_season_hours_per_week": "2",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/scenario.json",
+        "config/storm-sequence-example.json",
+        "docs/resilience-and-automation.md"
+      ],
+      "required_skills": [
+        "lifting_heavy",
+        "material_transport"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "seasonal_rationale": "Doubles during Jun-Sep Atlantic hurricane/wet season for storm-mode tie-downs, screenhouse shutter/strap checks, ballast verification, and downed-limb/debris removal; low baseline drills and brush haulage in Oct-May dry season.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-hurricane-prep-debris-clearance",
+      "title": "Florida parcel hurricane prep, strap checks, and post-storm debris clearance",
+      "wet_season_factor": "2",
+      "wet_season_hours_per_week": "8",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "irrigation_maintenance",
+      "dry_season_factor": "1.125",
+      "dry_season_hours_per_week": "4.5",
+      "expected_performer_classes": [
+        "crew",
+        "humanoid"
+      ],
+      "grounding_refs": [
+        "config/florida-elevated-humid-storm.json",
+        "docs/water-energy-model.md"
+      ],
+      "required_skills": [
+        "irrigation_maintenance"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "seasonal_rationale": "Higher emitter, filter, and valve servicing load during dry-season (Oct-May) active irrigation runs; steady baseline flushing continues through wet season (Jun-Sep) to curb biofilm and sediment buildup.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-irrigation-line-maintenance",
+      "title": "Florida parcel irrigation line flushing, emitter, and valve maintenance",
+      "wet_season_factor": "0.75",
+      "wet_season_hours_per_week": "3",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "3",
+      "baseline_hours_per_week": "3",
+      "category": "irrigation_install",
+      "dry_season_factor": "1.25",
+      "dry_season_hours_per_week": "3.75",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/machinery-schedule-example.json",
+        "docs/water-energy-model.md"
+      ],
+      "required_skills": [
+        "trenching"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "seasonal_rationale": "Trenching for header/lateral lines is scheduled mostly in dry season (Oct-May) to avoid high water-table seepage and trench-wall slumping during Jun-Sep convective rains.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-irrigation-trenching",
+      "title": "Florida parcel irrigation header and lateral trenching",
+      "wet_season_factor": "0.5",
+      "wet_season_hours_per_week": "1.5",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "land_clearing",
+      "dry_season_factor": "1.25",
+      "dry_season_hours_per_week": "5",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/machinery-schedule-example.json",
+        "config/scenario.json"
+      ],
+      "required_skills": [
+        "earthmoving_bulk"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "seasonal_rationale": "Concentrated in dry season (Oct-May) when sandy soil bears tracked loader/excavator clearing cleanly; throttled in wet season (Jun-Sep) to limit rutting and sediment runoff on saturated ground.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-palmetto-scrub-clearing",
+      "title": "Florida parcel palmetto and scrub clearing",
+      "wet_season_factor": "0.5",
+      "wet_season_hours_per_week": "2",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "10",
+      "baseline_hours_per_week": "10",
+      "category": "crop_production",
+      "dry_season_factor": "1.1",
+      "dry_season_hours_per_week": "11",
+      "expected_performer_classes": [
+        "crew",
+        "humanoid"
+      ],
+      "grounding_refs": [
+        "config/scenario.json",
+        "docs/crop-system-matrix.md"
+      ],
+      "required_skills": [
+        "planting_harvesting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "seasonal_rationale": "Higher harvest and transplanting tempo in dry/cool season (Oct-May) aligned with Florida winter fresh-market demand; moderate humid-season (Jun-Sep) pruning, protected screenhouse care, and fast-turn crops.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-planting-harvesting",
+      "title": "Florida parcel and screenhouse planting, pruning, and harvesting",
+      "wet_season_factor": "0.8",
+      "wet_season_hours_per_week": "8",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "bed_preparation",
+      "dry_season_factor": "1.25",
+      "dry_season_hours_per_week": "5",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/scenario.json",
+        "config/yard-schedule-example.json"
+      ],
+      "required_skills": [
+        "grading"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "seasonal_rationale": "Raised-bed shaping and swale re-profiling peak in dry season (Oct-May) before winter fresh-market planting cycles; limited to washout touch-ups during Jun-Sep wet-season downpours.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-raised-bed-shaping",
+      "title": "Florida parcel raised-bed and drainage-swale grading",
+      "wet_season_factor": "0.5",
+      "wet_season_hours_per_week": "2",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "4",
+      "baseline_hours_per_week": "4",
+      "category": "drainage_maintenance",
+      "dry_season_factor": "0.75",
+      "dry_season_hours_per_week": "3",
+      "expected_performer_classes": [
+        "construction_equipment",
+        "crew"
+      ],
+      "grounding_refs": [
+        "config/machinery-schedule-example.json",
+        "docs/resilience-and-automation.md"
+      ],
+      "required_skills": [
+        "earthmoving_bulk",
+        "grading"
+      ],
+      "safety_class": "S2_human_in_loop",
+      "seasonal_rationale": "Intensifies in wet season (Jun-Sep) to clear silted swales, outfall structures, and retention-pond berms during daily convective storms; dry season (Oct-May) performs routine slope and sediment upkeep.",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-retention-pond-ditch-maintenance",
+      "title": "Florida parcel retention pond and drainage ditch maintenance",
+      "wet_season_factor": "1.5",
+      "wet_season_hours_per_week": "6",
+      "zone_id": "farm"
+    },
+    {
+      "annual_weighted_hours_per_week": "2",
+      "baseline_hours_per_week": "2",
+      "category": "crop_scouting",
+      "dry_season_factor": "0.875",
+      "dry_season_hours_per_week": "1.75",
+      "expected_performer_classes": [
+        "crew",
+        "drone"
+      ],
+      "grounding_refs": [
+        "docs/crop-system-matrix.md",
+        "docs/resilience-and-automation.md"
+      ],
+      "required_skills": [
+        "crop_scouting"
+      ],
+      "safety_class": "S1_supervised_low_risk",
+      "seasonal_rationale": "Elevated weekly scouting cadence in wet season (Jun-Sep) for humid fungal/pest pressure, standing water, and citrus screenhouse mesh checks; steady lower-frequency sweeps during dry season (Oct-May).",
+      "site_id": "earth-surface-rural-florida",
+      "status": "declared_assumption",
+      "task_id": "rural-florida-agriculture:parcel-weekly-crop-scouting",
+      "title": "Florida parcel weekly aerial and canopy crop scouting",
+      "wet_season_factor": "1.25",
+      "wet_season_hours_per_week": "2.5",
+      "zone_id": "farm"
+    }
+  ],
+  "zone_id": "farm"
+}
