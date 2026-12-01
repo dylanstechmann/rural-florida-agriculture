@@ -1,5 +1,7 @@
 # Rural Florida high-tech agriculture concept
 
+A personal hobby and learning project developed with AI assistance.
+
 The coincident recovery/outage fixture exercises how pump service changes
 the water balance during the same electrical outage.
 
@@ -79,6 +81,7 @@ rural-florida-agriculture/
 │   ├── florida-elevated-humid-storm.json # synthetic elevated FL humid/storm/solar-surplus v2 fixture
 │   ├── yard-schedule-example.json  # synthetic BF-001 + pocket-pal multi-task yard schedule
 │   ├── storm-sequence-example.json # synthetic three-day consecutive-storm sequence with deferred yard backlog
+│   ├── machinery-schedule-example.json # synthetic three-day machinery dispatch schedule with FIFO backlog
 │   └── indoor-96.json              # 96 quarter-hour interval fixture
 ├── docs/
 │   ├── crop-system-matrix.md          # hand-written crop reasoning
@@ -87,6 +90,7 @@ rural-florida-agriculture/
 │   ├── scenario-report.md             # GENERATED original report (tests pin it)
 │   ├── indoor-simulation.md           # interval units, equations and exact scope
 │   ├── indoor-simulation-report.md    # GENERATED indoor Markdown (tests pin it)
+│   ├── plant-trait-evidence-linkage.md # link-only map to sibling plant trait-evidence records
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
@@ -137,10 +141,11 @@ interface, no real-site measurements, no crop-specific nutrient dosing or
 mixing recommendation, no food-safety claim, and no storm-resilience
 certification. The generic arid fixture is not measured Iran site data.
 Plant base editing is outside this model and, if discussed elsewhere, is a
-separate trait-evidence layer rather than an environmental-control
-substitute. See `docs/indoor-simulation.md` for equations, validation and
-all unvalidated assumptions. Both indoor outputs are deterministic and
-pinned by `tests/test_indoor_report.py`.
+separate trait-evidence layer (see `docs/plant-trait-evidence-linkage.md`)
+rather than an environmental-control substitute. See
+`docs/indoor-simulation.md` for equations, validation and all unvalidated
+assumptions. Both indoor outputs are deterministic and pinned by
+`tests/test_indoor_report.py`.
 
 For an explicit, invented same-interval recovery/power assumption, use
 `config/indoor-power-coupled-recovery.json`. It emits schema v2 and scales
@@ -262,3 +267,38 @@ served or deferred work; an explicit empty list stays a declared zero. Adding
 role-level kWh totals, units, time basis and input provenance across
 consecutive days. The existing three-day example output remains byte-identical
 (receipt SHA-256 starts `587c9cff`).
+
+For a multi-day machinery dispatch grouped by OCE role class and pinned asset
+identity, `machinery-schedule` repeats the bounded `simulate_day` simulation
+over a per-day schedule (`config/machinery-schedule-example.json`, schema
+`synthetic-farm-machinery-schedule-input/1`), carries battery/water state and
+a FIFO backlog across days, validates the pinned OCE manifest, and accepts an
+optional fail-closed `work_package_id` (`BW-###`) cross-reference. Its receipt
+(schema `synthetic-farm-machinery-dispatch/1`) reports role-level and
+asset-level kWh totals and keeps one-time construction energy separate from
+the recurring operating ledger:
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm machinery-schedule \
+  --config config/florida-elevated-humid-storm.json \
+  --schedule config/machinery-schedule-example.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --json-out /tmp/machinery-dispatch.json
+```
+
+Each day is bounded to `MAX_TASKS_PER_DAY` (100) machinery tasks so the
+pairwise conflict scan stays bounded; an over-cap day fails closed.
+
+### Plant trait evidence linkage (link-only)
+
+`docs/plant-trait-evidence-linkage.md` is a link-only cross-map to the sibling
+`base-editing-evidence` repository's plant-stage records
+(`data/plant_addendum.json`, schema `baseevidence-plant-addendum/1`; the three
+card IDs `plant-cbe-2017`, `plant-cbe-offtargets-2019` and
+`rice-seedcoat-cbe-2021`; and `examples/coverage-audit/report.json`, schema
+`baseevidence-coverage-audit/1`). It imports no data, provides no sequence,
+guide or dose, makes no agronomic claim, and records
+`substitutes_for_environmental_control: false`: trait evidence is a separate
+layer and never a substitute for this repository's environmental-control,
+energy, water or outage models.

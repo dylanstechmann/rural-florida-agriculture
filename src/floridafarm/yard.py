@@ -113,6 +113,82 @@ def _validate_optional_str(task, key, path):
     return _validate_nonempty_str(task[key], f"{path}.{key}")
 
 
+def _normalize_task_entries(
+    raw_tasks,
+    path_prefix,
+    *,
+    role_classes=None,
+    extra_allowed_keys=frozenset(),
+    extra_validators=None,
+    seen_ids=None,
+    duplicate_message="Duplicate task_id in yard schedule: {task_id!r}",
+):
+    """Fail-closed task normalization shared by the yard and machinery loaders.
+
+    This is the single home of the task shape rules (required/optional key
+    sets, integer minute bounds, finite positive power, optional string
+    fields) so the machinery schedule loader cannot drift from the yard
+    loader. Callers may restrict role classes (machinery's OCE vocabulary),
+    allow extra keys with a matching per-entry validator (machinery's
+    `work_package_id`), and inject a shared `seen_ids` set to widen the
+    duplicate-id scope across multiple days.
+    """
+    if not isinstance(raw_tasks, list):
+        raise IndoorScenarioError(f"{path_prefix} must be a list")
+    if seen_ids is None:
+        seen_ids = set()
+    allowed_keys = _TASK_ALLOWED_KEYS | set(extra_allowed_keys)
+    normalized = []
+    for index, entry in enumerate(raw_tasks):
+        path = f"{path_prefix}[{index}]"
+        if not isinstance(entry, dict):
+            raise IndoorScenarioError(f"{path} must be an object")
+        missing = sorted(_TASK_REQUIRED_KEYS - set(entry))
+        if missing:
+            raise IndoorScenarioError(f"{path} missing key(s): {', '.join(missing)}")
+        unknown = sorted(set(entry) - allowed_keys)
+        if unknown:
+            raise IndoorScenarioError(f"{path} unknown key(s): {', '.join(unknown)}")
+        task_id = _validate_nonempty_str(entry["task_id"], f"{path}.task_id")
+        if task_id in seen_ids:
+            raise IndoorScenarioError(duplicate_message.format(task_id=task_id))
+        seen_ids.add(task_id)
+        role_class = entry["role_class"]
+        if role_classes is None:
+            role_class = _validate_nonempty_str(role_class, f"{path}.role_class")
+        elif role_class not in role_classes:
+            raise IndoorScenarioError(
+                f"{path}.role_class must be one of the OCE role classes: "
+                f"{', '.join(role_classes)}"
+            )
+        start = entry["start_minute"]
+        end = entry["end_minute"]
+        if type(start) is not int or type(end) is not int or not 0 <= start < end <= MINUTES_PER_DAY:
+            raise IndoorScenarioError(
+                f"{path} needs integer 0 <= start_minute < end_minute <= {MINUTES_PER_DAY}"
+            )
+        power_kw = entry["power_kw"]
+        hours = (end - start) / 60.0
+        if (type(power_kw) not in (int, float) or power_kw <= 0
+                or not math.isfinite(power_kw) or not math.isfinite(power_kw * hours)):
+            raise IndoorScenarioError(f"{path}.power_kw must be a finite positive number")
+        task = {
+            "task_id": task_id,
+            "role_class": role_class,
+            "start_minute": start,
+            "end_minute": end,
+            "power_kw": float(power_kw),
+            "component_id": _validate_optional_str(entry, "component_id", path),
+            "zone": _validate_optional_str(entry, "zone", path),
+            "charger_id": _validate_optional_str(entry, "charger_id", path),
+            "notes": _validate_optional_str(entry, "notes", path),
+        }
+        for key, validator in (extra_validators or {}).items():
+            task[key] = validator(entry, path)
+        normalized.append(task)
+    return normalized
+
+
 def _load_schedule_tasks(tasks_input):
     """Accept a list of task dicts, a JSON document object with 'tasks', or a path to JSON."""
     if isinstance(tasks_input, (str, Path)):
@@ -139,46 +215,7 @@ def _load_schedule_tasks(tasks_input):
     if not raw_tasks:
         raise IndoorScenarioError("Yard schedule requires at least one task")
 
-    normalized = []
-    seen_ids = set()
-    for index, entry in enumerate(raw_tasks):
-        path = f"tasks[{index}]"
-        if not isinstance(entry, dict):
-            raise IndoorScenarioError(f"{path} must be an object")
-        missing = sorted(_TASK_REQUIRED_KEYS - set(entry))
-        if missing:
-            raise IndoorScenarioError(f"{path} missing key(s): {', '.join(missing)}")
-        unknown = sorted(set(entry) - _TASK_ALLOWED_KEYS)
-        if unknown:
-            raise IndoorScenarioError(f"{path} unknown key(s): {', '.join(unknown)}")
-        task_id = _validate_nonempty_str(entry["task_id"], f"{path}.task_id")
-        if task_id in seen_ids:
-            raise IndoorScenarioError(f"Duplicate task_id in yard schedule: {task_id!r}")
-        seen_ids.add(task_id)
-        role_class = _validate_nonempty_str(entry["role_class"], f"{path}.role_class")
-        start = entry["start_minute"]
-        end = entry["end_minute"]
-        if type(start) is not int or type(end) is not int or not 0 <= start < end <= MINUTES_PER_DAY:
-            raise IndoorScenarioError(
-                f"{path} needs integer 0 <= start_minute < end_minute <= {MINUTES_PER_DAY}"
-            )
-        power_kw = entry["power_kw"]
-        hours = (end - start) / 60.0
-        if (type(power_kw) not in (int, float) or power_kw <= 0
-                or not math.isfinite(power_kw) or not math.isfinite(power_kw * hours)):
-            raise IndoorScenarioError(f"{path}.power_kw must be a finite positive number")
-        normalized.append({
-            "task_id": task_id,
-            "role_class": role_class,
-            "start_minute": start,
-            "end_minute": end,
-            "power_kw": float(power_kw),
-            "component_id": _validate_optional_str(entry, "component_id", path),
-            "zone": _validate_optional_str(entry, "zone", path),
-            "charger_id": _validate_optional_str(entry, "charger_id", path),
-            "notes": _validate_optional_str(entry, "notes", path),
-        })
-    return normalized, tasks_sha256
+    return _normalize_task_entries(raw_tasks, "tasks"), tasks_sha256
 
 
 def _detect_conflicts(tasks):

@@ -10,6 +10,7 @@ from .indoor import (
     RECOVERY_COUPLING_MODEL, IndoorScenarioError, load_indoor_scenario, simulate_day,
 )
 from .indoor_report import render_indoor_json, render_indoor_markdown
+from .machinery import machinery_dispatch_bytes, simulate_machinery_dispatch
 from .report import render_report
 from .storm_sequence import (
     receipt_bytes, render_storm_sequence_report, simulate_storm_days,
@@ -78,6 +79,17 @@ def main(argv=None):
                        help="Optional path for a synthetic served-versus-deferred "
                             "summary report derived from the receipt")
 
+    mach = sub.add_parser(
+        "machinery-schedule",
+        help="dispatch synthetic multi-day machinery tasks over curtailed solar with a FIFO backlog",
+    )
+    mach.add_argument("--config", default="config/florida-elevated-humid-storm.json")
+    mach.add_argument("--schedule", default="config/machinery-schedule-example.json",
+                      help="synthetic-farm-machinery-schedule-input/1 document with per-day machinery tasks")
+    mach.add_argument("--equipment-manifest", required=True, type=Path)
+    mach.add_argument("--expect-equipment-sha256", required=True)
+    mach.add_argument("--json-out", required=True, type=Path)
+
     args = parser.parse_args(argv)
     if args.cmd == "yard-window":
         try:
@@ -116,6 +128,22 @@ def main(argv=None):
             args.report_out.write_bytes(
                 (json.dumps(summary, indent=2, allow_nan=False) + "\n").encode("utf-8")
             )
+        print(payload.decode("utf-8"), end="")
+        return 0
+
+    if args.cmd == "machinery-schedule":
+        values = [args.config, args.schedule, args.equipment_manifest, args.json_out]
+        paths = [Path(value).resolve() for value in values]
+        if len(set(paths)) != len(paths):
+            mach.error("config, schedule, manifest and output files must have distinct paths")
+        try:
+            report = simulate_machinery_dispatch(args.config, args.schedule,
+                                                 args.equipment_manifest,
+                                                 args.expect_equipment_sha256)
+        except (OSError, ValueError) as error:
+            mach.error(str(error))
+        payload = machinery_dispatch_bytes(report)
+        Path(args.json_out).write_bytes(payload)
         print(payload.decode("utf-8"), end="")
         return 0
 

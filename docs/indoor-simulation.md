@@ -374,6 +374,58 @@ its backlog re-credit still flows to the origin role. All of this remains
 bookkeeping: no task completion, equipment capability, physical operation or
 agronomic result is established.
 
+## Multi-day machinery dispatch (`machinery-schedule`)
+
+`machinery-schedule` dispatches synthetic machinery tasks over consecutive
+farm days against otherwise-curtailed solar, grouped by OCE role class and by
+pinned asset identity. The schedule document
+(`config/machinery-schedule-example.json`, schema
+`synthetic-farm-machinery-schedule-input/1`) lists per-day entries with an
+optional `makeup_outage` window, optional full-length
+`grid_available_by_interval` / `solar_power_kw_by_interval` overrides, and a
+required `machinery_tasks` list (an explicit empty list is a declared
+zero-work day; task IDs are unique across the schedule):
+
+```sh
+PYTHONPATH=src python3 -B -m floridafarm machinery-schedule \
+  --config config/florida-elevated-humid-storm.json \
+  --schedule config/machinery-schedule-example.json \
+  --equipment-manifest /path/to/component-manifest.json \
+  --expect-equipment-sha256 <producer-sha256> \
+  --json-out /tmp/machinery-dispatch.json
+```
+
+Each day is bounded to `MAX_TASKS_PER_DAY` (100) machinery tasks so the
+pairwise conflict scan stays bounded; an over-cap day fails closed.
+Role classes must use the OCE vocabulary (`human`, `wheeled-concept`,
+`tracked-concept`, `humanoid-concept`). Each task may reference a
+`component_id` from the pinned BUNKER-01 manifest and an optional
+`work_package_id` (`BW-###`, the schedule's snake_case counterpart of the OCE
+operating-handoff `workPackageId` identity). The work-package link is
+fail-closed identity
+only: a declared `BW-###` absent from the manifest's work-package rows rejects
+the whole dispatch, mirroring the OCE operating-handoff linkage, and adds no
+one-time construction energy. Tasks without a `component_id` group under
+`unassigned` in the asset totals.
+
+Like `simulate-storm-days`, each day deep-copies the base scenario and carries
+the previous day's final battery charge and water stock forward, then
+evaluates the day's machinery tasks in listed order against that day's
+curtailed solar with per-interval budgets deducted after each task. Unserved
+kWh rolls into a FIFO backlog re-attempted on later days. The receipt
+(`synthetic-farm-machinery-dispatch/1`) keeps `scope: "simulation_only"`,
+`physical_operation_authorized: false`, `agronomic_claim_allowed: false` and
+`measured_field_performance: false`, and reports role-level and asset-level
+`requested_kwh` / `served_kwh` / `deferred_kwh` / `backlog_recredited_kwh`
+totals. Only otherwise-curtailed solar is credited: manifest
+`electricEnergy_kWh` values are one-time construction allowances (null means
+unknown) and `energy_separation.one_time_construction_energy_added_kwh` stays
+`0.0`, so the recurring operating ledger never absorbs construction energy. In
+the example schedule, day 1 serves all 17.0 kWh of its tasks, day 2's
+high-draw excavator staging credits 41.2 of 50.0 kWh and defers 8.8 kWh into
+the day-3 FIFO backlog, and day 3 re-credits that backlog in full; no
+equipment capability, site suitability or agronomic result is established.
+
 ## Exact exclusions and unvalidated assumptions
 
 - **NON-OPERATIONAL:** there is no actuator interface, device driver, network
@@ -385,7 +437,10 @@ agronomic result is established.
   measured yield, economic forecast or validated lighting setpoint.
 - Plant base editing belongs, if addressed elsewhere, to a separate
   trait-evidence layer. It is not modeled here and is never a substitute for
-  environmental control, energy, water or inventory accounting.
+  environmental control, energy, water or inventory accounting. The
+  link-only cross-map to the sibling `base-editing-evidence` plant records is
+  `docs/plant-trait-evidence-linkage.md`; it carries no sequence, guide, dose
+  or agronomic content.
 - Timer behavior, solar availability, grid outages, equipment powers,
   battery efficiency, water recovery/makeup and all reserves are invented
   software inputs. Real qualification would require separate measurements,
