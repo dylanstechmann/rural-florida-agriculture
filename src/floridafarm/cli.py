@@ -10,8 +10,11 @@ from .indoor import (
     RECOVERY_COUPLING_MODEL, IndoorScenarioError, load_indoor_scenario, simulate_day,
 )
 from .indoor_report import render_indoor_json, render_indoor_markdown
+from .machinery import machinery_dispatch_bytes, simulate_machinery_dispatch
 from .report import render_report
-from .storm_sequence import simulate_storm_days
+from .storm_sequence import (
+    receipt_bytes, render_storm_sequence_report, simulate_storm_days,
+)
 from .yard import yard_schedule, yard_window
 
 
@@ -72,6 +75,20 @@ def main(argv=None):
     storm.add_argument("--equipment-manifest", required=True, type=Path)
     storm.add_argument("--expect-equipment-sha256", required=True)
     storm.add_argument("--json-out", required=True, type=Path)
+    storm.add_argument("--report-out", type=Path, default=None,
+                       help="Optional path for a synthetic served-versus-deferred "
+                            "summary report derived from the receipt")
+
+    mach = sub.add_parser(
+        "machinery-schedule",
+        help="dispatch synthetic multi-day machinery tasks over curtailed solar with a FIFO backlog",
+    )
+    mach.add_argument("--config", default="config/florida-elevated-humid-storm.json")
+    mach.add_argument("--schedule", default="config/machinery-schedule-example.json",
+                      help="synthetic-farm-machinery-schedule-input/1 document with per-day machinery tasks")
+    mach.add_argument("--equipment-manifest", required=True, type=Path)
+    mach.add_argument("--expect-equipment-sha256", required=True)
+    mach.add_argument("--json-out", required=True, type=Path)
 
     args = parser.parse_args(argv)
     if args.cmd == "yard-window":
@@ -93,8 +110,10 @@ def main(argv=None):
         return 0
 
     if args.cmd == "simulate-storm-days":
-        paths = [Path(args.config).resolve(), Path(args.sequence).resolve(),
-                 Path(args.equipment_manifest).resolve(), Path(args.json_out).resolve()]
+        values = [args.config, args.sequence, args.equipment_manifest, args.json_out]
+        if args.report_out is not None:
+            values.append(args.report_out)
+        paths = [Path(value).resolve() for value in values]
         if len(set(paths)) != len(paths):
             storm.error("config, sequence, manifest and output files must have distinct paths")
         try:
@@ -102,9 +121,30 @@ def main(argv=None):
                                          args.equipment_manifest, args.expect_equipment_sha256)
         except (OSError, ValueError) as error:
             storm.error(str(error))
-        payload = json.dumps(report, indent=2, allow_nan=False) + "\n"
-        Path(args.json_out).write_bytes(payload.encode("utf-8"))
-        print(payload, end="")
+        payload = receipt_bytes(report)
+        Path(args.json_out).write_bytes(payload)
+        if args.report_out is not None:
+            summary = render_storm_sequence_report(report)
+            args.report_out.write_bytes(
+                (json.dumps(summary, indent=2, allow_nan=False) + "\n").encode("utf-8")
+            )
+        print(payload.decode("utf-8"), end="")
+        return 0
+
+    if args.cmd == "machinery-schedule":
+        values = [args.config, args.schedule, args.equipment_manifest, args.json_out]
+        paths = [Path(value).resolve() for value in values]
+        if len(set(paths)) != len(paths):
+            mach.error("config, schedule, manifest and output files must have distinct paths")
+        try:
+            report = simulate_machinery_dispatch(args.config, args.schedule,
+                                                 args.equipment_manifest,
+                                                 args.expect_equipment_sha256)
+        except (OSError, ValueError) as error:
+            mach.error(str(error))
+        payload = machinery_dispatch_bytes(report)
+        Path(args.json_out).write_bytes(payload)
+        print(payload.decode("utf-8"), end="")
         return 0
 
     if args.cmd == "simulate-day":

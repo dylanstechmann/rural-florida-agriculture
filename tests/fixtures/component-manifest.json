@@ -1,0 +1,547 @@
+{
+  "components": [
+    {
+      "componentId": "BW-001",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Requirements and non-habitable use classification",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-002",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Site legal authority jurisdiction and permit pathway",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-003",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Geotechnical environmental and site investigations",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-004",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Official utility locates and conflict clearance",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-005",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Topographic survey and site control",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-006",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Released multidisciplinary design and excavation planning",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-007",
+      "electricEnergy_kWh": 12.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Temporary facilities utilities controls and exclusion zones",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-008",
+      "electricEnergy_kWh": 80.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Excavation and engineered support",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-009",
+      "electricEnergy_kWh": 36.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Spoil handling characterization and lawful removal or stockpile",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-010",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Drainage foundations preparation and subbase",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-011",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Formwork falsework and reinforcement from released design",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-012",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Embeds sleeves and service penetrations from released design",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-013",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Lifting and preplacement inspection hold point",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-014",
+      "electricEnergy_kWh": 28.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Concrete placement testing and curing",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-015",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Waterproofing drainage completion and verification",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-016",
+      "electricEnergy_kWh": 44.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Backfill compaction and surface restoration",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-017",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Entrance door security and escape hardware fit-out",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-018",
+      "electricEnergy_kWh": 18.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Power charging isolation grounding and bonding fit-out",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-019",
+      "electricEnergy_kWh": 22.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Ventilation lighting network sensors and fire systems fit-out",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-020",
+      "electricEnergy_kWh": 6.0,
+      "energyUnknown": false,
+      "kind": "work_package",
+      "name": "Integrated systems inspection commissioning and emergency review",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-021",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Final authority acceptance and maintenance handover",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BW-022",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "work_package",
+      "name": "Final non-habitable use classification and controlled closeout",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-001",
+      "electricEnergy_kWh": 12.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "OCE-CTL-01",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-002",
+      "electricEnergy_kWh": 80.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "Electric excavator concept",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-003",
+      "electricEnergy_kWh": 36.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "Electric hauler concept",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-004",
+      "electricEnergy_kWh": 44.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "Electric compactor concept",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-005",
+      "electricEnergy_kWh": 28.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "External concrete placement and pump systems",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-006",
+      "electricEnergy_kWh": null,
+      "energyUnknown": true,
+      "kind": "fleet_entry",
+      "name": "Qualified survey and future electric positioning rover concept",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-007",
+      "electricEnergy_kWh": 18.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "External engineered electrical and charging systems",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    },
+    {
+      "componentId": "BF-008",
+      "electricEnergy_kWh": 28.0,
+      "energyUnknown": false,
+      "kind": "fleet_entry",
+      "name": "Future site safety and perception architecture",
+      "provenance": {
+        "aiAuthored": true,
+        "ownerSupplied": false,
+        "physicalValidationPerformed": false,
+        "siteSupplied": false,
+        "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+        "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+      },
+      "revision": "r0"
+    }
+  ],
+  "constructionAuthorized": false,
+  "counts": {
+    "components": 30,
+    "fleetEntries": 8,
+    "unknownEnergy": 15,
+    "workPackages": 22
+  },
+  "exportId": "BUNKER-01-COMPONENT-MANIFEST",
+  "exportType": "SYNTHETIC_COMPONENT_MANIFEST_EXPORT",
+  "habitatDailyOperatingDemandIncluded": false,
+  "notice": "Synthetic component identity for a future spares study. electricEnergy_kWh is the one-time construction value and null means unknown, not zero. The register supplies no failure rates, repair times or spares quantities, and this manifest authorizes no physical work.",
+  "physicalValidationPerformed": false,
+  "projectId": "BUNKER-01",
+  "provenance": {
+    "aiAuthored": true,
+    "ownerSupplied": false,
+    "physicalValidationPerformed": false,
+    "siteSupplied": false,
+    "sourceType": "SYNTHETIC_AGENT_AUTHORED",
+    "statement": "Synthetic calculator demonstration only; no owner/site evidence, engineering review, construction release or physical validation."
+  },
+  "schemaVersion": "1.0.0",
+  "sourceId": "BUNKER-01-SYNTHETIC-PLAN",
+  "sourceRevisionMethod": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators) of parsed source content; an integrity fingerprint, not a release or review status",
+  "sources": [
+    {
+      "canonicalPath": "examples/bunker/synthetic-bunker01.json",
+      "revision": "sha256:b60b2fff66a3a33058dfb475e4c63df46e0d4f01311834d955fffac93539fab9",
+      "role": "ENERGY_ASSUMPTIONS",
+      "sourceId": "BUNKER-01-SYNTHETIC-PLAN"
+    },
+    {
+      "canonicalPath": "projects/bunker01/construction/work-breakdown.csv",
+      "revision": "sha256:1eda784deaf94182498b5c8b28f9aec4c47a54464eb231c0148461d6666f87a1",
+      "role": "WORK_PACKAGE_REGISTER",
+      "sourceId": "BUNKER-01-WORK-BREAKDOWN"
+    },
+    {
+      "canonicalPath": "projects/bunker01/construction/fleet-register.csv",
+      "revision": "sha256:ed9471a26de35f71d17ce0692cef3d3459bb9f847a7c7ca3fee56f153894f7fa",
+      "role": "FLEET_REGISTER",
+      "sourceId": "BUNKER-01-FLEET-REGISTER"
+    }
+  ],
+  "sparesStudyInput": true,
+  "status": "SYNTHETIC_UNREVIEWED",
+  "unknownEnergyIds": [
+    "BF-006",
+    "BW-001",
+    "BW-002",
+    "BW-003",
+    "BW-004",
+    "BW-005",
+    "BW-006",
+    "BW-010",
+    "BW-011",
+    "BW-012",
+    "BW-013",
+    "BW-015",
+    "BW-017",
+    "BW-021",
+    "BW-022"
+  ]
+}

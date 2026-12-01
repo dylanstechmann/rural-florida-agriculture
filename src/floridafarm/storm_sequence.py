@@ -4,8 +4,11 @@ This module is NON-OPERATIONAL simulation bookkeeping. It wraps the bounded
 `simulate_day` interval simulation over a sequence of synthetic storm days,
 carrying battery and water state forward by deep-copying the base scenario
 per day, and it keeps a descriptive ledger of yard tasks deferred from storm
-days into later-day backlog. It has no actuator, hardware, network or clock
-interface and never authorizes physical work or agronomic decisions.
+days into later-day backlog. A day whose sequence entry declares no yard-task
+record is marked as missing (never silently read as zero), and an optional
+served-versus-deferred summary report can be derived from a finished receipt.
+It has no actuator, hardware, network or clock interface and never authorizes
+physical work or agronomic decisions.
 """
 
 import copy
@@ -30,6 +33,7 @@ from .yard import (
 
 STORM_SEQUENCE_INPUT_SCHEMA = "synthetic-farm-storm-sequence-input/1"
 STORM_SEQUENCE_SCHEMA = "synthetic-farm-storm-sequence/1"
+STORM_SEQUENCE_REPORT_SCHEMA = "synthetic-farm-storm-sequence-report/1"
 MAX_SEQUENCE_DAYS = 14
 _SEQUENCE_DOC_KEYS = {"schema", "description", "notes", "days"}
 _SEQUENCE_DOC_REQUIRED = {"schema", "days"}
@@ -94,7 +98,9 @@ def load_storm_sequence(sequence_path, base_cfg):
     replacements) and may schedule an optional makeup-water outage window plus
     a list of synthetic yard tasks in the yard-schedule task shape. Task IDs
     must be unique across the whole sequence so the deferral ledger stays
-    unambiguous.
+    unambiguous. A day that omits (or nulls) `yard_tasks` is tracked as
+    `yard_tasks_status: "missing"` instead of silently becoming an empty task
+    list; an explicitly empty list stays a declared zero.
     """
     raw = Path(sequence_path).read_bytes()
     sequence_sha256 = hashlib.sha256(raw).hexdigest()
@@ -127,6 +133,7 @@ def load_storm_sequence(sequence_path, base_cfg):
             "grid_available_by_interval": None,
             "solar_power_kw_by_interval": None,
             "yard_tasks": [],
+            "yard_tasks_status": "missing",
         }
         if "makeup_outage" in day and day["makeup_outage"] is not None:
             normalized["makeup_outage"] = _makeup_outage(day["makeup_outage"], f"{path}.makeup_outage")
@@ -142,6 +149,7 @@ def load_storm_sequence(sequence_path, base_cfg):
         if raw_tasks is not None:
             if not isinstance(raw_tasks, list):
                 raise IndoorScenarioError(f"{path}.yard_tasks must be a list")
+            normalized["yard_tasks_status"] = "declared_empty" if not raw_tasks else "declared"
             if raw_tasks:
                 tasks, _ = _load_schedule_tasks(raw_tasks)
                 for task in tasks:
@@ -320,7 +328,7 @@ def simulate_storm_days(config_path, sequence_path, manifest_path, expected_dige
 
         carry_charge = float(energy["battery_final_charge_kwh"])
         carry_water = float(water["final_stock_l"])
-        day_reports.append({
+        day_report = {
             "day_index": day_index,
             "label": day["label"],
             "scenario_overrides": {
@@ -362,7 +370,10 @@ def simulate_storm_days(config_path, sequence_path, manifest_path, expected_dige
                 "closing_kwh": _clean_float(closing_backlog),
                 "entries": backlog_rows,
             },
-        })
+        }
+        if day["yard_tasks_status"] == "missing":
+            day_report["yard_tasks_status"] = "missing"
+        day_reports.append(day_report)
         total_curtailed += energy["solar_curtailed_kwh"]
         total_shed_critical += energy["shed_critical_kwh"]
         total_shed_noncritical += energy["shed_noncritical_kwh"]
@@ -370,6 +381,29 @@ def simulate_storm_days(config_path, sequence_path, manifest_path, expected_dige
         total_yard_credited += math.fsum(row["credited_kwh"] for row in task_rows)
         total_backlog_recredited += recredited_total
         total_newly_deferred += newly_deferred
+
+    totals = {
+        "day_count": len(days),
+        "solar_curtailed_kwh": _clean_float(total_curtailed),
+        "shed_critical_kwh": _clean_float(total_shed_critical),
+        "shed_noncritical_kwh": _clean_float(total_shed_noncritical),
+        "yard_requested_kwh": _clean_float(total_yard_requested),
+        "yard_credited_kwh": _clean_float(total_yard_credited),
+        "yard_unserved_kwh": _clean_float(total_yard_requested - total_yard_credited),
+        "backlog_recredited_kwh": _clean_float(total_backlog_recredited),
+        "newly_deferred_kwh": _clean_float(total_newly_deferred),
+        "final_backlog_kwh": _clean_float(closing_backlog),
+        "final_battery_charge_kwh": _clean_float(carry_charge),
+        "final_water_stock_l": _clean_float(carry_water),
+    }
+    missing_task_days = [
+        {"day_index": day["day_index"], "label": day["label"]}
+        for day in day_reports
+        if day.get("yard_tasks_status") == "missing"
+    ]
+    if missing_task_days:
+        totals["yard_task_records_missing"] = missing_task_days
+        totals["yard_totals_complete"] = False
 
     receipt = {
         "schema": STORM_SEQUENCE_SCHEMA,
@@ -401,20 +435,7 @@ def simulate_storm_days(config_path, sequence_path, manifest_path, expected_dige
             "remaining interval surplus."
         ),
         "days": day_reports,
-        "totals": {
-            "day_count": len(days),
-            "solar_curtailed_kwh": _clean_float(total_curtailed),
-            "shed_critical_kwh": _clean_float(total_shed_critical),
-            "shed_noncritical_kwh": _clean_float(total_shed_noncritical),
-            "yard_requested_kwh": _clean_float(total_yard_requested),
-            "yard_credited_kwh": _clean_float(total_yard_credited),
-            "yard_unserved_kwh": _clean_float(total_yard_requested - total_yard_credited),
-            "backlog_recredited_kwh": _clean_float(total_backlog_recredited),
-            "newly_deferred_kwh": _clean_float(total_newly_deferred),
-            "final_backlog_kwh": _clean_float(closing_backlog),
-            "final_battery_charge_kwh": _clean_float(carry_charge),
-            "final_water_stock_l": _clean_float(carry_water),
-        },
+        "totals": totals,
         "assumptions": [
             "Synthetic multi-day storm-sequence bookkeeping only; no actuator, hardware control, or field authorization.",
             "Battery charge and water stock carry between days; solar, grid outages, task powers and all reserves remain invented software inputs.",
@@ -424,3 +445,140 @@ def simulate_storm_days(config_path, sequence_path, manifest_path, expected_dige
         ],
     }
     return receipt
+
+
+def receipt_bytes(receipt):
+    """Serialize a storm-sequence receipt exactly as the CLI writes it."""
+    return (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def render_storm_sequence_report(receipt):
+    """Derive a synthetic served-versus-deferred summary report from a receipt.
+
+    The report is additive bookkeeping over an existing
+    `synthetic-farm-storm-sequence/1` receipt. It keeps per-day battery/water
+    carry, backlog figures, role-level served-versus-deferred kWh totals,
+    units, time basis and input provenance explicit across consecutive days.
+    A day whose receipt carries `yard_tasks_status: "missing"` (no declared
+    task record in the sequence input) keeps null task figures in the report
+    and is listed under `totals.missing_task_record_days`, distinct from a
+    measured zero. No physical operation or agronomic claim is added.
+    """
+    if not isinstance(receipt, dict) or receipt.get("schema") != STORM_SEQUENCE_SCHEMA:
+        raise IndoorScenarioError(
+            f"storm sequence report needs a {STORM_SEQUENCE_SCHEMA!r} receipt"
+        )
+    days = receipt["days"]
+
+    task_roles = {}
+    for day in days:
+        for row in day["yard_tasks"]:
+            task_roles[row["task_id"]] = row["role_class"]
+
+    def empty_role():
+        return {
+            "requested_kwh": 0.0,
+            "served_kwh": 0.0,
+            "deferred_kwh": 0.0,
+            "backlog_recredited_kwh": 0.0,
+        }
+
+    role_totals = {}
+    missing_days = []
+    day_rows = []
+    for day in days:
+        missing = day.get("yard_tasks_status") == "missing"
+        if missing:
+            missing_days.append({"day_index": day["day_index"], "label": day["label"]})
+        roles = {}
+        for row in day["yard_tasks"]:
+            role = roles.setdefault(row["role_class"], empty_role())
+            role["requested_kwh"] += row["requested_kwh"]
+            role["served_kwh"] += row["credited_kwh"]
+            role["deferred_kwh"] += row["unserved_kwh"]
+        for entry in day["backlog"]["entries"]:
+            role_class = task_roles.get(entry["task_id"])
+            if role_class is None:
+                raise IndoorScenarioError(
+                    f"Backlog entry {entry['task_id']!r} has no matching task record in the receipt"
+                )
+            role = roles.setdefault(role_class, empty_role())
+            role["backlog_recredited_kwh"] += entry["recredited_kwh"]
+        for role_class, role in roles.items():
+            merged = role_totals.setdefault(role_class, empty_role())
+            for key, value in role.items():
+                merged[key] += value
+        day_rows.append({
+            "day_index": day["day_index"],
+            "label": day["label"],
+            "task_record_status": "missing" if missing else "declared",
+            "state_carry_in": dict(day["state_carry_in"]),
+            "state_carry_out": dict(day["state_carry_out"]),
+            "backlog": {
+                "opening_kwh": day["backlog"]["opening_kwh"],
+                "recredited_kwh": day["backlog"]["recredited_kwh"],
+                "newly_deferred_kwh": None if missing else day["backlog"]["newly_deferred_kwh"],
+                "closing_kwh": day["backlog"]["closing_kwh"],
+            },
+            "roles": None if missing else {
+                role_class: {key: _clean_float(value) for key, value in role.items()}
+                for role_class, role in roles.items()
+            },
+        })
+
+    totals = {
+        "day_count": len(days),
+        "days_with_task_records": len(days) - len(missing_days),
+        "days_missing_task_records": len(missing_days),
+        "missing_task_record_days": missing_days,
+        "complete": not missing_days,
+        "requested_kwh": _clean_float(math.fsum(r["requested_kwh"] for r in role_totals.values())),
+        "served_kwh": _clean_float(math.fsum(r["served_kwh"] for r in role_totals.values())),
+        "deferred_kwh": _clean_float(math.fsum(r["deferred_kwh"] for r in role_totals.values())),
+        "backlog_recredited_kwh": _clean_float(
+            math.fsum(r["backlog_recredited_kwh"] for r in role_totals.values())
+        ),
+        "final_backlog_kwh": receipt["totals"]["final_backlog_kwh"],
+        "roles": {
+            role_class: {key: _clean_float(value) for key, value in role.items()}
+            for role_class, role in role_totals.items()
+        },
+    }
+
+    return {
+        "schema": STORM_SEQUENCE_REPORT_SCHEMA,
+        "scope": "simulation_only",
+        "below_grade_rooms": False,
+        "physical_operation_authorized": False,
+        "agronomic_claim_allowed": False,
+        "measured_field_performance": False,
+        "source_receipt": {
+            "schema": STORM_SEQUENCE_SCHEMA,
+            "sha256": hashlib.sha256(receipt_bytes(receipt)).hexdigest(),
+        },
+        "component": dict(receipt["component"]),
+        "sequence": {
+            "input_sha256": receipt["sequence"]["input_sha256"],
+            "day_count": receipt["sequence"]["day_count"],
+            "labels": list(receipt["sequence"]["labels"]),
+        },
+        "base_scenario": dict(receipt["base_scenario"]),
+        "units": {"energy": "kWh", "water": "L", "time": "minutes"},
+        "time_basis": (
+            "Days run in listed sequence order; each day is one synthetic 1440-minute "
+            "interval day and task windows use half-open [start_minute, end_minute) minutes."
+        ),
+        "record_policy": (
+            "task_record_status is 'declared' when the sequence input supplied a yard-task "
+            "list and 'missing' when it did not; a missing day keeps null task figures and "
+            "is listed in totals.missing_task_record_days, distinct from a measured zero."
+        ),
+        "days": day_rows,
+        "totals": totals,
+        "assumptions": [
+            "Synthetic served-versus-deferred summary derived from a synthetic-farm-storm-sequence/1 receipt; bookkeeping only.",
+            "Missing task records stay missing: null figures and explicit day listings, never measured zero.",
+            "Units are kWh for energy, L for water and minutes for time; every value remains an invented software input.",
+            "No actuator, hardware, field or agronomic authorization is added or implied.",
+        ],
+    }

@@ -1,0 +1,128 @@
+{
+  "schema": "synthetic-farm-machinery-schedule-input/1",
+  "description": "Synthetic three-day machinery dispatch schedule for the elevated rural Florida fixture: OCE role-class tasks tied to pinned BUNKER-01 manifest assets and optional BW-### work-package identities, with per-day grid/solar overrides and a deferred FIFO backlog.",
+  "notes": "NON-OPERATIONAL placeholder days only. Day 1 runs tracked, wheeled and human attended-tooling tasks against the midday solar surplus; day 2 extends the convective grid outage across 12:00-19:00 so an afternoon wheeled task defers into the backlog; day 3 returns to the base storm day and re-attempts the backlog. No real equipment control, physical authorization, construction energy or agronomic claim.",
+  "days": [
+    {
+      "label": "machinery-day-1",
+      "machinery_tasks": [
+        {
+          "task_id": "bf001-spoil-staging",
+          "role_class": "tracked-concept",
+          "component_id": "BF-001",
+          "work_package_id": "BW-009",
+          "zone": "dry-yard-pad-A",
+          "charger_id": "yard-charger-1",
+          "start_minute": 600,
+          "end_minute": 690,
+          "power_kw": 8.0,
+          "notes": "Synthetic BF-001 OCE-CTL-01 spoil-staging rehearsal during the midday solar surplus"
+        },
+        {
+          "task_id": "bf006-rover-survey",
+          "role_class": "wheeled-concept",
+          "component_id": "BF-006",
+          "work_package_id": "BW-005",
+          "zone": "dry-yard-pad-B",
+          "charger_id": "yard-charger-2",
+          "start_minute": 660,
+          "end_minute": 720,
+          "power_kw": 4.0,
+          "notes": "Synthetic survey-rover positioning rehearsal tagged to the site-control work package identity only"
+        },
+        {
+          "task_id": "human-locate-walkdown",
+          "role_class": "human",
+          "work_package_id": "BW-004",
+          "zone": "utility-corridor-A",
+          "start_minute": 540,
+          "end_minute": 600,
+          "power_kw": 1.0,
+          "notes": "Synthetic attended-tooling walkdown placeholder; no labor schedule or safety review is modeled"
+        }
+      ]
+    },
+    {
+      "label": "machinery-day-2",
+      "grid_available_by_interval": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "machinery_tasks": [
+        {
+          "task_id": "bf002-excavator-bulk-staging",
+          "role_class": "tracked-concept",
+          "component_id": "BF-002",
+          "work_package_id": "BW-008",
+          "zone": "dry-yard-pad-A",
+          "charger_id": "yard-charger-1",
+          "start_minute": 600,
+          "end_minute": 660,
+          "power_kw": 50.0,
+          "notes": "Synthetic high-draw excavator-concept staging rehearsal that exceeds the interval's prorated surplus; the remainder is expected to defer into the day-3 backlog"
+        },
+        {
+          "task_id": "bf003-hauler-afternoon",
+          "role_class": "wheeled-concept",
+          "component_id": "BF-003",
+          "work_package_id": "BW-016",
+          "zone": "dry-yard-pad-C",
+          "charger_id": "yard-charger-3",
+          "start_minute": 840,
+          "end_minute": 900,
+          "power_kw": 6.0,
+          "notes": "Synthetic hauler-concept window inside the extended grid outage, still served by that interval's remaining curtailed solar"
+        }
+      ]
+    },
+    {
+      "label": "machinery-day-3",
+      "machinery_tasks": [
+        {
+          "task_id": "bf001-backfill-compaction",
+          "role_class": "tracked-concept",
+          "component_id": "BF-001",
+          "work_package_id": "BW-016",
+          "zone": "dry-yard-pad-A",
+          "charger_id": "yard-charger-1",
+          "start_minute": 600,
+          "end_minute": 660,
+          "power_kw": 6.0,
+          "notes": "Synthetic BF-001 recovery-day compaction rehearsal alongside the re-attempted backlog"
+        },
+        {
+          "task_id": "humanoid-tote-handoff",
+          "role_class": "humanoid-concept",
+          "zone": "dry-yard-zone-C",
+          "charger_id": "yard-charger-4",
+          "start_minute": 660,
+          "end_minute": 750,
+          "power_kw": 2.0,
+          "notes": "Synthetic pocket-pal inert tote-handoff rehearsal with no pinned component identity"
+        }
+      ]
+    }
+  ]
+}
