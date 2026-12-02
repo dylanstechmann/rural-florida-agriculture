@@ -166,6 +166,34 @@ Uncrewed `satellite-platform` hosts no farm module and receives zero tasks.
 `rural-florida-agriculture` declares `capabilities: []` and
 `longevity_links: []` with an explicit `longevity_note`.
 
+## Phase 4 three-regime comparison (`emit-deep-space-cea-comparison`)
+
+Phase 4 vendors the frozen Phase 3 hub allocation CSVs from
+`habitat-resource-sandbox` (commit `6bc04917`) into
+`examples/settlement-004/allocation/` (`task-assignments.csv`,
+`site-summary.csv`, `counterfactual-cap-inc.csv`) and adds
+`src/floridafarm/deep_space_cea_comparison.py` (`emit-deep-space-cea-comparison`)
+to emit `examples/settlement-004/deep-space-cea-comparison.json`
+(`floridafarm-deep-space-cea-comparison/1`):
+
+```bash
+PYTHONPATH=src python3 -B -m floridafarm emit-deep-space-cea-comparison \
+  --out examples/settlement-004/deep-space-cea-comparison.json
+```
+
+It extracts all 23 `zone_id == "farm"` rows (`116 h/wk` total across all 9
+sites: `25 h/wk` automated, `91 h/wk` crew) and compares rural Florida open-air
+subtropical field operations (`39 h/wk` baseline / `35` wet / `41` dry,
+`64.1026%` baseline automated, `78 kWh/wk` midday solar-surplus charging),
+terrestrial/planetary enclosed CEA across 6 crewed habitats (`72 h/wk`, `0%`
+baseline automated, all 6 sites saturating humanoids in `same_fleet`), and
+`deep-space-ship` capillary microgravity CEA (`5 h/wk`, `0%` baseline
+automated, Ledger 4 `41.9625 L/day` makeup / `0.121110 kW` delivery & degasser
+overhead, Ledger 5 zero local ISRU) alongside simulation-only `R0`
+`CAP-INC-03`/`05`/`02` counterfactual lift. See
+`docs/settlement-004-cea-comparison.md` for full 9-site tables, counterfactual
+bounds, and caveats.
+
 ## Pinned SHA-256 digests
 
 | Artifact | Bytes | SHA-256 |
@@ -174,6 +202,10 @@ Uncrewed `satellite-platform` hosts no farm module and receives zero tasks.
 | `src/floridafarm/settlement_004_contract.py` (vendored) | 47100 | `79caca0e4e5c874382bf08ba822a8ce6b73cd934e2cd99ef1244705afa416a47` |
 | `examples/settlement-004/solar-microgrid-coupling.json` (generated) | 35886 | `f787a6227b1c9f4cd49d62c3a7e3e7530e243e961572f957b82acb2d4d50b4bf` |
 | `examples/settlement-004/operations-contribution.json` (generated) | 15594 | `09a2f2b879e87cedd5280d57451bf8c410a89475a9ce99368a342aec5843b872` |
+| `examples/settlement-004/allocation/task-assignments.csv` (vendored, hub `6bc04917`) | 88578 | `43599731aef179761a8af668b6924bee0e7ea557a8e42153152b929889f9e22e` |
+| `examples/settlement-004/allocation/site-summary.csv` (vendored, hub `6bc04917`) | 1432 | `14bfa63719dc28f845a0505269a60aeffb91675e274f39c168cc789db6f5aac2` |
+| `examples/settlement-004/allocation/counterfactual-cap-inc.csv` (vendored, hub `6bc04917`) | 6279 | `dda2488f7ee05d3e9878482934e469fc5c8245400f486cda65e166008ebf0776` |
+| `examples/settlement-004/deep-space-cea-comparison.json` (generated, Phase 4) | 115086 | `e87b614031e64de7848ffdf403d595d7f963e16219c42d467d86c8df7fdab4ec` |
 | `examples/settlement-003/weekly-operations-calendar.json` (untouched) | 276924 | `7e386f9f5b0c5b27afd4e6c11fa18d2fbcb75dbadc5c2591d6164c62da29825e` |
 | `examples/settlement-003/operations-contribution.json` (untouched) | 12580 | `060cced164d3326b0cce23c1f724e732efbc2a6c3afd5b0e9a3483e629b92ff2` |
 | `src/floridafarm/settlement_operations.py` (untouched) | 43666 | `fb45a5010c0db2917913efa9fc7dfab8d63b81b9a0612ff7718751b9122ec402` |

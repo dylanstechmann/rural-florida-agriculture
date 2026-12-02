@@ -6,6 +6,14 @@ import json
 from pathlib import Path
 
 from .config import load_scenario
+from .deep_space_cea_comparison import (
+    DEFAULT_CEA_COMPARISON_OUT_PATH,
+    DEFAULT_COUNTERFACTUAL_V4_PATH,
+    DEFAULT_SETTLEMENT_V2_CONTRIBUTION_PATH,
+    DEFAULT_SITE_SUMMARY_V4_PATH,
+    DEFAULT_TASK_ASSIGNMENTS_V4_PATH,
+    emit_deep_space_cea_comparison,
+)
 from .farm_operations import (
     DEFAULT_FARM_TASKS_PATH,
     DEFAULT_OPERATIONS_CONTRIBUTION_PATH,
@@ -255,7 +263,76 @@ def main(argv=None):
     settle4.add_argument("--coupling-out", type=Path, default=None,
                          help="Optional output path for canonical floridafarm-solar-microgrid-coupling/1 JSON")
 
+    cea_cmp = sub.add_parser(
+        "emit-deep-space-cea-comparison",
+        help=(
+            "emit settlement-004 Phase 4 Florida Field vs Terrestrial CEA vs "
+            "Deep-Space Capillary Hydroponics comparison JSON"
+        ),
+    )
+    cea_cmp.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V4_PATH,
+                         help="Path to vendored settlement-operations-scenario/2 JSON file")
+    cea_cmp.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the settlement-004 scenario file")
+    cea_cmp.add_argument("--task-assignments", type=Path, default=DEFAULT_TASK_ASSIGNMENTS_V4_PATH,
+                         help="Path to vendored settlement-004 Phase 3 task-assignments.csv")
+    cea_cmp.add_argument("--expect-task-assignments-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for task-assignments.csv")
+    cea_cmp.add_argument("--site-summary", type=Path, default=DEFAULT_SITE_SUMMARY_V4_PATH,
+                         help="Path to vendored settlement-004 Phase 3 site-summary.csv")
+    cea_cmp.add_argument("--expect-site-summary-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for site-summary.csv")
+    cea_cmp.add_argument("--counterfactual", type=Path, default=DEFAULT_COUNTERFACTUAL_V4_PATH,
+                         help="Path to vendored settlement-004 Phase 3 counterfactual-cap-inc.csv")
+    cea_cmp.add_argument("--expect-counterfactual-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for counterfactual-cap-inc.csv")
+    cea_cmp.add_argument("--solar-coupling", type=Path, default=DEFAULT_SOLAR_COUPLING_OUT_PATH,
+                         help="Path to frozen settlement-004 solar-microgrid-coupling.json")
+    cea_cmp.add_argument("--expect-solar-coupling-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for solar-microgrid-coupling.json")
+    cea_cmp.add_argument("--operations-contribution", type=Path, default=DEFAULT_OPERATIONS_V4_OUT_PATH,
+                         help="Path to frozen settlement-004 operations-contribution.json")
+    cea_cmp.add_argument("--expect-operations-contribution-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for operations-contribution.json")
+    cea_cmp.add_argument("--farm-tasks", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                         help="Path to frozen settlement-003 farm-operations-tasks.json")
+    cea_cmp.add_argument("--expect-farm-tasks-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for farm-operations-tasks.json")
+    cea_cmp.add_argument("--settlement-v2-contribution", type=Path, default=DEFAULT_SETTLEMENT_V2_CONTRIBUTION_PATH,
+                         help="Path to frozen settlement-002 contribution.json")
+    cea_cmp.add_argument("--expect-settlement-v2-contribution-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for settlement-002 contribution.json")
+    cea_cmp.add_argument("--out", type=Path, default=DEFAULT_CEA_COMPARISON_OUT_PATH,
+                         help="Output path for canonical floridafarm-deep-space-cea-comparison/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-deep-space-cea-comparison":
+        try:
+            cmp_payload, _ = emit_deep_space_cea_comparison(
+                args.out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                task_assignments_path=args.task_assignments,
+                expected_task_assignments_sha256=args.expect_task_assignments_sha256,
+                site_summary_path=args.site_summary,
+                expected_site_summary_sha256=args.expect_site_summary_sha256,
+                counterfactual_path=args.counterfactual,
+                expected_counterfactual_sha256=args.expect_counterfactual_sha256,
+                solar_coupling_path=args.solar_coupling,
+                expected_solar_coupling_sha256=args.expect_solar_coupling_sha256,
+                operations_contribution_path=args.operations_contribution,
+                expected_operations_contribution_sha256=args.expect_operations_contribution_sha256,
+                farm_tasks_path=args.farm_tasks,
+                expected_farm_tasks_sha256=args.expect_farm_tasks_sha256,
+                settlement_v2_contribution_path=args.settlement_v2_contribution,
+                expected_settlement_v2_contribution_sha256=args.expect_settlement_v2_contribution_sha256,
+            )
+        except (OSError, ValueError) as error:
+            cea_cmp.error(str(error))
+        print(
+            f"wrote {args.out} ({len(cmp_payload)} bytes, sha256={sha256_bytes(cmp_payload)})"
+        )
+        return 0
     if args.cmd == "emit-solar-microgrid-coupling":
         try:
             coup_payload, _ = emit_solar_microgrid_coupling(

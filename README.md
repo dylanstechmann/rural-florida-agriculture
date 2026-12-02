@@ -96,6 +96,7 @@ rural-florida-agriculture/
 │   ├── settlement-003.md              # synthetic settlement-003 parcel task catalog and operations notes
 │   ├── settlement-003-calendar.md     # synthetic settlement-003 rural Florida Mon-Sat weekly operations calendar notes
 │   ├── settlement-004.md              # synthetic settlement-004 solar-microgrid coupling and operations contribution notes
+│   ├── settlement-004-cea-comparison.md # synthetic settlement-004 Phase 4 Florida field vs CEA vs deep-space hydroponics comparison
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
 ├── examples/settlement-001/
 │   ├── scenario.json                  # vendored canonical settlement-scenario/1 contract
@@ -111,9 +112,11 @@ rural-florida-agriculture/
 │   ├── operations-contribution.json   # GENERATED farm operations-contribution/1 JSON (tests pin it)
 │   └── weekly-operations-calendar.json # GENERATED Mon-Sat rural Florida weekly operations calendar (tests pin it)
 ├── examples/settlement-004/
+│   ├── allocation/                    # vendored Phase 3 hub allocation CSVs (task-assignments, site-summary, counterfactual-cap-inc)
 │   ├── scenario.json                  # vendored canonical settlement-operations-scenario/2 contract
 │   ├── solar-microgrid-coupling.json  # GENERATED Mon-Sat solar-surplus charging & battery headroom coupling (tests pin it)
-│   └── operations-contribution.json   # GENERATED farm operations-contribution/2 JSON with deep-space-ship tasks (tests pin it)
+│   ├── operations-contribution.json   # GENERATED farm operations-contribution/2 JSON with deep-space-ship tasks (tests pin it)
+│   └── deep-space-cea-comparison.json # GENERATED Phase 4 three-regime Florida/CEA/deep-space comparison JSON (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
 └── viz/
@@ -392,12 +395,12 @@ wet-season (`80.75 h/wk`), and dry-season (`86.75 h/wk`) variants plus daily
 midday solar-surplus charging blocks (`10:00`–`12:30`); see
 `docs/settlement-003-calendar.md`.
 
-### Settlement-004 solar-microgrid coupling and operations contribution (`emit-solar-microgrid-coupling`, `emit-settlement-004`)
+### Settlement-004 solar-microgrid coupling, operations contribution, and three-regime CEA comparison (`emit-solar-microgrid-coupling`, `emit-settlement-004`, `emit-deep-space-cea-comparison`)
 
 `src/floridafarm/settlement_004.py` (with vendored contract validator
-`src/floridafarm/settlement_004_contract.py`) adds two synthetic
-`settlement-004` fixtures while leaving all `settlement-001`..`003` artifacts
-untouched:
+`src/floridafarm/settlement_004_contract.py`) and
+`src/floridafarm/deep_space_cea_comparison.py` add synthetic `settlement-004`
+fixtures while leaving all `settlement-001`..`003` artifacts untouched:
 
 - `emit-solar-microgrid-coupling` emits
   `examples/settlement-004/solar-microgrid-coupling.json`
@@ -414,7 +417,18 @@ untouched:
   hydroponics tasks tied to `habitat-resource-sandbox` Ledger 4
   `microgravity_fluid_and_ventilation_separation`; `capabilities: []`,
   `longevity_links: []` with honest `longevity_note`).
+- `emit-deep-space-cea-comparison` consumes the vendored Phase 3 hub allocation
+  CSVs (`examples/settlement-004/allocation/task-assignments.csv`,
+  `site-summary.csv`, `counterfactual-cap-inc.csv`) plus frozen Phase 2
+  fixtures to emit `examples/settlement-004/deep-space-cea-comparison.json`
+  (`floridafarm-deep-space-cea-comparison/1`), comparing rural Florida open-air
+  field operations (`39 h/wk`, `64.1026%` baseline automated, `78 kWh/wk`
+  midday solar-surplus charging), terrestrial/planetary enclosed CEA across 6
+  crewed habitats (`72 h/wk`, `0%` baseline automated), and `deep-space-ship`
+  microgravity capillary hydroponics (`5 h/wk`, Ledger 4 `41.9625 L/day` makeup
+  / `0.121110 kW` delivery overhead, zero local ISRU) alongside simulation-only
+  `R0` `CAP-INC-03`/`05`/`02` counterfactual lift.
 
-See `docs/settlement-004.md` for exact regeneration commands, read-only hub
-validation, seasonal battery reserve headroom tables, and pinned SHA-256
-digests.
+See `docs/settlement-004.md` and `docs/settlement-004-cea-comparison.md` for
+exact regeneration commands, read-only hub validation, seasonal battery reserve
+headroom tables, 9-site regime matrices, and pinned SHA-256 digests.
