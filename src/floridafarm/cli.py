@@ -17,6 +17,12 @@ from .indoor import (
 )
 from .indoor_report import render_indoor_json, render_indoor_markdown
 from .machinery import machinery_dispatch_bytes, simulate_machinery_dispatch
+from .operations_calendar import (
+    DEFAULT_CALENDAR_OUT_PATH,
+    DEFAULT_SITE_SUMMARY_PATH,
+    DEFAULT_TASK_ASSIGNMENTS_PATH,
+    emit_operations_calendar,
+)
 from .report import render_report
 from .settlement import (
     DEFAULT_CAMPUS_CONFIG_PATH,
@@ -167,7 +173,61 @@ def main(argv=None):
     settle3.add_argument("--tasks-out", type=Path, default=DEFAULT_FARM_TASKS_PATH,
                          help="Output path for canonical synthetic-farm-operations-tasks/1 JSON")
 
+    cal = sub.add_parser(
+        "emit-operations-calendar",
+        help="emit settlement-003 rural Florida Mon-Sat weekly operations calendar JSON",
+    )
+    cal.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V3_PATH,
+                     help="Path to vendored settlement-operations-scenario/1 JSON file")
+    cal.add_argument("--expect-scenario-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for the scenario file")
+    cal.add_argument("--farm-tasks", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                     help="Path to synthetic-farm-operations-tasks/1 JSON file")
+    cal.add_argument("--expect-farm-tasks-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for farm-operations-tasks.json")
+    cal.add_argument("--task-assignments", type=Path, default=DEFAULT_TASK_ASSIGNMENTS_PATH,
+                     help="Path to vendored Phase 3 task-assignments.csv")
+    cal.add_argument("--expect-task-assignments-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for task-assignments.csv")
+    cal.add_argument("--site-summary", type=Path, default=DEFAULT_SITE_SUMMARY_PATH,
+                     help="Path to vendored Phase 3 site-summary.csv")
+    cal.add_argument("--expect-site-summary-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for site-summary.csv")
+    cal.add_argument("--yard-tasks", type=Path, default=DEFAULT_YARD_TASKS_PATH,
+                     help="Path to yard-schedule-example.json fixture")
+    cal.add_argument("--expect-yard-tasks-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for yard-schedule-example.json")
+    cal.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                     help="Path to florida-elevated-humid-storm.json fixture")
+    cal.add_argument("--expect-indoor-config-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    cal.add_argument("--out", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
+                     help="Output path for canonical floridafarm-weekly-operations-calendar/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-operations-calendar":
+        try:
+            cal_payload, _ = emit_operations_calendar(
+                args.out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                farm_tasks_path=args.farm_tasks,
+                expected_farm_tasks_sha256=args.expect_farm_tasks_sha256,
+                task_assignments_path=args.task_assignments,
+                expected_task_assignments_sha256=args.expect_task_assignments_sha256,
+                site_summary_path=args.site_summary,
+                expected_site_summary_sha256=args.expect_site_summary_sha256,
+                yard_tasks_path=args.yard_tasks,
+                expected_yard_tasks_sha256=args.expect_yard_tasks_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+            )
+        except (OSError, ValueError) as error:
+            cal.error(str(error))
+        print(
+            f"wrote {args.out} ({len(cal_payload)} bytes, sha256={sha256_bytes(cal_payload)})"
+        )
+        return 0
     if args.cmd == "emit-settlement-003":
         try:
             contrib_payload, tasks_payload, _, _ = emit_settlement_003(

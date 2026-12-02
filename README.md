@@ -94,6 +94,7 @@ rural-florida-agriculture/
 │   ├── settlement-001.md              # synthetic settlement-001 farm rollup and provenance notes
 │   ├── settlement-002.md              # synthetic settlement-002 7-site profile and caloric sensitivity notes
 │   ├── settlement-003.md              # synthetic settlement-003 parcel task catalog and operations notes
+│   ├── settlement-003-calendar.md     # synthetic settlement-003 rural Florida Mon-Sat weekly operations calendar notes
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
 ├── examples/settlement-001/
 │   ├── scenario.json                  # vendored canonical settlement-scenario/1 contract
@@ -103,9 +104,11 @@ rural-florida-agriculture/
 │   ├── caloric-sensitivity.json       # GENERATED opt-in low/ref/high kcal sensitivity JSON (tests pin it)
 │   └── contribution.json              # GENERATED 7-site farm settlement-contribution/2 JSON (tests pin it)
 ├── examples/settlement-003/
+│   ├── allocation/                    # vendored Phase 3 hub allocation CSVs (task-assignments.csv, site-summary.csv)
 │   ├── scenario.json                  # vendored canonical settlement-operations-scenario/1 contract
 │   ├── farm-operations-tasks.json     # GENERATED Florida parcel wet/dry seasonal task catalog (tests pin it)
-│   └── operations-contribution.json   # GENERATED farm operations-contribution/1 JSON (tests pin it)
+│   ├── operations-contribution.json   # GENERATED farm operations-contribution/1 JSON (tests pin it)
+│   └── weekly-operations-calendar.json # GENERATED Mon-Sat rural Florida weekly operations calendar (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
 └── viz/
@@ -360,7 +363,7 @@ placeholder caloric sensitivity bands, cross-zone services (including planned
 `fabrication_bay_time`), open gates (`BG-001..015` UNRESOLVED,
 `sustainability: not_assessed`), and pinned SHA-256 digests.
 
-### Settlement-003 operations contribution (`emit-settlement-003`)
+### Settlement-003 operations contribution and weekly calendar (`emit-settlement-003`, `emit-operations-calendar`)
 
 `src/floridafarm/farm_operations.py` (with vendored contract validator
 `src/floridafarm/settlement_operations.py`) emits the synthetic
@@ -370,3 +373,16 @@ placeholder caloric sensitivity bands, cross-zone services (including planned
 (`examples/settlement-003/operations-contribution.json`, 9 parcel tasks plus 6
 crewed-habitat CEA tasks, `sustainability: not_assessed`); see
 `docs/settlement-003.md`.
+
+`src/floridafarm/operations_calendar.py` (`emit-operations-calendar`) consumes
+the vendored Phase 3 hub allocation tables
+(`examples/settlement-003/allocation/task-assignments.csv` and
+`site-summary.csv`), `examples/settlement-003/farm-operations-tasks.json`,
+`config/yard-schedule-example.json`, and
+`config/florida-elevated-humid-storm.json` to emit the deterministic Mon–Sat
+weekly operations calendar for `earth-surface-rural-florida`
+(`examples/settlement-003/weekly-operations-calendar.json`, schema
+`floridafarm-weekly-operations-calendar/1`) with baseline (`84.75 h/wk`),
+wet-season (`80.75 h/wk`), and dry-season (`86.75 h/wk`) variants plus daily
+midday solar-surplus charging blocks (`10:00`–`12:30`); see
+`docs/settlement-003-calendar.md`.

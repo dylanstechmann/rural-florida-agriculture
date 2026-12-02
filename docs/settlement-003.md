@@ -107,6 +107,26 @@ emits 6 scale-tiered CEA tasks covering all 6 crewed habitat sites (all
 | Compact 1-zone (`0.25x`) | `orbital-station`, `sky-island` | `3` | `1.5` | `4.5` |
 | No farm / deferred | `satellite-platform`, `deep-space-ship` | `0` (omitted) | `0` (omitted) | `0` |
 
+## Phase 4 weekly operations calendar (`emit-operations-calendar`)
+
+Phase 4 vendors the frozen Phase 3 hub allocation tables from
+`habitat-resource-sandbox` (commit `00508c63`) into
+`examples/settlement-003/allocation/task-assignments.csv` and
+`examples/settlement-003/allocation/site-summary.csv`, and emits the
+deterministic Mon–Sat weekly operations calendar for
+`earth-surface-rural-florida` (`26` task units, `84.75 h/wk` baseline /
+`80.75 h/wk` wet season / `86.75 h/wk` dry season, midday `10:00`–`12:30`
+solar-surplus charging for CTL-01 and follow-me drone batteries) via:
+
+```bash
+PYTHONPATH=src python3 -B -m floridafarm emit-operations-calendar \
+  --out examples/settlement-003/weekly-operations-calendar.json
+```
+
+See `docs/settlement-003-calendar.md` for the Mon–Sat performer schedule,
+midday solar-surplus charging alignment with `config/yard-schedule-example.json`
+and `config/florida-elevated-humid-storm.json`, and wet/dry season comparison.
+
 ## Open gates
 
 - Owner review and approval pending for synthetic `settlement-003` parcel tasks
@@ -128,5 +148,8 @@ emits 6 scale-tiered CEA tasks covering all 6 crewed habitat sites (all
 | `src/floridafarm/settlement_operations.py` | 43666 | `fb45a5010c0db2917913efa9fc7dfab8d63b81b9a0612ff7718751b9122ec402` |
 | `examples/settlement-003/farm-operations-tasks.json` | 16226 | `3d9b6ab6e8be44a99de552fd6c87ce22aa9fc5c05b51da4e26e9010bb0c0075e` |
 | `examples/settlement-003/operations-contribution.json` | 12580 | `060cced164d3326b0cce23c1f724e732efbc2a6c3afd5b0e9a3483e629b92ff2` |
+| `examples/settlement-003/allocation/task-assignments.csv` (vendored, hub `00508c63`) | 58040 | `0e73d982f5144aea876083c8b609c3e941a16a8ce5a08a9a8041407f1d7d1d12` |
+| `examples/settlement-003/allocation/site-summary.csv` (vendored, hub `00508c63`) | 1371 | `5d8506448738a1e22b480001dc7b0a85fac595ae87d881731caa9fc5fa060d74` |
+| `examples/settlement-003/weekly-operations-calendar.json` | 276924 | `7e386f9f5b0c5b27afd4e6c11fa18d2fbcb75dbadc5c2591d6164c62da29825e` |
 | `examples/settlement-002/contribution.json` (unchanged) | 48515 | `7f71409d6db8920073b971e4c7e652752be8c549a8bb0a2af99762bd6bf13d08` |
 | `examples/settlement-001/contribution.json` (unchanged) | 10908 | `d410f7d9ae16c4f06f499b00e09a5e3ea6a214766dcae6cf7287bd357be8208c` |
