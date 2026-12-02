@@ -95,6 +95,7 @@ rural-florida-agriculture/
 │   ├── settlement-002.md              # synthetic settlement-002 7-site profile and caloric sensitivity notes
 │   ├── settlement-003.md              # synthetic settlement-003 parcel task catalog and operations notes
 │   ├── settlement-003-calendar.md     # synthetic settlement-003 rural Florida Mon-Sat weekly operations calendar notes
+│   ├── settlement-004.md              # synthetic settlement-004 solar-microgrid coupling and operations contribution notes
 │   └── indoor-simulation.json         # GENERATED indoor JSON (tests pin it)
 ├── examples/settlement-001/
 │   ├── scenario.json                  # vendored canonical settlement-scenario/1 contract
@@ -109,6 +110,10 @@ rural-florida-agriculture/
 │   ├── farm-operations-tasks.json     # GENERATED Florida parcel wet/dry seasonal task catalog (tests pin it)
 │   ├── operations-contribution.json   # GENERATED farm operations-contribution/1 JSON (tests pin it)
 │   └── weekly-operations-calendar.json # GENERATED Mon-Sat rural Florida weekly operations calendar (tests pin it)
+├── examples/settlement-004/
+│   ├── scenario.json                  # vendored canonical settlement-operations-scenario/2 contract
+│   ├── solar-microgrid-coupling.json  # GENERATED Mon-Sat solar-surplus charging & battery headroom coupling (tests pin it)
+│   └── operations-contribution.json   # GENERATED farm operations-contribution/2 JSON with deep-space-ship tasks (tests pin it)
 ├── src/floridafarm/           # daily model plus isolated indoor simulator and CLIs
 ├── tests/                     # unittest suite (stdlib only)
 └── viz/
@@ -386,3 +391,30 @@ weekly operations calendar for `earth-surface-rural-florida`
 wet-season (`80.75 h/wk`), and dry-season (`86.75 h/wk`) variants plus daily
 midday solar-surplus charging blocks (`10:00`–`12:30`); see
 `docs/settlement-003-calendar.md`.
+
+### Settlement-004 solar-microgrid coupling and operations contribution (`emit-solar-microgrid-coupling`, `emit-settlement-004`)
+
+`src/floridafarm/settlement_004.py` (with vendored contract validator
+`src/floridafarm/settlement_004_contract.py`) adds two synthetic
+`settlement-004` fixtures while leaving all `settlement-001`..`003` artifacts
+untouched:
+
+- `emit-solar-microgrid-coupling` emits
+  `examples/settlement-004/solar-microgrid-coupling.json`
+  (`floridafarm-solar-microgrid-coupling/1`), coupling Mon–Sat CTL-01
+  (`72 kWh/wk`) + drone (`6 kWh/wk`) midday charging (`78 kWh/wk`, `13 kWh/day`
+  inside `[600, 750]` min = `7.6381%` of `170.2 kWh/day` baseline curtailed
+  solar) directly against `config/florida-elevated-humid-storm.json` across
+  baseline, wet-season (Jun–Sep), and dry-season (Oct–May) profiles
+  (`sustainability: not_assessed`).
+- `emit-settlement-004` emits
+  `examples/settlement-004/operations-contribution.json`
+  (`operations-contribution/2`, `17` tasks: the `15` `settlement-003` tasks
+  plus `2` comparative `deep-space-ship` capillary/porous-tube microgravity
+  hydroponics tasks tied to `habitat-resource-sandbox` Ledger 4
+  `microgravity_fluid_and_ventilation_separation`; `capabilities: []`,
+  `longevity_links: []` with honest `longevity_note`).
+
+See `docs/settlement-004.md` for exact regeneration commands, read-only hub
+validation, seasonal battery reserve headroom tables, and pinned SHA-256
+digests.

@@ -35,6 +35,13 @@ from .settlement import (
     emit_settlement_contribution,
     sha256_bytes,
 )
+from .settlement_004 import (
+    DEFAULT_OPERATIONS_V4_OUT_PATH,
+    DEFAULT_SCENARIO_V4_PATH,
+    DEFAULT_SOLAR_COUPLING_OUT_PATH,
+    emit_settlement_004,
+    emit_solar_microgrid_coupling,
+)
 from .settlement_multisite import (
     DEFAULT_SCENARIO_V2_PATH,
     emit_settlement_multisite_contribution,
@@ -204,7 +211,92 @@ def main(argv=None):
     cal.add_argument("--out", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
                      help="Output path for canonical floridafarm-weekly-operations-calendar/1 JSON")
 
+    coup = sub.add_parser(
+        "emit-solar-microgrid-coupling",
+        help="emit settlement-004 rural Florida midday solar-microgrid charging coupling JSON",
+    )
+    coup.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V4_PATH,
+                      help="Path to vendored settlement-operations-scenario/2 JSON file")
+    coup.add_argument("--expect-scenario-sha256", default=None,
+                      help="Optional expected SHA-256 hex digest for the settlement-004 scenario file")
+    coup.add_argument("--calendar", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
+                      help="Path to settlement-003 weekly-operations-calendar.json fixture")
+    coup.add_argument("--expect-calendar-sha256", default=None,
+                      help="Optional expected SHA-256 hex digest for weekly-operations-calendar.json")
+    coup.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                      help="Path to florida-elevated-humid-storm.json fixture")
+    coup.add_argument("--expect-indoor-config-sha256", default=None,
+                      help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    coup.add_argument("--out", type=Path, default=DEFAULT_SOLAR_COUPLING_OUT_PATH,
+                      help="Output path for canonical floridafarm-solar-microgrid-coupling/1 JSON")
+
+    settle4 = sub.add_parser(
+        "emit-settlement-004",
+        help="emit settlement-004 operations-contribution/2 JSON (and optional solar-microgrid coupling)",
+    )
+    settle4.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V4_PATH,
+                         help="Path to vendored settlement-operations-scenario/2 JSON file")
+    settle4.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the settlement-004 scenario file")
+    settle4.add_argument("--farm-tasks", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                         help="Path to settlement-003 farm-operations-tasks.json parcel catalog")
+    settle4.add_argument("--expect-farm-tasks-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for farm-operations-tasks.json")
+    settle4.add_argument("--calendar", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
+                         help="Path to weekly-operations-calendar.json (used when --coupling-out is set)")
+    settle4.add_argument("--expect-calendar-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for weekly-operations-calendar.json")
+    settle4.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                         help="Path to florida-elevated-humid-storm.json (used when --coupling-out is set)")
+    settle4.add_argument("--expect-indoor-config-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    settle4.add_argument("--out", type=Path, default=DEFAULT_OPERATIONS_V4_OUT_PATH,
+                         help="Output path for canonical operations-contribution/2 JSON")
+    settle4.add_argument("--coupling-out", type=Path, default=None,
+                         help="Optional output path for canonical floridafarm-solar-microgrid-coupling/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-solar-microgrid-coupling":
+        try:
+            coup_payload, _ = emit_solar_microgrid_coupling(
+                args.out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                calendar_path=args.calendar,
+                expected_calendar_sha256=args.expect_calendar_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+            )
+        except (OSError, ValueError) as error:
+            coup.error(str(error))
+        print(
+            f"wrote {args.out} ({len(coup_payload)} bytes, sha256={sha256_bytes(coup_payload)})"
+        )
+        return 0
+    if args.cmd == "emit-settlement-004":
+        try:
+            contrib_payload, coup_payload, _, _ = emit_settlement_004(
+                args.out,
+                coupling_out_path=args.coupling_out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                farm_tasks_path=args.farm_tasks,
+                expected_farm_tasks_sha256=args.expect_farm_tasks_sha256,
+                calendar_path=args.calendar,
+                expected_calendar_sha256=args.expect_calendar_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+            )
+        except (OSError, ValueError) as error:
+            settle4.error(str(error))
+        if args.coupling_out is not None and coup_payload is not None:
+            print(
+                f"wrote {args.coupling_out} ({len(coup_payload)} bytes, sha256={sha256_bytes(coup_payload)})"
+            )
+        print(
+            f"wrote {args.out} ({len(contrib_payload)} bytes, sha256={sha256_bytes(contrib_payload)})"
+        )
+        return 0
     if args.cmd == "emit-operations-calendar":
         try:
             cal_payload, _ = emit_operations_calendar(
