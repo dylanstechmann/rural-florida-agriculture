@@ -2,7 +2,7 @@
 
 > **AI-assisted personal hobby and learning prototype.** All task hours,
 > seasonal parcel factors, midday solar-microgrid charging numbers, enclosed CEA
-> utility profiles, Ledger 4/5 microgravity capillary hydroponics figures, and
+> utility profiles, Ledgers 2 & 4 microgravity capillary hydroponics figures, and
 > counterfactual `CAP-INC` replays are synthetic and illustrative
 > (`declared_assumption`). `BG-001..015` remain **UNRESOLVED**, `sustainability`
 > remains **`not_assessed`**, `physical_flight_ready` remains **`false`**,
@@ -36,7 +36,7 @@ from the frozen Phase 3 hub allocation across all 9 sites and compares:
    tied to `habitat-resource-sandbox` Ledger 4
    (`microgravity_fluid_and_ventilation_separation`: `41.9625 L/day` net crop
    makeup, `839.25 L/day` recirculation, `0.121110 kW` porous-tube delivery and
-   membrane degasser overhead) and Ledger 5 (`zero_local_isru_collection`: zero
+   membrane degasser overhead) and Ledger 2 (`zero_local_isru_collection`: zero
    local ISRU).
 
 Uncrewed `satellite-platform` (`0` farm tasks, `0 h/wk`) is carried explicitly
@@ -68,7 +68,7 @@ in the 9-site reconciliation matrix so every total matches `site-summary.csv`,
     `7f71409d6db8920073b971e4c7e652752be8c549a8bb0a2af99762bd6bf13d08`)
 - **Cross-repo transit ledger reference (`habitat-resource-sandbox`):**
   `examples/settlement-004/deep-space-ship-ledgers-v2.json` Ledger 4
-  (`microgravity_fluid_and_ventilation_separation`) and Ledger 5
+  (`microgravity_fluid_and_ventilation_separation`) and Ledger 2
   (`zero_local_isru_collection`).
 - **Authoring distinction:** `src/floridafarm/deep_space_cea_comparison.py`,
   `examples/settlement-004/deep-space-cea-comparison.json`,
@@ -100,7 +100,7 @@ automation; `0 h/wk` unallocated; `0 h/wk` `S3_crew_judgement_only`).
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | **1. Florida open-air subtropical field** (`florida_open_air_subtropical_field`) | `earth-surface-rural-florida` | `9` | `39` (`35` wet / `41` dry) | `25` (`64.1026%`) | `14` (`10` plant + `4` irrig, all `S1`) | CTL-01 (`23 h/wk`) + drone (`2 h/wk`) already automated; `14 h/wk` crew unlocked by `CAP-INC-03`/`05` **without** fleet saturation | Rainfall/rainwater + retention pond; `78 kWh/wk` midday solar-surplus charging (`7.6381%` of `170.2 kWh/day` curtailed solar, `0 kWh` SoC delta; `26.5`–`39.3 kWh` 4h storm critical shed) |
 | **2. Terrestrial / planetary enclosed CEA** (`terrestrial_planetary_enclosed_cea`) | `earth-subsurface`, `moon-subsurface`, `mars-subsurface` (`18`); `earth-underwater` (`9`); `orbital-station`, `sky-island` (`4.5`) | `12` | `72` | `0` (`0%`) | `72` (`48` `S1` plant + `24` `S2` irrig) | `100%` crew at baseline `R0` until `CAP-INC-03`/`05`; **all 6 sites saturate humanoids** in `same_fleet`, needing fleet relief on 5/6 sites (`orbital-station` still saturated) | Artificial LED + recirculating CEA (`196.4`–`811.933333 kWh/day`, `41.9625`–`167.85 L/day` net makeup from `settlement-002`); zero outdoor CTL-01/drone work |
-| **3. Deep-space capillary microgravity CEA** (`deep_space_capillary_microgravity_cea`) | `deep-space-ship` | `2` | `5` | `0` (`0%`) | `5` (`3` `S1` plant + `2` `S2` irrig+liq) | `100%` crew at baseline `R0`; `3 h/wk` needs `CAP-INC-03` while `2 h/wk` needs **both `CAP-INC-05` + `CAP-INC-02`** (`liquid_handling`); clears in `same_fleet` (`18/21` humanoid) | Ledger 4 porous-tube negative matric pressure (`0.5`–`3.0 kPa`, bubble point `15 kPa`), `41.9625 L/day` makeup, `839.25 L/day` recirc, `0.121110 kW` delivery/degasser, `1.182408 kW` rotary separator, **Ledger 5 zero local ISRU** (`12000 L` tanked reserve) |
+| **3. Deep-space capillary microgravity CEA** (`deep_space_capillary_microgravity_cea`) | `deep-space-ship` | `2` | `5` | `0` (`0%`) | `5` (`3` `S1` plant + `2` `S2` irrig+liq) | `100%` crew at baseline `R0`; `3 h/wk` needs `CAP-INC-03` while `2 h/wk` needs **both `CAP-INC-05` + `CAP-INC-02`** (`liquid_handling`); clears in `same_fleet` (`18/21` humanoid) | Ledger 4 porous-tube negative matric pressure (`0.5`–`3.0 kPa`, bubble point `15 kPa`), `41.9625 L/day` makeup, `839.25 L/day` recirc, `0.121110 kW` delivery/degasser, `1.182408 kW` rotary separator, **Ledger 2 zero local ISRU** (`12000 L` tanked reserve) |
 | *Uncrewed reference (no farm module)* | `satellite-platform` | `0` | `0` | `0` (`0%`) | `0` | No farm module (`4 h/wk` total site demand `100%` automated) | None (`0 kWh/day`, `0 L/day`) |
 | **Portfolio total (all 9 sites)** | **9 sites (8 farm-hosted)** | **`23`** | **`116`** | **`25` (`21.5517%`)** | **`91`** | **`89 h/wk` unlockable by `CAP-INC-03`/`05` alone; `91 h/wk` (`100%`) with `CAP-INC-02` co-requisite** | — |
 
@@ -120,7 +120,7 @@ compact 1-zone `0.25x` CEA sites (`orbital-station`, `sky-island`), but adds:
   coupled to `1.182408 kW` (`28.377804 kWh/day`) rotary two-phase transpiration
   separation and `1.70598 kW` nominal 8 ACH forced cabin ventilation
   (`3.009499 kW` / `72.227967 kWh/day` combined Ledger 4 overhead).
-- **Zero local ISRU (Ledger 5):** `local_water_l_per_hour = 0`,
+- **Zero local ISRU (Ledger 2):** `local_water_l_per_hour = 0`,
   `local_o2_kg_per_hour = 0`, `local_regolith_kg_per_hour = 0`. Crop makeup
   (`41.9625 L/day`) represents `22.5022%` of total 24-resident water demand
   (`186.4817 L/day`) drawn against finite `12000 L` tanked reserves — unlike
@@ -204,7 +204,7 @@ Key structural takeaways:
 | `examples/settlement-004/allocation/task-assignments.csv` (vendored, hub `6bc04917`) | 88578 | `43599731aef179761a8af668b6924bee0e7ea557a8e42153152b929889f9e22e` |
 | `examples/settlement-004/allocation/site-summary.csv` (vendored, hub `6bc04917`) | 1432 | `14bfa63719dc28f845a0505269a60aeffb91675e274f39c168cc789db6f5aac2` |
 | `examples/settlement-004/allocation/counterfactual-cap-inc.csv` (vendored, hub `6bc04917`) | 6279 | `dda2488f7ee05d3e9878482934e469fc5c8245400f486cda65e166008ebf0776` |
-| `examples/settlement-004/deep-space-cea-comparison.json` (generated) | 115086 | `e87b614031e64de7848ffdf403d595d7f963e16219c42d467d86c8df7fdab4ec` |
+| `examples/settlement-004/deep-space-cea-comparison.json` (generated) | 115086 | `711eaa7d8f9ab4cd053a33ceb04ec93176102f8d0a70a29ac608cbdd2ef28ccb` |
 | `examples/settlement-004/scenario.json` (Phase 2 frozen, untouched) | 12094 | `a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b` |
 | `examples/settlement-004/solar-microgrid-coupling.json` (Phase 2 frozen, untouched) | 35886 | `f787a6227b1c9f4cd49d62c3a7e3e7530e243e961572f957b82acb2d4d50b4bf` |
 | `examples/settlement-004/operations-contribution.json` (Phase 2 frozen, untouched) | 15594 | `09a2f2b879e87cedd5280d57451bf8c410a89475a9ce99368a342aec5843b872` |

@@ -184,7 +184,7 @@
       "s3_irreducible_farm_crew_hours": "0"
     }
   },
-  "disclaimer": "AI-assisted personal hobby and learning Phase 4 settlement-004 agricultural regime comparison for rural-florida-agriculture (farm zone). Extracts all 23 zone_id=='farm' rows from the vendored Phase 3 hub allocation across all 9 sites to compare (1) rural Florida open-air subtropical field operations with midday solar-surplus charging, (2) 6 terrestrial/planetary subsurface and enclosed CEA habitats across 3 scale tiers, and (3) deep-space-ship microgravity capillary hydroponics tied to habitat-resource-sandbox Ledger 4 (microgravity_fluid_and_ventilation_separation) and Ledger 5 (zero_local_isru_collection), alongside simulation-only R0 CAP-INC-03/05/02 counterfactual lift from counterfactual-cap-inc.csv. All numbers are synthetic and illustrative (declared_assumption). BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, habitability_assessed remains false, sterile_fluid_path remains false, and physical_operation_authorized remains false. No flight, agronomic, electrical, food-security, food-safety, yield, nutritional, storm-certification, sustainability, physical, construction, or habitation readiness is claimed.",
+  "disclaimer": "AI-assisted personal hobby and learning Phase 4 settlement-004 agricultural regime comparison for rural-florida-agriculture (farm zone). Extracts all 23 zone_id=='farm' rows from the vendored Phase 3 hub allocation across all 9 sites to compare (1) rural Florida open-air subtropical field operations with midday solar-surplus charging, (2) 6 terrestrial/planetary subsurface and enclosed CEA habitats across 3 scale tiers, and (3) deep-space-ship microgravity capillary hydroponics tied to habitat-resource-sandbox Ledger 4 (microgravity_fluid_and_ventilation_separation) and Ledger 2 (zero_local_isru_collection), alongside simulation-only R0 CAP-INC-03/05/02 counterfactual lift from counterfactual-cap-inc.csv. All numbers are synthetic and illustrative (declared_assumption). BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, habitability_assessed remains false, sterile_fluid_path remains false, and physical_operation_authorized remains false. No flight, agronomic, electrical, food-security, food-safety, yield, nutritional, storm-certification, sustainability, physical, construction, or habitation readiness is claimed.",
   "electrical_design_claim_allowed": false,
   "farm_task_rows": [
     {
@@ -828,7 +828,7 @@
     "Owner review and approval of synthetic settlement-004 Phase 4 three-regime agricultural comparison pending (AI-assisted personal hobby and learning prototype).",
     "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true, constructionAuthorized=false, physical_operation_authorized=false).",
     "Sustainability remains not_assessed across all 9 settlement-004 sites and all farm fixtures.",
-    "deep-space-ship microgravity capillary hydroponics metrics (Ledger 4 41.9625 L/day makeup, 0.121110 kW porous-tube delivery/degasser overhead; Ledger 5 zero local ISRU) are comparative transit bookkeeping only with physical_flight_ready=false and habitability_assessed=false.",
+    "deep-space-ship microgravity capillary hydroponics metrics (Ledger 4 41.9625 L/day makeup, 0.121110 kW porous-tube delivery/degasser overhead; Ledger 2 zero local ISRU) are comparative transit bookkeeping only with physical_flight_ready=false and habitability_assessed=false.",
     "Counterfactual CAP-INC-03/05/02 farm automation lift from counterfactual-cap-inc.csv is strictly simulation-only at readiness=R0 with physical_operation_authorized=false and sterile_fluid_path=false; hardware end-effectors and fluid paths remain unbuilt and unverified.",
     "Rural Florida midday solar-surplus charging (78 kWh/wk = 7.6381% of 170.2 kWh/day baseline curtailed solar, 0 kWh battery SoC impact) does not eliminate the honest 4-hour storm autonomy gap on the 90 kWh indoor battery (26.5 kWh baseline / 39.3 kWh wet-season critical load shed).",
     "Plant trait evidence linkage (docs/plant-trait-evidence-linkage.md) remains evidence-only with substitutes_for_environmental_control=false."
@@ -926,7 +926,7 @@
     "uncrewed_non_farm_site_count": 1
   },
   "provenance": {
-    "deep_space_ledger_4_and_5_reference": {
+    "deep_space_ledger_2_and_4_reference": {
       "combined_ledger_4_electrical_overhead_kw": "3.009499",
       "combined_ledger_4_electrical_overhead_kwh_per_day": "72.227967",
       "control_and_membrane_degasser_power_w": "120",
@@ -939,8 +939,8 @@
       "hydroponic_delivery_energy_kwh_per_day": "2.906643",
       "hydroponic_delivery_power_kw": "0.12111",
       "hydroponic_delivery_power_kw_display": "0.121110 kW",
+      "ledger_2_id": "zero_local_isru_collection",
       "ledger_4_id": "microgravity_fluid_and_ventilation_separation",
-      "ledger_5_id": "zero_local_isru_collection",
       "local_o2_kg_per_hour": "0",
       "local_regolith_kg_per_hour": "0",
       "local_water_l_per_hour": "0",
@@ -949,7 +949,7 @@
       "matric_suction_nominal_kpa": "1.5",
       "natural_convection_buoyancy_g": "0",
       "net_crop_water_makeup_l_per_day": "41.9625",
-      "note": "Synthetic Ledger 4 microgravity porous-tube capillary hydroponics (41.9625 L/day net crop makeup matching the compact 0.25x 1-zone CEA scale, 839.25 L/day recirculation, 0.5-3.0 kPa negative matric pressure below 15.0 kPa bubble point, 0.121110 kW porous-tube delivery and membrane degasser overhead, paired with 1.182408 kW rotary two-phase transpiration separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 5 zero local ISRU (local_water_l_per_hour=0, all makeup drawn from tanked reserves and discrete docking resupply). physical_flight_ready=false and habitability_assessed=false.",
+      "note": "Synthetic Ledger 4 microgravity porous-tube capillary hydroponics (41.9625 L/day net crop makeup matching the compact 0.25x 1-zone CEA scale, 839.25 L/day recirculation, 0.5-3.0 kPa negative matric pressure below 15.0 kPa bubble point, 0.121110 kW porous-tube delivery and membrane degasser overhead, paired with 1.182408 kW rotary two-phase transpiration separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 2 zero local ISRU (local_water_l_per_hour=0, all makeup drawn from tanked reserves and discrete docking resupply). physical_flight_ready=false and habitability_assessed=false.",
       "planetary_isru_water_reference_l_per_hour": {
         "deep_space_ship": "0",
         "earth_subsurface": "0.5",
@@ -1081,7 +1081,7 @@
         "zero_local_isru": true
       },
       "label": "Deep-Space Transit Capillary Microgravity Hydroponics CEA",
-      "ledger_4_and_5_coupling": {
+      "ledger_2_and_4_coupling": {
         "combined_ledger_4_electrical_overhead_kw": "3.009499",
         "combined_ledger_4_electrical_overhead_kwh_per_day": "72.227967",
         "control_and_membrane_degasser_power_w": "120",
@@ -1094,8 +1094,8 @@
         "hydroponic_delivery_energy_kwh_per_day": "2.906643",
         "hydroponic_delivery_power_kw": "0.12111",
         "hydroponic_delivery_power_kw_display": "0.121110 kW",
+        "ledger_2_id": "zero_local_isru_collection",
         "ledger_4_id": "microgravity_fluid_and_ventilation_separation",
-        "ledger_5_id": "zero_local_isru_collection",
         "local_o2_kg_per_hour": "0",
         "local_regolith_kg_per_hour": "0",
         "local_water_l_per_hour": "0",
@@ -1104,7 +1104,7 @@
         "matric_suction_nominal_kpa": "1.5",
         "natural_convection_buoyancy_g": "0",
         "net_crop_water_makeup_l_per_day": "41.9625",
-        "note": "Synthetic Ledger 4 microgravity porous-tube capillary hydroponics (41.9625 L/day net crop makeup matching the compact 0.25x 1-zone CEA scale, 839.25 L/day recirculation, 0.5-3.0 kPa negative matric pressure below 15.0 kPa bubble point, 0.121110 kW porous-tube delivery and membrane degasser overhead, paired with 1.182408 kW rotary two-phase transpiration separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 5 zero local ISRU (local_water_l_per_hour=0, all makeup drawn from tanked reserves and discrete docking resupply). physical_flight_ready=false and habitability_assessed=false.",
+        "note": "Synthetic Ledger 4 microgravity porous-tube capillary hydroponics (41.9625 L/day net crop makeup matching the compact 0.25x 1-zone CEA scale, 839.25 L/day recirculation, 0.5-3.0 kPa negative matric pressure below 15.0 kPa bubble point, 0.121110 kW porous-tube delivery and membrane degasser overhead, paired with 1.182408 kW rotary two-phase transpiration separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 2 zero local ISRU (local_water_l_per_hour=0, all makeup drawn from tanked reserves and discrete docking resupply). physical_flight_ready=false and habitability_assessed=false.",
         "planetary_isru_water_reference_l_per_hour": {
           "deep_space_ship": "0",
           "earth_subsurface": "0.5",

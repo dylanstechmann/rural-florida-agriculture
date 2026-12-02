@@ -99,7 +99,7 @@ README_FILE = ROOT / "README.md"
 
 PINNED_CEA_COMPARISON_BYTES = 115086
 PINNED_CEA_COMPARISON_SHA256 = (
-    "e87b614031e64de7848ffdf403d595d7f963e16219c42d467d86c8df7fdab4ec"
+    "711eaa7d8f9ab4cd053a33ceb04ec93176102f8d0a70a29ac608cbdd2ef28ccb"
 )
 PINNED_V1_CONTRIBUTION_SHA256 = (
     "d410f7d9ae16c4f06f499b00e09a5e3ea6a214766dcae6cf7287bd357be8208c"
@@ -296,14 +296,20 @@ class Settlement004CeaComparisonTests(unittest.TestCase):
         self.assertEqual(ds["workload"]["farm_crew_hours_per_week"], "5")
         self.assertEqual(ds["workload"]["farm_hours_by_safety_class"]["S1_supervised_low_risk"]["crew_hours"], "3")
         self.assertEqual(ds["workload"]["farm_hours_by_safety_class"]["S2_human_in_loop"]["crew_hours"], "2")
-        l45 = ds["ledger_4_and_5_coupling"]
-        self.assertEqual(l45["net_crop_water_makeup_l_per_day"], "41.9625")
-        self.assertEqual(l45["hydroponic_delivery_power_kw"], "0.12111")
-        self.assertEqual(l45["hydroponic_delivery_power_kw_display"], "0.121110 kW")
-        self.assertIs(l45["zero_local_isru"], True)
-        self.assertEqual(l45["local_water_l_per_hour"], "0")
-        self.assertEqual(l45["local_o2_kg_per_hour"], "0")
-        self.assertEqual(l45["local_regolith_kg_per_hour"], "0")
+        l24 = ds["ledger_2_and_4_coupling"]
+        self.assertEqual(l24["ledger_2_id"], "zero_local_isru_collection")
+        self.assertEqual(l24["ledger_4_id"], "microgravity_fluid_and_ventilation_separation")
+        self.assertEqual(
+            doc["provenance"]["deep_space_ledger_2_and_4_reference"]["ledger_2_id"],
+            "zero_local_isru_collection",
+        )
+        self.assertEqual(l24["net_crop_water_makeup_l_per_day"], "41.9625")
+        self.assertEqual(l24["hydroponic_delivery_power_kw"], "0.12111")
+        self.assertEqual(l24["hydroponic_delivery_power_kw_display"], "0.121110 kW")
+        self.assertIs(l24["zero_local_isru"], True)
+        self.assertEqual(l24["local_water_l_per_hour"], "0")
+        self.assertEqual(l24["local_o2_kg_per_hour"], "0")
+        self.assertEqual(l24["local_regolith_kg_per_hour"], "0")
         self.assertTrue(
             ds["counterfactual_cap_inc_summary"]["post_cap_inc_same_fleet"][
                 "all_regime_farm_crew_guaranteed_absorbed"
@@ -521,7 +527,7 @@ class Settlement004CeaComparisonCliAndFailClosedTests(unittest.TestCase):
         self.assertTrue(validate_deep_space_cea_comparison(bad_r0, scenario, scenario_sha))
 
         bad_isru = copy.deepcopy(base)
-        bad_isru["regime_comparison"][REGIME_DEEP_SPACE_CAPILLARY]["ledger_4_and_5_coupling"][
+        bad_isru["regime_comparison"][REGIME_DEEP_SPACE_CAPILLARY]["ledger_2_and_4_coupling"][
             "local_water_l_per_hour"
         ] = "0.25"
         self.assertTrue(validate_deep_space_cea_comparison(bad_isru, scenario, scenario_sha))

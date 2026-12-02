@@ -40,9 +40,9 @@ regimes (plus uncrewed ``satellite-platform`` with ``0`` farm tasks):
    tied to ``habitat-resource-sandbox`` Ledger 4
    (``microgravity_fluid_and_ventilation_separation``: ``41.9625 L/day`` net crop
    makeup, ``839.25 L/day`` recirculation, ``0.121110 kW`` porous-tube capillary
-   delivery & degasser overhead) and Ledger 5 (``zero_local_isru_collection``).
+   delivery & degasser overhead) and Ledger 2 (``zero_local_isru_collection``).
 
-All quantities, task hours, seasonal factors, solar-microgrid metrics, Ledger 4/5
+All quantities, task hours, seasonal factors, solar-microgrid metrics, Ledgers 2 & 4
 references, and counterfactual ``CAP-INC`` sensitivity replays are synthetic and
 illustrative (``declared_assumption``). ``BG-001..015`` remain UNRESOLVED,
 ``sustainability`` remains ``not_assessed``, ``physical_flight_ready`` remains
@@ -267,15 +267,16 @@ SKILL_TO_CAP_INC: dict[str, dict[str, str]] = {
 }
 
 # Cross-repo reference parameters from habitat-resource-sandbox
-# examples/settlement-004/deep-space-ship-ledgers-v2.json (Ledger 4
-# microgravity_fluid_and_ventilation_separation and Ledger 5
-# zero_local_isru_collection), mirrored with rural-florida-agriculture's
-# frozen Phase 2 operations-contribution.json Ledger 4 dependency note.
-DEEP_SPACE_LEDGER_4_AND_5_REF: dict[str, Any] = {
+# examples/settlement-004/deep-space-ship-ledgers-v2.json (Ledger 2
+# zero_local_isru_collection and Ledger 4
+# microgravity_fluid_and_ventilation_separation), mirrored with
+# rural-florida-agriculture's frozen Phase 2 operations-contribution.json
+# Ledger 4 dependency note.
+DEEP_SPACE_LEDGER_2_AND_4_REF: dict[str, Any] = {
     "source_repo": PINNED_HUB_REPO,
     "source_file": "examples/settlement-004/deep-space-ship-ledgers-v2.json",
+    "ledger_2_id": "zero_local_isru_collection",
     "ledger_4_id": "microgravity_fluid_and_ventilation_separation",
-    "ledger_5_id": "zero_local_isru_collection",
     "delivery_mechanism": "porous_tube_capillary_negative_matric_pressure",
     "natural_convection_buoyancy_g": "0",
     "net_crop_water_makeup_l_per_day": "41.9625",
@@ -317,7 +318,7 @@ DEEP_SPACE_LEDGER_4_AND_5_REF: dict[str, Any] = {
         "scale, 839.25 L/day recirculation, 0.5-3.0 kPa negative matric pressure "
         "below 15.0 kPa bubble point, 0.121110 kW porous-tube delivery and membrane "
         "degasser overhead, paired with 1.182408 kW rotary two-phase transpiration "
-        "separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 5 "
+        "separation and 1.70598 kW nominal 8 ACH forced ventilation) under Ledger 2 "
         "zero local ISRU (local_water_l_per_hour=0, all makeup drawn from tanked "
         "reserves and discrete docking resupply). physical_flight_ready=false and "
         "habitability_assessed=false."
@@ -1577,7 +1578,7 @@ def build_deep_space_cea_comparison(
                 ],
             },
             "workload": ds_workload,
-            "ledger_4_and_5_coupling": dict(DEEP_SPACE_LEDGER_4_AND_5_REF),
+            "ledger_2_and_4_coupling": dict(DEEP_SPACE_LEDGER_2_AND_4_REF),
             "comparison_vs_compact_025x_cea": {
                 "reference_sites": ["orbital-station", "sky-island"],
                 "shared_crop_water_makeup_l_per_day": "41.9625",
@@ -1806,7 +1807,7 @@ def build_deep_space_cea_comparison(
             "solar-surplus charging, (2) 6 terrestrial/planetary subsurface and enclosed CEA "
             "habitats across 3 scale tiers, and (3) deep-space-ship microgravity capillary "
             "hydroponics tied to habitat-resource-sandbox Ledger 4 "
-            "(microgravity_fluid_and_ventilation_separation) and Ledger 5 "
+            "(microgravity_fluid_and_ventilation_separation) and Ledger 2 "
             "(zero_local_isru_collection), alongside simulation-only R0 CAP-INC-03/05/02 "
             "counterfactual lift from counterfactual-cap-inc.csv. All numbers are synthetic "
             "and illustrative (declared_assumption). BG-001..015 remain UNRESOLVED, "
@@ -1829,7 +1830,7 @@ def build_deep_space_cea_comparison(
             (
                 "deep-space-ship microgravity capillary hydroponics metrics (Ledger 4 "
                 "41.9625 L/day makeup, 0.121110 kW porous-tube delivery/degasser overhead; "
-                "Ledger 5 zero local ISRU) are comparative transit bookkeeping only with "
+                "Ledger 2 zero local ISRU) are comparative transit bookkeeping only with "
                 "physical_flight_ready=false and habitability_assessed=false."
             ),
             (
@@ -1895,7 +1896,7 @@ def build_deep_space_cea_comparison(
                     "sha256": s2_sha,
                 },
             },
-            "deep_space_ledger_4_and_5_reference": dict(DEEP_SPACE_LEDGER_4_AND_5_REF),
+            "deep_space_ledger_2_and_4_reference": dict(DEEP_SPACE_LEDGER_2_AND_4_REF),
         },
         "portfolio_farm_summary": portfolio_farm_summary,
         "regime_comparison": regime_comparison,
@@ -2075,14 +2076,16 @@ def validate_deep_space_cea_comparison(
     else:
         errors.append("missing Florida seasonal_parcel_hours")
 
-    # Verify deep-space-ship zero local ISRU invariants.
+    # Verify deep-space-ship Ledger 2 & 4 zero local ISRU invariants.
     ds_reg = regimes.get(REGIME_DEEP_SPACE_CAPILLARY, {})
-    l45 = ds_reg.get("ledger_4_and_5_coupling", {})
+    l24 = ds_reg.get("ledger_2_and_4_coupling", {})
     if (
-        l45.get("zero_local_isru") is not True
-        or l45.get("local_water_l_per_hour") != "0"
-        or l45.get("local_o2_kg_per_hour") != "0"
-        or l45.get("local_regolith_kg_per_hour") != "0"
+        l24.get("ledger_2_id") != "zero_local_isru_collection"
+        or l24.get("ledger_4_id") != "microgravity_fluid_and_ventilation_separation"
+        or l24.get("zero_local_isru") is not True
+        or l24.get("local_water_l_per_hour") != "0"
+        or l24.get("local_o2_kg_per_hour") != "0"
+        or l24.get("local_regolith_kg_per_hour") != "0"
     ):
         errors.append("deep-space-ship zero_local_isru invariants violated")
 
@@ -2170,7 +2173,7 @@ __all__ = [
     "AGRICULTURAL_REGIME_IDS",
     "CEA_COMPARISON_SCHEMA",
     "COUNTERFACTUAL_SCENARIO_ORDER",
-    "DEEP_SPACE_LEDGER_4_AND_5_REF",
+    "DEEP_SPACE_LEDGER_2_AND_4_REF",
     "DEEP_SPACE_SITE_ID",
     "DEFAULT_CEA_COMPARISON_OUT_PATH",
     "DEFAULT_COUNTERFACTUAL_V4_PATH",
