@@ -50,6 +50,14 @@ from .settlement_004 import (
     emit_settlement_004,
     emit_solar_microgrid_coupling,
 )
+from .settlement_005 import (
+    DEFAULT_COMPOUND_STRESS_OUT_PATH,
+    DEFAULT_OPERATIONS_V5_OUT_PATH,
+    DEFAULT_SCENARIO_V5_PATH,
+    DEFAULT_SOLAR_COUPLING_V4_PATH,
+    emit_compound_microgrid_stress,
+    emit_settlement_005,
+)
 from .settlement_multisite import (
     DEFAULT_SCENARIO_V2_PATH,
     emit_settlement_multisite_contribution,
@@ -305,7 +313,104 @@ def main(argv=None):
     cea_cmp.add_argument("--out", type=Path, default=DEFAULT_CEA_COMPARISON_OUT_PATH,
                          help="Output path for canonical floridafarm-deep-space-cea-comparison/1 JSON")
 
+    cstress = sub.add_parser(
+        "emit-compound-microgrid-stress",
+        help="emit settlement-005 rural Florida compound 5-load microgrid stress JSON",
+    )
+    cstress.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V5_PATH,
+                         help="Path to vendored settlement-operations-scenario/3 JSON file")
+    cstress.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the settlement-005 scenario file")
+    cstress.add_argument("--calendar", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
+                         help="Path to settlement-003 weekly-operations-calendar.json fixture")
+    cstress.add_argument("--expect-calendar-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for weekly-operations-calendar.json")
+    cstress.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                         help="Path to florida-elevated-humid-storm.json fixture")
+    cstress.add_argument("--expect-indoor-config-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    cstress.add_argument("--solar-coupling-v4", type=Path, default=DEFAULT_SOLAR_COUPLING_V4_PATH,
+                         help="Path to frozen settlement-004 solar-microgrid-coupling.json fixture")
+    cstress.add_argument("--expect-solar-coupling-v4-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for settlement-004 solar-microgrid-coupling.json")
+    cstress.add_argument("--out", type=Path, default=DEFAULT_COMPOUND_STRESS_OUT_PATH,
+                         help="Output path for canonical floridafarm-compound-microgrid-stress/1 JSON")
+
+    settle5 = sub.add_parser(
+        "emit-settlement-005",
+        help="emit settlement-005 operations-contribution/3 JSON (and optional compound microgrid stress)",
+    )
+    settle5.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V5_PATH,
+                         help="Path to vendored settlement-operations-scenario/3 JSON file")
+    settle5.add_argument("--expect-scenario-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for the settlement-005 scenario file")
+    settle5.add_argument("--farm-tasks", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                         help="Path to settlement-003 farm-operations-tasks.json parcel catalog")
+    settle5.add_argument("--expect-farm-tasks-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for farm-operations-tasks.json")
+    settle5.add_argument("--calendar", type=Path, default=DEFAULT_CALENDAR_OUT_PATH,
+                         help="Path to weekly-operations-calendar.json (used when --stress-out is set)")
+    settle5.add_argument("--expect-calendar-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for weekly-operations-calendar.json")
+    settle5.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                         help="Path to florida-elevated-humid-storm.json (used when --stress-out is set)")
+    settle5.add_argument("--expect-indoor-config-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    settle5.add_argument("--solar-coupling-v4", type=Path, default=DEFAULT_SOLAR_COUPLING_V4_PATH,
+                         help="Path to frozen settlement-004 solar-microgrid-coupling.json (used when --stress-out is set)")
+    settle5.add_argument("--expect-solar-coupling-v4-sha256", default=None,
+                         help="Optional expected SHA-256 hex digest for settlement-004 solar-microgrid-coupling.json")
+    settle5.add_argument("--out", type=Path, default=DEFAULT_OPERATIONS_V5_OUT_PATH,
+                         help="Output path for canonical operations-contribution/3 JSON")
+    settle5.add_argument("--stress-out", type=Path, default=None,
+                         help="Optional output path for canonical floridafarm-compound-microgrid-stress/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-compound-microgrid-stress":
+        try:
+            stress_payload, _ = emit_compound_microgrid_stress(
+                args.out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                calendar_path=args.calendar,
+                expected_calendar_sha256=args.expect_calendar_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+                solar_coupling_v4_path=args.solar_coupling_v4,
+                expected_solar_coupling_v4_sha256=args.expect_solar_coupling_v4_sha256,
+            )
+        except (OSError, ValueError) as error:
+            cstress.error(str(error))
+        print(
+            f"wrote {args.out} ({len(stress_payload)} bytes, sha256={sha256_bytes(stress_payload)})"
+        )
+        return 0
+    if args.cmd == "emit-settlement-005":
+        try:
+            contrib_payload, stress_payload, _, _ = emit_settlement_005(
+                args.out,
+                stress_out_path=args.stress_out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                farm_tasks_path=args.farm_tasks,
+                expected_farm_tasks_sha256=args.expect_farm_tasks_sha256,
+                calendar_path=args.calendar,
+                expected_calendar_sha256=args.expect_calendar_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+                solar_coupling_v4_path=args.solar_coupling_v4,
+                expected_solar_coupling_v4_sha256=args.expect_solar_coupling_v4_sha256,
+            )
+        except (OSError, ValueError) as error:
+            settle5.error(str(error))
+        if args.stress_out is not None and stress_payload is not None:
+            print(
+                f"wrote {args.stress_out} ({len(stress_payload)} bytes, sha256={sha256_bytes(stress_payload)})"
+            )
+        print(
+            f"wrote {args.out} ({len(contrib_payload)} bytes, sha256={sha256_bytes(contrib_payload)})"
+        )
+        return 0
     if args.cmd == "emit-deep-space-cea-comparison":
         try:
             cmp_payload, _ = emit_deep_space_cea_comparison(
