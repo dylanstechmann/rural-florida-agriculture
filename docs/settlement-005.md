@@ -45,8 +45,13 @@ All frozen `examples/settlement-001/*`..`examples/settlement-004/*`,
 `src/floridafarm/deep_space_cea_comparison.py`, and
 `config/florida-elevated-humid-storm.json` files remain untouched.
 
-> **Phase 4 scope note:** `examples/settlement-005/water-thermal-nutrient-ledger.json`
-> is deferred to Phase 4 after Hub Phase 3 allocation completes.
+> **Phase 4.3 deliverable:** `examples/settlement-005/water-thermal-nutrient-ledger.json`
+> (`164093` bytes, SHA-256
+> `3d9439b9505ee0639a8452c335d511c34f583f31bd91e302613d02fb2db7b8b9`, emitted by
+> `emit-water-thermal-nutrient-ledger`) and its documentation
+> `docs/settlement-005-water-thermal-nutrient-ledger.md` consume the vendored
+> Phase 3 hub allocation CSVs (`examples/settlement-005/allocation/counterfactual-task-assignments.csv`
+> and `energy-thermal-overlay.csv`).
 
 ## Provenance and upstream credits
 

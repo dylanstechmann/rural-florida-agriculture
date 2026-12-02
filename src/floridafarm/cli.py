@@ -65,6 +65,12 @@ from .settlement_multisite import (
 from .storm_sequence import (
     receipt_bytes, render_storm_sequence_report, simulate_storm_days,
 )
+from .water_thermal_nutrient_ledger import (
+    DEFAULT_COUNTERFACTUAL_TASKS_V5_PATH,
+    DEFAULT_ENERGY_THERMAL_OVERLAY_V5_PATH,
+    DEFAULT_WATER_THERMAL_NUTRIENT_OUT_PATH,
+    emit_water_thermal_nutrient_ledger,
+)
 from .yard import yard_schedule, yard_window
 
 
@@ -365,7 +371,76 @@ def main(argv=None):
     settle5.add_argument("--stress-out", type=Path, default=None,
                          help="Optional output path for canonical floridafarm-compound-microgrid-stress/1 JSON")
 
+    wtn = sub.add_parser(
+        "emit-water-thermal-nutrient-ledger",
+        help=(
+            "emit settlement-005 Phase 4.3 three-regime water, thermal, nutrient, "
+            "and exact per-task farm automation absorption ledger JSON"
+        ),
+    )
+    wtn.add_argument("--scenario", type=Path, default=DEFAULT_SCENARIO_V5_PATH,
+                     help="Path to vendored settlement-operations-scenario/3 JSON file")
+    wtn.add_argument("--expect-scenario-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for the settlement-005 scenario file")
+    wtn.add_argument("--counterfactual-tasks", type=Path, default=DEFAULT_COUNTERFACTUAL_TASKS_V5_PATH,
+                     help="Path to vendored settlement-005 Phase 3 counterfactual-task-assignments.csv")
+    wtn.add_argument("--expect-counterfactual-tasks-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for counterfactual-task-assignments.csv")
+    wtn.add_argument("--energy-thermal-overlay", type=Path, default=DEFAULT_ENERGY_THERMAL_OVERLAY_V5_PATH,
+                     help="Path to vendored settlement-005 Phase 3 energy-thermal-overlay.csv")
+    wtn.add_argument("--expect-energy-thermal-overlay-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for energy-thermal-overlay.csv")
+    wtn.add_argument("--compound-stress", type=Path, default=DEFAULT_COMPOUND_STRESS_OUT_PATH,
+                     help="Path to frozen settlement-005 compound-microgrid-stress.json")
+    wtn.add_argument("--expect-compound-stress-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for compound-microgrid-stress.json")
+    wtn.add_argument("--operations-contribution", type=Path, default=DEFAULT_OPERATIONS_V5_OUT_PATH,
+                     help="Path to frozen settlement-005 operations-contribution.json")
+    wtn.add_argument("--expect-operations-contribution-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for operations-contribution.json")
+    wtn.add_argument("--indoor-config", type=Path, default=DEFAULT_INDOOR_CONFIG_PATH,
+                     help="Path to frozen config/florida-elevated-humid-storm.json")
+    wtn.add_argument("--expect-indoor-config-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for florida-elevated-humid-storm.json")
+    wtn.add_argument("--farm-tasks", type=Path, default=DEFAULT_FARM_TASKS_PATH,
+                     help="Path to frozen settlement-003 farm-operations-tasks.json")
+    wtn.add_argument("--expect-farm-tasks-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for farm-operations-tasks.json")
+    wtn.add_argument("--settlement-v2-contribution", type=Path, default=DEFAULT_SETTLEMENT_V2_CONTRIBUTION_PATH,
+                     help="Path to frozen settlement-002 contribution.json")
+    wtn.add_argument("--expect-settlement-v2-contribution-sha256", default=None,
+                     help="Optional expected SHA-256 hex digest for settlement-002 contribution.json")
+    wtn.add_argument("--out", type=Path, default=DEFAULT_WATER_THERMAL_NUTRIENT_OUT_PATH,
+                     help="Output path for canonical floridafarm-water-thermal-nutrient-ledger/1 JSON")
+
     args = parser.parse_args(argv)
+    if args.cmd == "emit-water-thermal-nutrient-ledger":
+        try:
+            wtn_payload, _ = emit_water_thermal_nutrient_ledger(
+                args.out,
+                scenario_path=args.scenario,
+                expected_scenario_sha256=args.expect_scenario_sha256,
+                counterfactual_tasks_path=args.counterfactual_tasks,
+                expected_counterfactual_tasks_sha256=args.expect_counterfactual_tasks_sha256,
+                energy_thermal_overlay_path=args.energy_thermal_overlay,
+                expected_energy_thermal_overlay_sha256=args.expect_energy_thermal_overlay_sha256,
+                compound_stress_path=args.compound_stress,
+                expected_compound_stress_sha256=args.expect_compound_stress_sha256,
+                operations_contribution_path=args.operations_contribution,
+                expected_operations_contribution_sha256=args.expect_operations_contribution_sha256,
+                indoor_config_path=args.indoor_config,
+                expected_indoor_config_sha256=args.expect_indoor_config_sha256,
+                farm_tasks_path=args.farm_tasks,
+                expected_farm_tasks_sha256=args.expect_farm_tasks_sha256,
+                settlement_v2_contribution_path=args.settlement_v2_contribution,
+                expected_settlement_v2_contribution_sha256=args.expect_settlement_v2_contribution_sha256,
+            )
+        except (OSError, ValueError) as error:
+            wtn.error(str(error))
+        print(
+            f"wrote {args.out} ({len(wtn_payload)} bytes, sha256={sha256_bytes(wtn_payload)})"
+        )
+        return 0
     if args.cmd == "emit-compound-microgrid-stress":
         try:
             stress_payload, _ = emit_compound_microgrid_stress(

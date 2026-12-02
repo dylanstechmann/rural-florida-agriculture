@@ -1,0 +1,4029 @@
+{
+  "agronomic_claim_allowed": false,
+  "agronomic_ready": false,
+  "boundary_flags": {
+    "agronomic_ready": false,
+    "counterfactual_simulation_only": true,
+    "gates_status": "BG-001..015 UNRESOLVED",
+    "habitability_assessed": false,
+    "nutrient_dosing_recommendation_allowed": false,
+    "physical_flight_ready": false,
+    "physical_operation_authorized": false,
+    "readiness": "R0",
+    "simulation_only": true,
+    "sterile_fluid_path": false,
+    "sustainability": "not_assessed"
+  },
+  "cross_regime_water_thermal_nutrient_summary": {
+    "deep_space_capillary_microgravity_cea": {
+      "farm_automation_headline": "5 h/wk baseline (0 auto / 5 crew); 100% absorbed (5/5 auto, 0 crew) in same_fleet, targeted_fleet_relief, and full_fleet_relief with 0 extra Pocket Pal units (0 W extra transit heat).",
+      "ledger_1_radiator_headline": "Ledger 1 (deep_space_radiator_sink) 14-repo primary 15.360326 kW / augmented with Ledger 4 18.367228 kW vs 50 m^2 radiator -> 53.926833 m^2 at 50 K (margin -1.337461 kW) and 69.630994 m^2 at 200 K (margin -5.178254 kW).",
+      "ledger_2_zero_isru_headline": "Ledger 2 (zero_local_isru_collection) zero local ISRU; 41.9625 L/d crop makeup = 22.5650% of 14-repo 185.9625 L/d (vs 22.5022% of 20-repo 186.4817 L/d); 75% H2O reserve = 258.116556 d (vs 257.397911 d), still O2-limited at 238.095238 d.",
+      "ledger_4_microgravity_headline": "Ledger 4 (microgravity_fluid_and_ventilation_separation): 839.25 L/d capillary recirculation, 0.12111 kW capillary delivery/degasser + 1.179812 kW 14-repo rotary separator + 1.70598 kW 8 ACH ventilation = 3.006903 kW (vs 20-repo 3.009499 kW, delta -0.002596 kW)."
+    },
+    "portfolio_farm_absorption_headline": "Exact per-task CSV proof (no pigeonhole bounds): 116 h/wk farm demand across 23 units (25 auto / 91 crew at baseline_r0) -> 104.680007 auto / 11.319993 crew overflow in post_cap_inc_same_fleet -> 116/116 auto (91/91 = 100% farm crew absorbed) in BOTH post_cap_inc_targeted_fleet_relief and post_cap_inc_full_fleet_relief, while targeted relief saves 378 kWh/wk Pocket Pal capacity and 96 kWh/wk allocated charging.",
+    "terrestrial_open_air_rural_florida": {
+      "farm_automation_headline": "39 h/wk baseline (25 auto / 14 crew = 64.1026% auto); 100% absorbed (39/39 auto, 0 crew) in same_fleet, targeted_fleet_relief, and full_fleet_relief with 0 extra Pocket Pal units needed.",
+      "nutrient_alert_headline": "Nutrient salt A OK (30 kg >= 12 kg reserve, +18 kg margin); Nutrient salt B DEFICIT ALERT (9 kg < 12 kg reserve, -3 kg shortfall; metadata-only).",
+      "water_coupling_headline": "1200 L tank / 40 L reserve / 24 L/h withdrawal / 18 L/h pump-skid recovery / 6 L/h nominal makeup; power-coupled 4h storm shortfalls = 7.85 L (baseline), 14.756522 L (wet), 3.556757 L (dry-4h), with +0 L delta under midday deferrable dispatch vs +0.467049 / +0.348316 / +0.549507 L under continuous 24h bio-lab."
+    },
+    "terrestrial_planetary_enclosed_cea": {
+      "farm_automation_headline": "72 h/wk baseline (0 auto / 72 crew = 0% auto); 60.680007 h/wk auto / 11.319993 h/wk exact crew overflow in same_fleet (moon-subsurface 5.794997 + mars-subsurface 2.524996 + orbital-station 3); 100% absorbed (72/72 auto, 0 crew) in BOTH targeted_fleet_relief and full_fleet_relief.",
+      "water_and_energy_headline": "6 enclosed habitats: 41.9625-167.85 L/d net crop makeup, 196.4-811.933333 kWh/d farm LED/CEA electrical load (63.1414%-83.1556% of site adjusted 14-repo electrical demand), 2854.323288-12263.293151 kcal/d synthetic food reference."
+    }
+  },
+  "disclaimer": "AI-assisted personal hobby and learning Phase 4.3 three-regime water, thermal, nutrient, and exact per-task farm automation absorption ledger for settlement-005 (rural-florida-agriculture, farm zone, 14 active repositories across 10 zones). Couples Florida elevated humid-storm water/nutrient fixtures, 6 enclosed CEA habitats (settlement-002 utilities + Phase 3 energy-thermal-overlay.csv), and comparative deep-space-ship capillary hydroponics (Ledgers 1, 2, and 4 verbatim from frozen deep-space-ship-ledgers-v2.json with 14-repo sensitivity deltas), alongside exact per-task farm automation absorption extracted directly from counterfactual-task-assignments.csv across all 4 scenarios. Strictly synthetic and illustrative (R0 simulation-only, declared_assumption, agronomic_ready=false, physical_flight_ready=false, habitability_assessed=false, nutrient_dosing_recommendation_allowed=false). BG-001..015 remain UNRESOLVED and sustainability remains not_assessed. No flight, agronomic, electrical, nutrient-dosing, food-security, food-safety, storm-certification, clinical, wet-lab, physical, construction, or habitation readiness is claimed.",
+  "electrical_design_claim_allowed": false,
+  "farm_automation_absorption": {
+    "by_regime": {
+      "deep_space_capillary_microgravity_cea": {
+        "farm_demand_hours_per_week": "5",
+        "farm_task_unit_count": 2,
+        "regime_id": "deep_space_capillary_microgravity_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "5",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0"
+          }
+        },
+        "site_ids": [
+          "deep-space-ship"
+        ]
+      },
+      "terrestrial_open_air_rural_florida": {
+        "farm_demand_hours_per_week": "39",
+        "farm_task_unit_count": 9,
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "25",
+            "farm_automation_fraction": "0.641026",
+            "farm_automation_pct": "64.1026",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "14",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0"
+          }
+        },
+        "site_ids": [
+          "earth-surface-rural-florida"
+        ]
+      },
+      "terrestrial_planetary_enclosed_cea": {
+        "farm_demand_hours_per_week": "72",
+        "farm_task_unit_count": 12,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "72",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "72",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "72",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "72",
+            "farm_demand_hours": "72",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "60.680007",
+            "farm_automation_fraction": "0.842778",
+            "farm_automation_pct": "84.2778",
+            "farm_crew_absorption_fraction": "0.842778",
+            "farm_crew_absorption_pct": "84.2778",
+            "farm_crew_hours": "11.319993",
+            "farm_crew_hours_freed_vs_baseline": "60.680007",
+            "farm_demand_hours": "72",
+            "farm_unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "72",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "72",
+            "farm_demand_hours": "72",
+            "farm_unallocated_hours": "0"
+          }
+        },
+        "site_ids": [
+          "earth-subsurface",
+          "moon-subsurface",
+          "mars-subsurface",
+          "earth-underwater",
+          "orbital-station",
+          "sky-island"
+        ]
+      }
+    },
+    "by_site": [
+      {
+        "farm_demand_hours_per_week": "18",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "18",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "59.198568",
+            "site_crew_hours": "61",
+            "site_total_demand_hours": "120.198568"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "98.698568",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "120.198568"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "98.698568",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "120.198568"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "98.698568",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "120.198568"
+          }
+        },
+        "site_id": "earth-subsurface"
+      },
+      {
+        "farm_demand_hours_per_week": "18",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "18",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "34.986927",
+            "site_crew_hours": "56.5",
+            "site_total_demand_hours": "91.486927"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "70.986927",
+            "site_crew_hours": "20.5",
+            "site_total_demand_hours": "91.486927"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "12.205003",
+            "farm_automation_fraction": "0.678056",
+            "farm_automation_pct": "67.8056",
+            "farm_crew_absorption_fraction": "0.678056",
+            "farm_crew_absorption_pct": "67.8056",
+            "farm_crew_hours": "5.794997",
+            "farm_crew_hours_freed_vs_baseline": "12.205003",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "65.19193",
+            "site_crew_hours": "26.294997",
+            "site_total_demand_hours": "91.486927"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "70.986927",
+            "site_crew_hours": "20.5",
+            "site_total_demand_hours": "91.486927"
+          }
+        },
+        "site_id": "moon-subsurface"
+      },
+      {
+        "farm_demand_hours_per_week": "18",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "18",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "38.299548",
+            "site_crew_hours": "57",
+            "site_total_demand_hours": "95.299548"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "74.299548",
+            "site_crew_hours": "21",
+            "site_total_demand_hours": "95.299548"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "15.475004",
+            "farm_automation_fraction": "0.859722",
+            "farm_automation_pct": "85.9722",
+            "farm_crew_absorption_fraction": "0.859722",
+            "farm_crew_absorption_pct": "85.9722",
+            "farm_crew_hours": "2.524996",
+            "farm_crew_hours_freed_vs_baseline": "15.475004",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "71.774552",
+            "site_crew_hours": "23.524996",
+            "site_total_demand_hours": "95.299548"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "18",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "18",
+            "farm_demand_hours": "18",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "74.299548",
+            "site_crew_hours": "21",
+            "site_total_demand_hours": "95.299548"
+          }
+        },
+        "site_id": "mars-subsurface"
+      },
+      {
+        "farm_demand_hours_per_week": "9",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "9",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "9",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "34.2512",
+            "site_crew_hours": "47.5",
+            "site_total_demand_hours": "81.7512"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "9",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "9",
+            "farm_demand_hours": "9",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "61.2512",
+            "site_crew_hours": "20.5",
+            "site_total_demand_hours": "81.7512"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "9",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "9",
+            "farm_demand_hours": "9",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "61.2512",
+            "site_crew_hours": "20.5",
+            "site_total_demand_hours": "81.7512"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "9",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "9",
+            "farm_demand_hours": "9",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "61.2512",
+            "site_crew_hours": "20.5",
+            "site_total_demand_hours": "81.7512"
+          }
+        },
+        "site_id": "earth-underwater"
+      },
+      {
+        "farm_demand_hours_per_week": "4.5",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "4.5",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "38.314275",
+            "site_crew_hours": "43.5",
+            "site_total_demand_hours": "81.814275"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "4.5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "4.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "60.814275",
+            "site_crew_hours": "21",
+            "site_total_demand_hours": "81.814275"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "1.5",
+            "farm_automation_fraction": "0.333333",
+            "farm_automation_pct": "33.3333",
+            "farm_crew_absorption_fraction": "0.333333",
+            "farm_crew_absorption_pct": "33.3333",
+            "farm_crew_hours": "3",
+            "farm_crew_hours_freed_vs_baseline": "1.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "45.314275",
+            "site_crew_hours": "36.5",
+            "site_total_demand_hours": "81.814275"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "4.5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "4.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "60.814275",
+            "site_crew_hours": "21",
+            "site_total_demand_hours": "81.814275"
+          }
+        },
+        "site_id": "orbital-station"
+      },
+      {
+        "farm_demand_hours_per_week": "0",
+        "farm_task_unit_count": 0,
+        "regime_id": "uncrewed_no_farm_module",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "0",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "4",
+            "site_crew_hours": "0",
+            "site_total_demand_hours": "4"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "0",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "4",
+            "site_crew_hours": "0",
+            "site_total_demand_hours": "4"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "0",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "4",
+            "site_crew_hours": "0",
+            "site_total_demand_hours": "4"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "0",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "4",
+            "site_crew_hours": "0",
+            "site_total_demand_hours": "4"
+          }
+        },
+        "site_id": "satellite-platform"
+      },
+      {
+        "farm_demand_hours_per_week": "4.5",
+        "farm_task_unit_count": 2,
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "4.5",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "47.632218",
+            "site_crew_hours": "47.5",
+            "site_total_demand_hours": "95.132218"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "4.5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "4.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "73.632218",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "95.132218"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "4.5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "4.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "73.632218",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "95.132218"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "4.5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "4.5",
+            "farm_demand_hours": "4.5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "73.632218",
+            "site_crew_hours": "21.5",
+            "site_total_demand_hours": "95.132218"
+          }
+        },
+        "site_id": "sky-island"
+      },
+      {
+        "farm_demand_hours_per_week": "39",
+        "farm_task_unit_count": 9,
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "25",
+            "farm_automation_fraction": "0.641026",
+            "farm_automation_pct": "64.1026",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "14",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "61.769618",
+            "site_crew_hours": "28",
+            "site_total_demand_hours": "89.769618"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "79.269618",
+            "site_crew_hours": "10.5",
+            "site_total_demand_hours": "89.769618"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "79.269618",
+            "site_crew_hours": "10.5",
+            "site_total_demand_hours": "89.769618"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "39",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "14",
+            "farm_demand_hours": "39",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "79.269618",
+            "site_crew_hours": "10.5",
+            "site_total_demand_hours": "89.769618"
+          }
+        },
+        "site_id": "earth-surface-rural-florida"
+      },
+      {
+        "farm_demand_hours_per_week": "5",
+        "farm_task_unit_count": 2,
+        "regime_id": "deep_space_capillary_microgravity_cea",
+        "scenarios": {
+          "baseline_r0": {
+            "farm_automated_hours": "0",
+            "farm_automation_fraction": "0",
+            "farm_automation_pct": "0",
+            "farm_crew_absorption_fraction": "0",
+            "farm_crew_absorption_pct": "0",
+            "farm_crew_hours": "5",
+            "farm_crew_hours_freed_vs_baseline": "0",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "29.2",
+            "site_crew_hours": "29.5",
+            "site_total_demand_hours": "58.7"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "44.2",
+            "site_crew_hours": "14.5",
+            "site_total_demand_hours": "58.7"
+          },
+          "post_cap_inc_same_fleet": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "44.2",
+            "site_crew_hours": "14.5",
+            "site_total_demand_hours": "58.7"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "farm_automated_hours": "5",
+            "farm_automation_fraction": "1",
+            "farm_automation_pct": "100",
+            "farm_crew_absorption_fraction": "1",
+            "farm_crew_absorption_pct": "100",
+            "farm_crew_hours": "0",
+            "farm_crew_hours_freed_vs_baseline": "5",
+            "farm_demand_hours": "5",
+            "farm_unallocated_hours": "0",
+            "site_automated_hours": "44.2",
+            "site_crew_hours": "14.5",
+            "site_total_demand_hours": "58.7"
+          }
+        },
+        "site_id": "deep-space-ship"
+      }
+    ],
+    "extraction_method": "exact_per_task_csv_aggregation_no_pigeonhole_bounds",
+    "farm_csv_rows_extracted_total": 92,
+    "farm_task_unit_count_per_scenario": 23,
+    "per_task_trajectories": [
+      {
+        "demand_hours_per_week": "6",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "6",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "12",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "12",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "6",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-moon-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "6",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "moon-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "12",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-moon-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "12",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "6.205003",
+                "performer_class": "humanoid"
+              },
+              {
+                "capability_id": "habitat-resource-sandbox:crew-moon-subsurface",
+                "hours_per_week": "5.794997",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew",
+              "humanoid"
+            ],
+            "automated_hours": "6.205003",
+            "crew_hours": "5.794997",
+            "crew_hours_freed_vs_baseline": "6.205003",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "moon-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "6",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-mars-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "6",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "mars-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "12",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-mars-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "12",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "9.475004",
+                "performer_class": "humanoid"
+              },
+              {
+                "capability_id": "habitat-resource-sandbox:crew-mars-subsurface",
+                "hours_per_week": "2.524996",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew",
+              "humanoid"
+            ],
+            "automated_hours": "9.475004",
+            "crew_hours": "2.524996",
+            "crew_hours_freed_vs_baseline": "9.475004",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+                "hours_per_week": "12",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "12",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "12",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "mars-subsurface",
+        "task_id": "rural-florida-agriculture:cea-full-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "3",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-underwater",
+                "hours_per_week": "3",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "3",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-underwater",
+        "task_id": "rural-florida-agriculture:cea-compact-half-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "6",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-underwater",
+                "hours_per_week": "6",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "6",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-underwater",
+                "hours_per_week": "6",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "6",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "6",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-underwater",
+        "task_id": "rural-florida-agriculture:cea-compact-half-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "1.5",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-orbital-station",
+                "hours_per_week": "1.5",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "1.5",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-orbital-station",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-orbital-station",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-orbital-station",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "orbital-station",
+        "task_id": "rural-florida-agriculture:cea-compact-quarter-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "3",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-orbital-station",
+                "hours_per_week": "3",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "3",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-orbital-station",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-orbital-station",
+                "hours_per_week": "3",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "3",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-orbital-station",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "orbital-station",
+        "task_id": "rural-florida-agriculture:cea-compact-quarter-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "1.5",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-sky-island",
+                "hours_per_week": "1.5",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "1.5",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "1.5",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "1.5",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "1.5",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "sky-island",
+        "task_id": "rural-florida-agriculture:cea-compact-quarter-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "3",
+        "regime_id": "terrestrial_planetary_enclosed_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-sky-island",
+                "hours_per_week": "3",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "3",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-sky-island",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "sky-island",
+        "task_id": "rural-florida-agriculture:cea-compact-quarter-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "material_transport",
+          "trenching"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-fencing-post-holes",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "lifting_heavy",
+          "material_transport"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-hurricane-prep-debris-clearance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-surface-rural-florida",
+                "hours_per_week": "4",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "4",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "4",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "4",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "4",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "4",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "4",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "4",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-irrigation-line-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "3",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "trenching"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "3",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "3",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "3",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "3",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-irrigation-trenching",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "earthmoving_bulk"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-palmetto-scrub-clearing",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "10",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-earth-surface-rural-florida",
+                "hours_per_week": "10",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "10",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "10",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "10",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "10",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "10",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "10",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "10",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-earth-surface-rural-florida",
+                "hours_per_week": "10",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "10",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "10",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-planting-harvesting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "grading"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-raised-bed-shaping",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "4",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "earthmoving_bulk",
+          "grading"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "open-construction-equipment:ctl01-construction-equipment",
+                "hours_per_week": "4",
+                "performer_class": "construction_equipment"
+              }
+            ],
+            "assigned_performer_classes": [
+              "construction_equipment"
+            ],
+            "automated_hours": "4",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-retention-pond-ditch-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "2",
+        "regime_id": "terrestrial_open_air_rural_florida",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "crop_scouting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "follow-me-drone-agent:drone-earth-surface-rural-florida",
+                "hours_per_week": "2",
+                "performer_class": "drone"
+              }
+            ],
+            "assigned_performer_classes": [
+              "drone"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "follow-me-drone-agent:drone-earth-surface-rural-florida",
+                "hours_per_week": "2",
+                "performer_class": "drone"
+              }
+            ],
+            "assigned_performer_classes": [
+              "drone"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "follow-me-drone-agent:drone-earth-surface-rural-florida",
+                "hours_per_week": "2",
+                "performer_class": "drone"
+              }
+            ],
+            "assigned_performer_classes": [
+              "drone"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "follow-me-drone-agent:drone-earth-surface-rural-florida",
+                "hours_per_week": "2",
+                "performer_class": "drone"
+              }
+            ],
+            "assigned_performer_classes": [
+              "drone"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "earth-surface-rural-florida",
+        "task_id": "rural-florida-agriculture:parcel-weekly-crop-scouting",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "2",
+        "regime_id": "deep_space_capillary_microgravity_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "irrigation_maintenance",
+          "liquid_handling"
+        ],
+        "safety_class": "S2_human_in_loop",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-deep-space-ship",
+                "hours_per_week": "2",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "2",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "2",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "2",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "2",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "2",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "2",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "2",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "2",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "deep-space-ship",
+        "task_id": "rural-florida-agriculture:deep-space-capillary-hydroponics-irrigation-maintenance",
+        "zone_id": "farm"
+      },
+      {
+        "demand_hours_per_week": "3",
+        "regime_id": "deep_space_capillary_microgravity_cea",
+        "repo": "rural-florida-agriculture",
+        "required_skills": [
+          "planting_harvesting"
+        ],
+        "safety_class": "S1_supervised_low_risk",
+        "scenarios": {
+          "baseline_r0": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "habitat-resource-sandbox:crew-deep-space-ship",
+                "hours_per_week": "3",
+                "performer_class": "crew"
+              }
+            ],
+            "assigned_performer_classes": [
+              "crew"
+            ],
+            "automated_hours": "0",
+            "crew_hours": "3",
+            "crew_hours_freed_vs_baseline": "0",
+            "performer_class_shifted_vs_baseline": false,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_full_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_same_fleet": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          },
+          "post_cap_inc_targeted_fleet_relief": {
+            "assigned_capabilities": [
+              {
+                "capability_id": "humanoid-robotics:humanoid-deep-space-ship",
+                "hours_per_week": "3",
+                "performer_class": "humanoid"
+              }
+            ],
+            "assigned_performer_classes": [
+              "humanoid"
+            ],
+            "automated_hours": "3",
+            "crew_hours": "0",
+            "crew_hours_freed_vs_baseline": "3",
+            "performer_class_shifted_vs_baseline": true,
+            "unallocated_hours": "0"
+          }
+        },
+        "site_id": "deep-space-ship",
+        "task_id": "rural-florida-agriculture:deep-space-capillary-hydroponics-planting-harvesting",
+        "zone_id": "farm"
+      }
+    ],
+    "portfolio_scenarios": {
+      "baseline_r0": {
+        "farm_automated_hours_per_week": "25",
+        "farm_automation_fraction": "0.215517",
+        "farm_automation_pct": "21.5517",
+        "farm_crew_absorption_fraction": "0",
+        "farm_crew_absorption_pct": "0",
+        "farm_crew_hours_freed_vs_baseline": "0",
+        "farm_crew_hours_per_week": "91",
+        "farm_demand_hours_per_week": "116",
+        "farm_hours_by_performer_class": {
+          "construction_equipment": "23",
+          "crew": "91",
+          "drone": "2",
+          "fabrication_bay": "0",
+          "humanoid": "0",
+          "software_agent": "0"
+        },
+        "farm_hours_by_safety_class": {
+          "S0_software_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          },
+          "S1_supervised_low_risk": {
+            "automated_hours": "6",
+            "crew_hours": "65",
+            "demand_hours": "71"
+          },
+          "S2_human_in_loop": {
+            "automated_hours": "19",
+            "crew_hours": "26",
+            "demand_hours": "45"
+          },
+          "S3_crew_judgement_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          }
+        },
+        "farm_share_of_portfolio_crew_fraction": "0.245614",
+        "farm_share_of_portfolio_crew_pct": "24.5614",
+        "farm_share_of_portfolio_demand_fraction": "0.161526",
+        "farm_share_of_portfolio_demand_pct": "16.1526",
+        "farm_task_unit_count": 23,
+        "farm_unallocated_hours_per_week": "0",
+        "portfolio_automated_hours_per_week": "347.652354",
+        "portfolio_crew_hours_per_week": "370.5",
+        "portfolio_total_demand_hours_per_week": "718.152354",
+        "portfolio_unallocated_hours_per_week": "0",
+        "scenario_name": "baseline_r0"
+      },
+      "post_cap_inc_full_fleet_relief": {
+        "farm_automated_hours_per_week": "116",
+        "farm_automation_fraction": "1",
+        "farm_automation_pct": "100",
+        "farm_crew_absorption_fraction": "1",
+        "farm_crew_absorption_pct": "100",
+        "farm_crew_hours_freed_vs_baseline": "91",
+        "farm_crew_hours_per_week": "0",
+        "farm_demand_hours_per_week": "116",
+        "farm_hours_by_performer_class": {
+          "construction_equipment": "23",
+          "crew": "0",
+          "drone": "2",
+          "fabrication_bay": "0",
+          "humanoid": "91",
+          "software_agent": "0"
+        },
+        "farm_hours_by_safety_class": {
+          "S0_software_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          },
+          "S1_supervised_low_risk": {
+            "automated_hours": "71",
+            "crew_hours": "0",
+            "demand_hours": "71"
+          },
+          "S2_human_in_loop": {
+            "automated_hours": "45",
+            "crew_hours": "0",
+            "demand_hours": "45"
+          },
+          "S3_crew_judgement_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          }
+        },
+        "farm_share_of_portfolio_crew_fraction": "0",
+        "farm_share_of_portfolio_crew_pct": "0",
+        "farm_share_of_portfolio_demand_fraction": "0.161526",
+        "farm_share_of_portfolio_demand_pct": "16.1526",
+        "farm_task_unit_count": 23,
+        "farm_unallocated_hours_per_week": "0",
+        "portfolio_automated_hours_per_week": "567.152354",
+        "portfolio_crew_hours_per_week": "151",
+        "portfolio_total_demand_hours_per_week": "718.152354",
+        "portfolio_unallocated_hours_per_week": "0",
+        "scenario_name": "post_cap_inc_full_fleet_relief"
+      },
+      "post_cap_inc_same_fleet": {
+        "farm_automated_hours_per_week": "104.680007",
+        "farm_automation_fraction": "0.902414",
+        "farm_automation_pct": "90.2414",
+        "farm_crew_absorption_fraction": "0.875604",
+        "farm_crew_absorption_pct": "87.5604",
+        "farm_crew_hours_freed_vs_baseline": "79.680007",
+        "farm_crew_hours_per_week": "11.319993",
+        "farm_demand_hours_per_week": "116",
+        "farm_hours_by_performer_class": {
+          "construction_equipment": "23",
+          "crew": "11.319993",
+          "drone": "2",
+          "fabrication_bay": "0",
+          "humanoid": "79.680007",
+          "software_agent": "0"
+        },
+        "farm_hours_by_safety_class": {
+          "S0_software_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          },
+          "S1_supervised_low_risk": {
+            "automated_hours": "59.680007",
+            "crew_hours": "11.319993",
+            "demand_hours": "71"
+          },
+          "S2_human_in_loop": {
+            "automated_hours": "45",
+            "crew_hours": "0",
+            "demand_hours": "45"
+          },
+          "S3_crew_judgement_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          }
+        },
+        "farm_share_of_portfolio_crew_fraction": "0.064752",
+        "farm_share_of_portfolio_crew_pct": "6.4752",
+        "farm_share_of_portfolio_demand_fraction": "0.161526",
+        "farm_share_of_portfolio_demand_pct": "16.1526",
+        "farm_task_unit_count": 23,
+        "farm_unallocated_hours_per_week": "0",
+        "portfolio_automated_hours_per_week": "543.332361",
+        "portfolio_crew_hours_per_week": "174.819993",
+        "portfolio_total_demand_hours_per_week": "718.152354",
+        "portfolio_unallocated_hours_per_week": "0",
+        "scenario_name": "post_cap_inc_same_fleet"
+      },
+      "post_cap_inc_targeted_fleet_relief": {
+        "farm_automated_hours_per_week": "116",
+        "farm_automation_fraction": "1",
+        "farm_automation_pct": "100",
+        "farm_crew_absorption_fraction": "1",
+        "farm_crew_absorption_pct": "100",
+        "farm_crew_hours_freed_vs_baseline": "91",
+        "farm_crew_hours_per_week": "0",
+        "farm_demand_hours_per_week": "116",
+        "farm_hours_by_performer_class": {
+          "construction_equipment": "23",
+          "crew": "0",
+          "drone": "2",
+          "fabrication_bay": "0",
+          "humanoid": "91",
+          "software_agent": "0"
+        },
+        "farm_hours_by_safety_class": {
+          "S0_software_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          },
+          "S1_supervised_low_risk": {
+            "automated_hours": "71",
+            "crew_hours": "0",
+            "demand_hours": "71"
+          },
+          "S2_human_in_loop": {
+            "automated_hours": "45",
+            "crew_hours": "0",
+            "demand_hours": "45"
+          },
+          "S3_crew_judgement_only": {
+            "automated_hours": "0",
+            "crew_hours": "0",
+            "demand_hours": "0"
+          }
+        },
+        "farm_share_of_portfolio_crew_fraction": "0",
+        "farm_share_of_portfolio_crew_pct": "0",
+        "farm_share_of_portfolio_demand_fraction": "0.161526",
+        "farm_share_of_portfolio_demand_pct": "16.1526",
+        "farm_task_unit_count": 23,
+        "farm_unallocated_hours_per_week": "0",
+        "portfolio_automated_hours_per_week": "567.152354",
+        "portfolio_crew_hours_per_week": "151",
+        "portfolio_total_demand_hours_per_week": "718.152354",
+        "portfolio_unallocated_hours_per_week": "0",
+        "scenario_name": "post_cap_inc_targeted_fleet_relief"
+      }
+    },
+    "same_fleet_exact_farm_overflow": {
+      "all_irrigation_tasks_absorbed_in_same_fleet": true,
+      "overflow_by_site": {
+        "mars-subsurface": "2.524996",
+        "moon-subsurface": "5.794997",
+        "orbital-station": "3"
+      },
+      "overflow_site_count": 3,
+      "overflow_task_count": 3,
+      "overflow_tasks": [
+        {
+          "assigned_capabilities": [
+            {
+              "capability_id": "humanoid-robotics:humanoid-moon-subsurface",
+              "hours_per_week": "6.205003",
+              "performer_class": "humanoid"
+            },
+            {
+              "capability_id": "habitat-resource-sandbox:crew-moon-subsurface",
+              "hours_per_week": "5.794997",
+              "performer_class": "crew"
+            }
+          ],
+          "assigned_performer_classes": [
+            "crew",
+            "humanoid"
+          ],
+          "automated_hours": "6.205003",
+          "crew_hours_freed_vs_baseline": "6.205003",
+          "crew_overflow_hours": "5.794997",
+          "demand_hours": "12",
+          "regime_id": "terrestrial_planetary_enclosed_cea",
+          "required_skills": [
+            "planting_harvesting"
+          ],
+          "safety_class": "S1_supervised_low_risk",
+          "site_id": "moon-subsurface",
+          "task_id": "rural-florida-agriculture:cea-full-planting-harvesting"
+        },
+        {
+          "assigned_capabilities": [
+            {
+              "capability_id": "humanoid-robotics:humanoid-mars-subsurface",
+              "hours_per_week": "9.475004",
+              "performer_class": "humanoid"
+            },
+            {
+              "capability_id": "habitat-resource-sandbox:crew-mars-subsurface",
+              "hours_per_week": "2.524996",
+              "performer_class": "crew"
+            }
+          ],
+          "assigned_performer_classes": [
+            "crew",
+            "humanoid"
+          ],
+          "automated_hours": "9.475004",
+          "crew_hours_freed_vs_baseline": "9.475004",
+          "crew_overflow_hours": "2.524996",
+          "demand_hours": "12",
+          "regime_id": "terrestrial_planetary_enclosed_cea",
+          "required_skills": [
+            "planting_harvesting"
+          ],
+          "safety_class": "S1_supervised_low_risk",
+          "site_id": "mars-subsurface",
+          "task_id": "rural-florida-agriculture:cea-full-planting-harvesting"
+        },
+        {
+          "assigned_capabilities": [
+            {
+              "capability_id": "habitat-resource-sandbox:crew-orbital-station",
+              "hours_per_week": "3",
+              "performer_class": "crew"
+            }
+          ],
+          "assigned_performer_classes": [
+            "crew"
+          ],
+          "automated_hours": "0",
+          "crew_hours_freed_vs_baseline": "0",
+          "crew_overflow_hours": "3",
+          "demand_hours": "3",
+          "regime_id": "terrestrial_planetary_enclosed_cea",
+          "required_skills": [
+            "planting_harvesting"
+          ],
+          "safety_class": "S1_supervised_low_risk",
+          "site_id": "orbital-station",
+          "task_id": "rural-florida-agriculture:cea-compact-quarter-planting-harvesting"
+        }
+      ],
+      "total_overflow_hours_per_week": "11.319993"
+    },
+    "scenario_order": [
+      "baseline_r0",
+      "post_cap_inc_same_fleet",
+      "post_cap_inc_targeted_fleet_relief",
+      "post_cap_inc_full_fleet_relief"
+    ],
+    "scenario_row_count_per_scenario": 270,
+    "source_csv": "examples/settlement-005/allocation/counterfactual-task-assignments.csv",
+    "targeted_vs_full_fleet_relief_farm_proof": {
+      "additional_farm_crew_freed_by_full_vs_targeted_hours": "0",
+      "both_achieve_100_pct_farm_absorption": true,
+      "deep_space_targeted_pocket_pal_allocated_savings_kwh_per_week": "9",
+      "deep_space_targeted_pocket_pal_capacity_savings_kwh_per_week": "42",
+      "florida_targeted_pocket_pal_allocated_savings_kwh_per_week": "34.5",
+      "florida_targeted_pocket_pal_capacity_savings_kwh_per_week": "84",
+      "full_farm_automated_hours_per_week": "116",
+      "full_farm_crew_absorption_pct": "100",
+      "full_farm_crew_freed_hours_per_week": "91",
+      "full_farm_crew_hours_per_week": "0",
+      "portfolio_pocket_pal_allocated_savings_kwh_per_week": "96",
+      "portfolio_pocket_pal_capacity_savings_kwh_per_week": "378",
+      "targeted_farm_automated_hours_per_week": "116",
+      "targeted_farm_crew_absorption_pct": "100",
+      "targeted_farm_crew_freed_hours_per_week": "91",
+      "targeted_farm_crew_hours_per_week": "0",
+      "targeted_relief_sites": [
+        "moon-subsurface",
+        "mars-subsurface",
+        "orbital-station"
+      ]
+    },
+    "total_csv_rows_parsed": 1080
+  },
+  "gates": [
+    "Owner review and approval of synthetic settlement-005 Phase 4.3 water, thermal, nutrient, and exact farm automation absorption ledger pending (AI-assisted personal hobby and learning prototype; R0 simulation-only).",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true, constructionAuthorized=false, physical_operation_authorized=false).",
+    "Sustainability remains not_assessed across all 9 settlement-005 sites and farm fixtures; agronomic_ready=false.",
+    "Florida nutrient inventory deficit alert (metadata-only): Nutrient salt B stock (9 kg) is below declared reserve (12 kg, -3 kg deficit, BELOW_RESERVE) in config/florida-elevated-humid-storm.json; no mixing, dosing, or agronomic recipe is recommended (nutrient_dosing_recommendation_allowed=false).",
+    "Florida storm water-power coupling gap: during a 4h 15:00-19:00 convective storm outage, pump-skid critical power shed creates 7.85 L (baseline) / 14.756522 L (wet) / 3.556757 L (dry-4h) water shortfalls, worsening by +0.467049 / +0.348316 / +0.549507 L if bioprinting-workbench runs continuously 24h instead of midday deferrable [09:00, 14:00].",
+    "deep-space-ship comparative_transit_ledger boundary: physical_flight_ready=false, habitability_assessed=false; frozen deep-space-ship-ledgers-v2.json remains unmodified; canonical ledger numbering strictly verified (Ledger 1=deep_space_radiator_sink, Ledger 2=zero_local_isru_collection, Ledger 3=tanked_propellant_and_consumable_resupply_mass, Ledger 4=microgravity_fluid_and_ventilation_separation, Ledger 5=radiation_shielding_and_dose_budget). Augmented +L4 14-repo heat load (18.367228 kW) still exceeds 50 m^2 radiator capacity at 50 K (53.926833 m^2 req, -1.337461 kW margin) and 200 K (69.630994 m^2 req, -5.178254 kW margin); nominal 75% H2O reserve (258.116556 d) remains O2-limited at 238.095238 d.",
+    "Counterfactual CAP-INC farm absorption is strictly simulation-only (R0, physical_operation_authorized=false, sterile_fluid_path=false): exact per-task CSV extraction proves 11.319993 h/wk same_fleet overflow (moon-subsurface 5.794997 + mars-subsurface 2.524996 + orbital-station 3) and 100% (91/91 h/wk) farm crew absorption under BOTH post_cap_inc_targeted_fleet_relief and post_cap_inc_full_fleet_relief."
+  ],
+  "gates_status": "BG-001..015 UNRESOLVED",
+  "generated_by": "PYTHONPATH=src python3 -B -m floridafarm emit-water-thermal-nutrient-ledger --out examples/settlement-005/water-thermal-nutrient-ledger.json",
+  "habitability_assessed": false,
+  "horizon": "week",
+  "nutrient_dosing_recommendation_allowed": false,
+  "physical_flight_ready": false,
+  "physical_operation_authorized": false,
+  "provenance": {
+    "active_contributing_repo_count": 14,
+    "frozen_upstream_references": {
+      "allocation_json": {
+        "bytes": 1468270,
+        "hub_commit": "77cce813e8e77cc1556fadc1c169bbdbab8464cf",
+        "note": "Read-only Phase 3 hub artifact; all required per-task counterfactual rows and energy/thermal/deep-space overlay fields are vendored locally in counterfactual-task-assignments.csv and energy-thermal-overlay.csv.",
+        "path": "examples/settlement-005/allocation/allocation.json",
+        "repo": "habitat-resource-sandbox",
+        "sha256": "9fb0aadcd290c60f155ef4da096dcb9b797b63fb6bf743c3ead6e6d26f18d178",
+        "vendored_locally": false
+      },
+      "deep_space_ship_ledgers_v2": {
+        "bytes": 49884,
+        "canonical_ledger_index": {
+          "ledger_1": "deep_space_radiator_sink",
+          "ledger_2": "zero_local_isru_collection",
+          "ledger_3": "tanked_propellant_and_consumable_resupply_mass",
+          "ledger_4": "microgravity_fluid_and_ventilation_separation",
+          "ledger_5": "radiation_shielding_and_dose_budget"
+        },
+        "modified": false,
+        "path": "examples/settlement-004/deep-space-ship-ledgers-v2.json",
+        "repo": "habitat-resource-sandbox",
+        "sha256": "a454387f3a9640b0a123eab80d4943db8b4a233a339245838b4953b2645945d9"
+      }
+    },
+    "hub_commit": "77cce813",
+    "hub_commit_full": "77cce813e8e77cc1556fadc1c169bbdbab8464cf",
+    "hub_repo": "habitat-resource-sandbox",
+    "inputs": {
+      "compound_microgrid_stress": {
+        "bytes": 149502,
+        "path": "examples/settlement-005/compound-microgrid-stress.json",
+        "schema": "floridafarm-compound-microgrid-stress/1",
+        "sha256": "d69176e38d130ba19ab471aab9ef6f7d63071cc8c20578ebcc9793aca774a20e"
+      },
+      "counterfactual_task_assignments_csv": {
+        "bytes": 300163,
+        "path": "examples/settlement-005/allocation/counterfactual-task-assignments.csv",
+        "sha256": "99fa4e219ee1f55dc247cfd14bce75d4d26db9f8589adf05a33bd4f29666e1f1",
+        "vendored_from_commit": "77cce813e8e77cc1556fadc1c169bbdbab8464cf",
+        "vendored_from_repo": "habitat-resource-sandbox"
+      },
+      "energy_thermal_overlay_csv": {
+        "bytes": 4311,
+        "path": "examples/settlement-005/allocation/energy-thermal-overlay.csv",
+        "sha256": "ddea3d440b0652ba734f93030590a1f3311d415f5f1f3940abb4d1ea7c190df3",
+        "vendored_from_commit": "77cce813e8e77cc1556fadc1c169bbdbab8464cf",
+        "vendored_from_repo": "habitat-resource-sandbox"
+      },
+      "farm_operations_tasks": {
+        "bytes": 16226,
+        "path": "examples/settlement-003/farm-operations-tasks.json",
+        "schema": "synthetic-farm-operations-tasks/1",
+        "sha256": "3d9b6ab6e8be44a99de552fd6c87ce22aa9fc5c05b51da4e26e9010bb0c0075e"
+      },
+      "indoor_storm_fixture": {
+        "bytes": 5702,
+        "path": "config/florida-elevated-humid-storm.json",
+        "sha256": "f618d06f130c80cc2fb6ac6c2b030e44db43638f13c6240e56da19a1f73508ee",
+        "version": "2026-11-29-florida-elevated-humid-storm-v2"
+      },
+      "operations_contribution": {
+        "bytes": 16976,
+        "path": "examples/settlement-005/operations-contribution.json",
+        "schema": "operations-contribution/3",
+        "sha256": "032c50116d76e069f15b0a974bb35e1a61264dfd68e00207175c9df17e409e35"
+      },
+      "scenario": {
+        "bytes": 15581,
+        "path": "examples/settlement-005/scenario.json",
+        "schema": "settlement-operations-scenario/3",
+        "sha256": "0be359efe13d7fd471f9e825d8a384507638dda0080895e984ff94ad61611217"
+      },
+      "settlement_002_contribution": {
+        "bytes": 48515,
+        "path": "examples/settlement-002/contribution.json",
+        "schema": "settlement-contribution/2",
+        "sha256": "7f71409d6db8920073b971e4c7e652752be8c549a8bb0a2af99762bd6bf13d08"
+      }
+    },
+    "offline_vendored_inputs_only": true,
+    "retired_settlement_004_repo_count": 6,
+    "retired_settlement_004_repos": [
+      "open-perfusion-rig",
+      "organoid-oxygen-lab",
+      "organoid-phenotyping",
+      "regen-benchmark-kit",
+      "senescence-module-score",
+      "senolytic-likeness-screen"
+    ]
+  },
+  "readiness": "R0",
+  "regimes": {
+    "deep_space_capillary_microgravity_cea": {
+      "frozen_ledgers_source": {
+        "bytes": 49884,
+        "canonical_ledger_index": {
+          "ledger_1": "deep_space_radiator_sink",
+          "ledger_2": "zero_local_isru_collection",
+          "ledger_3": "tanked_propellant_and_consumable_resupply_mass",
+          "ledger_4": "microgravity_fluid_and_ventilation_separation",
+          "ledger_5": "radiation_shielding_and_dose_budget"
+        },
+        "coupled_ledgers": [
+          "ledger_1:deep_space_radiator_sink",
+          "ledger_2:zero_local_isru_collection",
+          "ledger_4:microgravity_fluid_and_ventilation_separation"
+        ],
+        "modified": false,
+        "non_coupled_reference_ledgers": [
+          "ledger_3:tanked_propellant_and_consumable_resupply_mass",
+          "ledger_5:radiation_shielding_and_dose_budget"
+        ],
+        "path": "examples/settlement-004/deep-space-ship-ledgers-v2.json",
+        "repo": "habitat-resource-sandbox",
+        "sha256": "a454387f3a9640b0a123eab80d4943db8b4a233a339245838b4953b2645945d9"
+      },
+      "habitability_assessed": false,
+      "label": "Deep-space transit microgravity porous-tube capillary hydroponics (deep-space-ship)",
+      "ledger_1_deep_space_radiator_sink": {
+        "category": "thermal",
+        "crew_metabolic_heat_kw": "2.4",
+        "crop_thermal_attribution_14_repo": {
+          "compact_cea_farm_electrical_kwh_per_day": "196.4",
+          "compact_cea_farm_thermal_equiv_kw": "8.183333",
+          "farm_share_of_primary_heat_fraction": "0.532758",
+          "farm_share_of_primary_heat_pct": "53.2758",
+          "ledger_4_crop_variable_distillation_kw": "0.209812",
+          "ledger_4_hydroponic_delivery_kw": "0.12111",
+          "total_crop_attributable_thermal_kw": "8.514256",
+          "total_crop_share_of_augmented_heat_fraction": "0.463557",
+          "total_crop_share_of_augmented_heat_pct": "46.3557"
+        },
+        "electrical_reference_kwh_per_day": {
+          "active_14_repo": "311.047819",
+          "delta": "-6.98875",
+          "frozen_v2_20_repo": "318.036569",
+          "pruned_retired_demand": "6.98875",
+          "pruned_retired_repos": [
+            "organoid-oxygen-lab",
+            "organoid-phenotyping"
+          ]
+        },
+        "emissivity": "0.85",
+        "formula": "Q = emissivity * sigma * A * (T_r^4 - T_sink^4); A_req = Q_load / (emissivity * sigma * (T_r^4 - T_sink^4))",
+        "heat_loads_kw": {
+          "augmented_delta_14_vs_20_repo": "-0.293794",
+          "augmented_with_l4_active_14_repo": "18.367228",
+          "augmented_with_l4_frozen_v2_20_repo": "18.661022",
+          "primary_delta_14_vs_20_repo": "-0.291198",
+          "primary_without_l4_active_14_repo": "15.360326",
+          "primary_without_l4_frozen_v2_20_repo": "15.651524"
+        },
+        "ledger_id": "deep_space_radiator_sink",
+        "ledger_number": 1,
+        "nominal_radiator_area_m2": "50",
+        "pocket_pal_targeted_vs_full_thermal_overlay": {
+          "allocated_kwh_per_week": {
+            "baseline_r0": "15",
+            "post_cap_inc_full_fleet_relief": "45",
+            "post_cap_inc_same_fleet": "36",
+            "post_cap_inc_targeted_fleet_relief": "36"
+          },
+          "capacity_kwh_per_week": {
+            "baseline_r0": "42",
+            "post_cap_inc_full_fleet_relief": "84",
+            "post_cap_inc_same_fleet": "42",
+            "post_cap_inc_targeted_fleet_relief": "42"
+          },
+          "targeted_relief_adds_zero_pocket_pal_units": true,
+          "targeted_relief_extra_transit_thermal_load_w": "0",
+          "targeted_vs_full_allocated_savings_kwh_per_week": "9",
+          "targeted_vs_full_capacity_savings_kwh_per_week": "42"
+        },
+        "radiator_temperature_k": "290",
+        "residents": 24,
+        "sink_temperature_sensitivity": [
+          {
+            "augmented_with_l4_overhead": {
+              "active_14_repo_nominal_margin_kw": "-1.337461",
+              "active_14_repo_required_area_m2": "53.926833",
+              "active_14_repo_sufficient_at_50m2": false,
+              "delta_nominal_margin_kw": "0.293794",
+              "delta_required_area_m2": "-0.862589",
+              "frozen_v2_20_repo_nominal_margin_kw": "-1.631255",
+              "frozen_v2_20_repo_required_area_m2": "54.789422"
+            },
+            "case_id": "deep_space_cruise_nominal",
+            "net_radiative_flux_w_per_m2": "340.595349",
+            "nominal_50m2_rejected_kw": "17.029767",
+            "note": "Primary declared deep-space cruise effective sink accounting for finite structural view factor and hull backloading.",
+            "primary_without_l4": {
+              "active_14_repo_nominal_margin_kw": "1.669442",
+              "active_14_repo_required_area_m2": "45.09846",
+              "active_14_repo_sufficient_at_50m2": true,
+              "delta_nominal_margin_kw": "0.291198",
+              "delta_required_area_m2": "-0.854967",
+              "frozen_v2_20_repo_nominal_margin_kw": "1.378244",
+              "frozen_v2_20_repo_required_area_m2": "45.953428"
+            },
+            "sink_temperature_k": "50"
+          },
+          {
+            "augmented_with_l4_overhead": {
+              "active_14_repo_nominal_margin_kw": "-5.178254",
+              "active_14_repo_required_area_m2": "69.630994",
+              "active_14_repo_sufficient_at_50m2": false,
+              "delta_nominal_margin_kw": "0.293794",
+              "delta_required_area_m2": "-1.113786",
+              "frozen_v2_20_repo_nominal_margin_kw": "-5.472048",
+              "frozen_v2_20_repo_required_area_m2": "70.74478"
+            },
+            "case_id": "sunlit_near_planet_conservative",
+            "net_radiative_flux_w_per_m2": "263.779496",
+            "nominal_50m2_rejected_kw": "13.188975",
+            "note": "Sunlit near-planet conservative thermal-environment sink (albedo + planetary IR exposure).",
+            "primary_without_l4": {
+              "active_14_repo_nominal_margin_kw": "-2.171351",
+              "active_14_repo_required_area_m2": "58.23169",
+              "active_14_repo_sufficient_at_50m2": false,
+              "delta_nominal_margin_kw": "0.291198",
+              "delta_required_area_m2": "-1.103944",
+              "frozen_v2_20_repo_nominal_margin_kw": "-2.462549",
+              "frozen_v2_20_repo_required_area_m2": "59.335634"
+            },
+            "sink_temperature_k": "200"
+          },
+          {
+            "augmented_with_l4_overhead": {
+              "active_14_repo_nominal_margin_kw": "-9.317899",
+              "active_14_repo_required_area_m2": "101.483921",
+              "active_14_repo_sufficient_at_50m2": false,
+              "delta_nominal_margin_kw": "0.293794",
+              "delta_required_area_m2": "-1.623291",
+              "frozen_v2_20_repo_nominal_margin_kw": "-9.611693",
+              "frozen_v2_20_repo_required_area_m2": "103.107213"
+            },
+            "case_id": "warm_planetary_high_beta_stress",
+            "net_radiative_flux_w_per_m2": "180.986585",
+            "nominal_50m2_rejected_kw": "9.049329",
+            "note": "Near-planet / high-beta thermal-environment stress case illustrating T^4 rejection-flux compression.",
+            "primary_without_l4": {
+              "active_14_repo_nominal_margin_kw": "-6.310997",
+              "active_14_repo_required_area_m2": "84.869968",
+              "active_14_repo_sufficient_at_50m2": false,
+              "delta_nominal_margin_kw": "0.291198",
+              "delta_required_area_m2": "-1.608948",
+              "frozen_v2_20_repo_nominal_margin_kw": "-6.602194",
+              "frozen_v2_20_repo_required_area_m2": "86.478916"
+            },
+            "sink_temperature_k": "240"
+          }
+        ],
+        "status": "declared_assumption",
+        "stefan_boltzmann_sigma_exact_str": "5.670374419e-8"
+      },
+      "ledger_2_zero_local_isru_collection": {
+        "category": "resource_supply",
+        "crew_o2_demand_kg_per_day": "20.16",
+        "declared_tanked_o2_reserve_kg": "2400",
+        "declared_tanked_water_reserve_l": "12000",
+        "ledger_id": "zero_local_isru_collection",
+        "ledger_number": 2,
+        "local_o2_kg_per_hour": "0",
+        "local_regolith_kg_per_hour": "0",
+        "local_water_l_per_hour": "0",
+        "nominal_partial_closure_summary": {
+          "limiting_consumable": "oxygen",
+          "note": "At nominal 75% H2O / 50% O2 partial closure under Ledger 2 (zero_local_isru_collection), 14-repo tanked water reserve rises from 257.397911 to 258.116556 days (+0.718645 d), while transit endurance remains O2-limited at 238.095238 days.",
+          "o2_net_drawdown_kg_per_day": "10.08",
+          "o2_recovery_fraction": "0.5",
+          "o2_reserve_days": "238.095238",
+          "transit_endurance_bound_days": "238.095238",
+          "water_recovery_fraction": "0.75",
+          "water_reserve_days_14_repo": "258.116556",
+          "water_reserve_days_20_repo": "257.397911",
+          "water_reserve_delta_days": "0.718645"
+        },
+        "status": "declared_assumption",
+        "water_reserve_sensitivity": [
+          {
+            "active_14_repo_net_drawdown_l_per_day": "185.9625",
+            "active_14_repo_reserve_days": "64.529139",
+            "case_id": "zero_recovery_conservative",
+            "delta_reserve_days": "0.179661",
+            "frozen_v2_20_repo_net_drawdown_l_per_day": "186.4817",
+            "frozen_v2_20_repo_reserve_days": "64.349478",
+            "recovery_fraction": "0"
+          },
+          {
+            "active_14_repo_net_drawdown_l_per_day": "111.5775",
+            "active_14_repo_reserve_days": "107.548565",
+            "case_id": "orbital_fixture_40pct_recovery",
+            "delta_reserve_days": "0.299435",
+            "frozen_v2_20_repo_net_drawdown_l_per_day": "111.88902",
+            "frozen_v2_20_repo_reserve_days": "107.24913",
+            "recovery_fraction": "0.4"
+          },
+          {
+            "active_14_repo_net_drawdown_l_per_day": "46.490625",
+            "active_14_repo_reserve_days": "258.116556",
+            "case_id": "subsurface_fixture_75pct_recovery",
+            "delta_reserve_days": "0.718645",
+            "frozen_v2_20_repo_net_drawdown_l_per_day": "46.620425",
+            "frozen_v2_20_repo_reserve_days": "257.397911",
+            "recovery_fraction": "0.75"
+          },
+          {
+            "active_14_repo_net_drawdown_l_per_day": "18.59625",
+            "active_14_repo_reserve_days": "645.291389",
+            "case_id": "high_closure_90pct_sensitivity",
+            "delta_reserve_days": "1.796612",
+            "frozen_v2_20_repo_net_drawdown_l_per_day": "18.64817",
+            "frozen_v2_20_repo_reserve_days": "643.494777",
+            "recovery_fraction": "0.9"
+          }
+        ],
+        "water_throughput_l_per_day": {
+          "active_14_repo_biolab_aqueous_return": "0",
+          "active_14_repo_total": "185.9625",
+          "crop_hydroponic_makeup": "41.9625",
+          "crop_share_14_repo_fraction": "0.22565",
+          "crop_share_14_repo_pct": "22.565033",
+          "crop_share_14_repo_pct_4dp_display": "22.5650%",
+          "crop_share_20_repo_fraction": "0.225022",
+          "crop_share_20_repo_pct": "22.502208",
+          "crop_share_20_repo_pct_4dp_display": "22.5022%",
+          "delta_14_vs_20_repo": "-0.5192",
+          "frozen_v2_20_repo_biolab_aqueous_return": "0.5192",
+          "frozen_v2_20_repo_total": "186.4817",
+          "habitat_condensate_and_wastewater": "144",
+          "pruned_retired_water_repos": [
+            "organoid-oxygen-lab"
+          ]
+        },
+        "zero_local_isru": true
+      },
+      "ledger_4_microgravity_fluid_and_ventilation_separation": {
+        "capillary_hydroponics": {
+          "control_and_membrane_degasser_power_w": "120",
+          "delivery_mechanism": "porous_tube_capillary_negative_matric_pressure",
+          "hydraulic_pumping_power_w": "1.110119",
+          "hydroponic_delivery_energy_kwh_per_day": "2.906643",
+          "hydroponic_delivery_power_kw": "0.12111",
+          "hydroponic_delivery_power_kw_display": "0.121110 kW",
+          "matric_suction_max_kpa": "3",
+          "matric_suction_min_kpa": "0.5",
+          "matric_suction_nominal_kpa": "1.5",
+          "net_crop_water_makeup_l_per_day": "41.9625",
+          "porous_tube_bubble_point_kpa": "15",
+          "recirculation_flow_l_per_day": "839.25",
+          "recirculation_flow_l_per_hour": "34.96875",
+          "recirculation_multiplier": "20"
+        },
+        "category": "eclss_fluid_mechanics",
+        "combined_ledger_4_overhead": {
+          "active_14_repo_kw": "3.006903",
+          "active_14_repo_kwh_per_day": "72.165663",
+          "delta_14_vs_20_repo_kw": "-0.002596",
+          "delta_14_vs_20_repo_kwh_per_day": "-0.062304",
+          "frozen_v2_20_repo_kw": "3.009499",
+          "frozen_v2_20_repo_kwh_per_day": "72.227967"
+        },
+        "forced_cabin_ventilation": {
+          "energy_kwh_per_day": "40.94352",
+          "nominal_ach": "8",
+          "power_kw": "1.70598"
+        },
+        "ledger_id": "microgravity_fluid_and_ventilation_separation",
+        "ledger_number": 4,
+        "natural_convection_buoyancy_g": "0",
+        "rotary_two_phase_separator": {
+          "active_14_repo_energy_kwh_per_day": "28.3155",
+          "active_14_repo_power_kw": "1.179812",
+          "active_14_repo_throughput_l_per_day": "185.9625",
+          "centrifugal_distillation_specific_kwh_per_l": "0.12",
+          "crop_variable_distillation_energy_kwh_per_day": "5.0355",
+          "crop_variable_distillation_power_kw": "0.209812",
+          "delta_14_vs_20_repo_energy_kwh_per_day": "-0.062304",
+          "delta_14_vs_20_repo_power_kw": "-0.002596",
+          "frozen_v2_20_repo_energy_kwh_per_day": "28.377804",
+          "frozen_v2_20_repo_power_kw": "1.182408",
+          "frozen_v2_20_repo_throughput_l_per_day": "186.4817",
+          "slurper_continuous_base_kw": "0.25"
+        },
+        "status": "declared_assumption"
+      },
+      "nutrient_supply_note": "Under Ledger 2 (zero_local_isru_collection) and Ledger 3 (tanked_propellant_and_consumable_resupply_mass), all hydroponic mineral nutrient salts must be launched and resupplied from Earth; per-salt flight mass and biofilm-fouling mitigation remain not_assessed (nutrient_dosing_recommendation_allowed=false).",
+      "physical_flight_ready": false,
+      "regime_id": "deep_space_capillary_microgravity_cea",
+      "site_ids": [
+        "deep-space-ship"
+      ],
+      "tier": "comparative_transit_ledger"
+    },
+    "terrestrial_open_air_rural_florida": {
+      "label": "Terrestrial open-air subtropical parcel & elevated grow-hall campus (earth-surface-rural-florida)",
+      "nutrient_inventory_audit": {
+        "deficit_alert_active": true,
+        "deficit_alert_count": 1,
+        "deficit_alert_items": [
+          "Nutrient salt B (synthetic inventory label)"
+        ],
+        "item_count": 2,
+        "items": [
+          {
+            "deficit_alert": false,
+            "deficit_to_reserve": "0",
+            "name": "Nutrient salt A (synthetic inventory label)",
+            "provenance": "synthetic record FL-INV-A-001; no supplier receipt, assay or measured stock",
+            "reserve_amount": "12",
+            "reserve_status": "AT_OR_ABOVE_RESERVE",
+            "source_label": "inventory metadata only; no mixing, dosing or use recommendation",
+            "stock_amount": "30",
+            "stock_minus_reserve": "18",
+            "unit": "kg"
+          },
+          {
+            "deficit_alert": true,
+            "deficit_to_reserve": "3",
+            "name": "Nutrient salt B (synthetic inventory label)",
+            "provenance": "synthetic record FL-INV-B-002; no supplier receipt, assay or measured stock",
+            "reserve_amount": "12",
+            "reserve_status": "BELOW_RESERVE",
+            "source_label": "inventory metadata only; no mixing, dosing or use recommendation",
+            "stock_amount": "9",
+            "stock_minus_reserve": "-3",
+            "unit": "kg"
+          }
+        ],
+        "metadata_only_no_dosing_recipe": true,
+        "note": "Synthetic stock-vs-reserve metadata only (no supplier assay, mixing, or crop dosing recommendation). Nutrient salt A (30 kg >= 12 kg reserve) is AT_OR_ABOVE_RESERVE (+18 kg margin); Nutrient salt B (9 kg < 12 kg reserve) triggers a BELOW_RESERVE DEFICIT ALERT (-3 kg shortfall).",
+        "source_fixture": "config/florida-elevated-humid-storm.json"
+      },
+      "regime_id": "terrestrial_open_air_rural_florida",
+      "seasonal_parcel_hours": {
+        "annual_weighted_conservation_matches_baseline": true,
+        "baseline_hours_per_week": "39",
+        "dry_season_hours_per_week": "41",
+        "dry_season_months": 8,
+        "source_ref": "examples/settlement-003/farm-operations-tasks.json",
+        "wet_season_hours_per_week": "35",
+        "wet_season_months": 4
+      },
+      "site_ids": [
+        "earth-surface-rural-florida"
+      ],
+      "thermal_and_microgrid_coupling": {
+        "bioprinting_continuous_24h_4h_storm_critical_shed_penalty_kwh": "0.783591",
+        "compound_microgrid_stress_sha256": "d69176e38d130ba19ab471aab9ef6f7d63071cc8c20578ebcc9793aca774a20e",
+        "compound_midday_base_kwh_per_day": "31.351548",
+        "compound_midday_plus1_pocket_pal_kwh_per_day": "43.351548",
+        "curtailed_solar_kwh_per_day": {
+          "baseline": "170.2",
+          "dry_season": "217.4",
+          "wet_season": "78"
+        },
+        "dehumidification_kw_by_season": {
+          "baseline": "15",
+          "dry_season": "13.5",
+          "wet_season": "18"
+        },
+        "oce_workshop_reference_kwh_per_day": "5.65",
+        "pocket_pal_charging": {
+          "allocated_kwh_per_week": {
+            "baseline_r0": "10.5",
+            "post_cap_inc_full_fleet_relief": "69.5",
+            "post_cap_inc_same_fleet": "35",
+            "post_cap_inc_targeted_fleet_relief": "35"
+          },
+          "capacity_kwh_per_week": {
+            "baseline_r0": "56",
+            "post_cap_inc_full_fleet_relief": "140",
+            "post_cap_inc_same_fleet": "56",
+            "post_cap_inc_targeted_fleet_relief": "56"
+          },
+          "targeted_vs_full_allocated_savings_kwh_per_week": "34.5",
+          "targeted_vs_full_capacity_savings_kwh_per_week": "84"
+        },
+        "solar_available_kwh_per_day": {
+          "baseline": "444",
+          "dry_season": "488.4",
+          "wet_season": "355.2"
+        },
+        "source_ref": "examples/settlement-005/compound-microgrid-stress.json",
+        "status": "declared_assumption",
+        "targeted_relief_adds_zero_pocket_pal_units": true,
+        "thermal_control_mode": "elevated_humid_dehumidification_and_convective_cooling",
+        "wet_season_curtailed_headroom_base_kwh_per_day": "46.648452",
+        "wet_season_curtailed_headroom_plus1_kwh_per_day": "34.648452",
+        "wet_season_curtailed_share_base_pct": "40.1943",
+        "wet_season_curtailed_share_plus1_pct": "55.5789"
+      },
+      "tier": "terrestrial_field_site",
+      "water_model": {
+        "compound_microgrid_storm_water_comparison": {
+          "baseline_4h_storm": {
+            "bio_continuous_24h_incremental_shortfall_l": "0.467049",
+            "bio_continuous_24h_shortfall_l": "8.317049",
+            "midday_deferrable_incremental_shortfall_l": "0",
+            "plus1_bio_continuous_24h_shortfall_l": "8.317049",
+            "plus1_midday_deferrable_incremental_shortfall_l": "0",
+            "uncoupled_and_midday_deferrable_shortfall_l": "7.85"
+          },
+          "dry_4h_storm_1500_1900": {
+            "bio_continuous_24h_incremental_shortfall_l": "0.549507",
+            "bio_continuous_24h_shortfall_l": "4.106263",
+            "midday_deferrable_incremental_shortfall_l": "0",
+            "plus1_bio_continuous_24h_shortfall_l": "4.106263",
+            "plus1_midday_deferrable_incremental_shortfall_l": "0",
+            "uncoupled_and_midday_deferrable_shortfall_l": "3.556757"
+          },
+          "wet_season_4h_storm": {
+            "bio_continuous_24h_incremental_shortfall_l": "0.348316",
+            "bio_continuous_24h_shortfall_l": "15.104838",
+            "midday_deferrable_incremental_shortfall_l": "0",
+            "plus1_bio_continuous_24h_shortfall_l": "15.104838",
+            "plus1_midday_deferrable_incremental_shortfall_l": "0",
+            "uncoupled_and_midday_deferrable_shortfall_l": "14.756522"
+          }
+        },
+        "coupling_model": "same-interval-recovery-service-fraction/1",
+        "daily_requested_withdrawal_l": "576",
+        "daily_scheduled_makeup_l": "150",
+        "daily_scheduled_recovery_l": "432",
+        "initial_stock_l": "40",
+        "nominal_makeup_l_per_hour": "6",
+        "post_storm_recovery_makeup_l_per_hour": "12",
+        "pump_skid_recovery_l_per_hour": "18",
+        "recovery_power_load": "continuous: pump skid (synthetic load)",
+        "recovery_power_load_kw": "4",
+        "reserve_l": "40",
+        "seasonal_and_outage_water_profiles": {
+          "baseline": {
+            "below_reserve_intervals": 9,
+            "curtailed_solar_kwh": "170.2",
+            "dehumidification_kw": "15",
+            "delivered_recovery_l": "408.15",
+            "final_stock_l": "30",
+            "final_stock_minus_reserve_l": "-10",
+            "initial_stock_l": "40",
+            "minimum_end_stock_l": "0",
+            "outage_hours": 4,
+            "power_coupled_recovery_loss_l": "23.85",
+            "power_coupled_water_shortfall_l": "7.85",
+            "profile_id": "baseline",
+            "requested_withdrawal_l": "576",
+            "scheduled_makeup_l": "150",
+            "scheduled_recovery_l": "432",
+            "served_withdrawal_l": "568.15",
+            "solar_available_kwh": "444",
+            "solar_scale": "1",
+            "uncoupled_critical_load_shed_kwh": "26.5"
+          },
+          "dry_2h_contingency_1500_1700": {
+            "below_reserve_intervals": 7,
+            "curtailed_solar_kwh": "217.4",
+            "dehumidification_kw": "13.5",
+            "delivered_recovery_l": "432",
+            "final_stock_l": "46",
+            "final_stock_minus_reserve_l": "6",
+            "initial_stock_l": "40",
+            "minimum_end_stock_l": "16",
+            "outage_hours": 2,
+            "power_coupled_recovery_loss_l": "0",
+            "power_coupled_water_shortfall_l": "0",
+            "profile_id": "dry_2h_contingency_1500_1700",
+            "requested_withdrawal_l": "576",
+            "scheduled_makeup_l": "150",
+            "scheduled_recovery_l": "432",
+            "served_withdrawal_l": "576",
+            "solar_available_kwh": "488.4",
+            "solar_scale": "1.1",
+            "uncoupled_critical_load_shed_kwh": "0"
+          },
+          "dry_4h_storm_1500_1900": {
+            "below_reserve_intervals": 9,
+            "curtailed_solar_kwh": "217.4",
+            "dehumidification_kw": "13.5",
+            "delivered_recovery_l": "412.443243",
+            "final_stock_l": "30",
+            "final_stock_minus_reserve_l": "-10",
+            "initial_stock_l": "40",
+            "minimum_end_stock_l": "0",
+            "outage_hours": 4,
+            "power_coupled_recovery_loss_l": "19.556757",
+            "power_coupled_water_shortfall_l": "3.556757",
+            "profile_id": "dry_4h_storm_1500_1900",
+            "requested_withdrawal_l": "576",
+            "scheduled_makeup_l": "150",
+            "scheduled_recovery_l": "432",
+            "served_withdrawal_l": "572.443243",
+            "solar_available_kwh": "488.4",
+            "solar_scale": "1.1",
+            "uncoupled_critical_load_shed_kwh": "20.1"
+          },
+          "dry_season_nominal": {
+            "below_reserve_intervals": 7,
+            "curtailed_solar_kwh": "217.4",
+            "dehumidification_kw": "13.5",
+            "delivered_recovery_l": "432",
+            "final_stock_l": "46",
+            "final_stock_minus_reserve_l": "6",
+            "initial_stock_l": "40",
+            "minimum_end_stock_l": "16",
+            "outage_hours": 0,
+            "power_coupled_recovery_loss_l": "0",
+            "power_coupled_water_shortfall_l": "0",
+            "profile_id": "dry_season_nominal",
+            "requested_withdrawal_l": "576",
+            "scheduled_makeup_l": "150",
+            "scheduled_recovery_l": "432",
+            "served_withdrawal_l": "576",
+            "solar_available_kwh": "488.4",
+            "solar_scale": "1.1",
+            "uncoupled_critical_load_shed_kwh": "0"
+          },
+          "wet_season": {
+            "below_reserve_intervals": 9,
+            "curtailed_solar_kwh": "78",
+            "dehumidification_kw": "18",
+            "delivered_recovery_l": "401.243478",
+            "final_stock_l": "30",
+            "final_stock_minus_reserve_l": "-10",
+            "initial_stock_l": "40",
+            "minimum_end_stock_l": "0",
+            "outage_hours": 4,
+            "power_coupled_recovery_loss_l": "30.756522",
+            "power_coupled_water_shortfall_l": "14.756522",
+            "profile_id": "wet_season",
+            "requested_withdrawal_l": "576",
+            "scheduled_makeup_l": "150",
+            "scheduled_recovery_l": "432",
+            "served_withdrawal_l": "561.243478",
+            "solar_available_kwh": "355.2",
+            "solar_scale": "0.8",
+            "uncoupled_critical_load_shed_kwh": "39.3"
+          }
+        },
+        "source_fixture": "config/florida-elevated-humid-storm.json",
+        "status": "declared_assumption",
+        "storm_outage_makeup_l_per_hour": "0",
+        "tank_capacity_l": "1200",
+        "withdrawal_l_per_hour": "24"
+      }
+    },
+    "terrestrial_planetary_enclosed_cea": {
+      "label": "Six enclosed controlled-environment agriculture (CEA) habitats across 3 scale tiers",
+      "nutrient_coupling_note": "All 6 enclosed CEA habitats require closed-loop hydroponic nutrient-salt supply, EC/pH monitoring, and biofilm/purge control; per-site chemical salt mass balances remain not_assessed (no dosing recipes claimed; Florida FL-INV-B-002 illustrates reserve-threshold alerting structure only).",
+      "range_summary": {
+        "farm_continuous_thermal_equiv_max_kw": "33.830556",
+        "farm_continuous_thermal_equiv_min_kw": "8.183333",
+        "farm_led_electricity_max_kwh_per_day": "811.933333",
+        "farm_led_electricity_min_kwh_per_day": "196.4",
+        "farm_share_of_adjusted_14_repo_elec_demand_max_pct": "83.1556",
+        "farm_share_of_adjusted_14_repo_elec_demand_min_pct": "63.1414",
+        "incompatible_site_envelopes_note": "Per-site electrical, water, thermal, and food figures belong to independent habitat envelopes and are never combined into a single shared physical bus.",
+        "reference_food_max_kcal_per_day": "12263.293151",
+        "reference_food_min_kcal_per_day": "2854.323288",
+        "water_makeup_max_l_per_day": "167.85",
+        "water_makeup_min_l_per_day": "41.9625"
+      },
+      "regime_id": "terrestrial_planetary_enclosed_cea",
+      "site_count": 6,
+      "site_ids": [
+        "earth-subsurface",
+        "moon-subsurface",
+        "mars-subsurface",
+        "earth-underwater",
+        "orbital-station",
+        "sky-island"
+      ],
+      "sites": [
+        {
+          "applicability": "applicable",
+          "cea_scale_factor": "1",
+          "cea_scale_tier": "full_4_zones_1.0x",
+          "cea_zone_count": 4,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "976.402514",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-832.402514",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.831556",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "83.1556",
+            "oce_workshop_ref_kwh_per_day": "14.030952",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "49.5",
+                "post_cap_inc_full_fleet_relief": "135.5",
+                "post_cap_inc_same_fleet": "101",
+                "post_cap_inc_targeted_fleet_relief": "101"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "107.400006",
+                "post_cap_inc_full_fleet_relief": "191.400006",
+                "post_cap_inc_same_fleet": "107.400006",
+                "post_cap_inc_targeted_fleet_relief": "107.400006"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "34.5",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "84"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "12.2475",
+            "settlement_002_elec_demand_kwh_per_day": "988.650014",
+            "settlement_002_elec_net_kwh_per_day": "-844.650014",
+            "settlement_002_elec_supply_kwh_per_day": "144"
+          },
+          "farm_continuous_thermal_equiv_kw": "33.830556",
+          "farm_led_and_cea_electricity_kwh_per_day": "811.933333",
+          "floor_area_m2": "620",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "12263.293151",
+          "site_id": "earth-subsurface",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "15.103818",
+          "synthetic_kcal_per_l_makeup": "73.061026",
+          "tier": "priority_integrated",
+          "water_makeup_l_per_day": "167.85"
+        },
+        {
+          "applicability": "applicable",
+          "cea_scale_factor": "1",
+          "cea_scale_tier": "full_4_zones_1.0x",
+          "cea_zone_count": 4,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "948.390716",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-828.390716",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.828351",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "82.8351",
+            "oce_workshop_ref_kwh_per_day": "18.01119",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "22",
+                "post_cap_inc_full_fleet_relief": "94",
+                "post_cap_inc_same_fleet": "82.410006",
+                "post_cap_inc_targeted_fleet_relief": "94"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "82.410006",
+                "post_cap_inc_full_fleet_relief": "166.410006",
+                "post_cap_inc_same_fleet": "82.410006",
+                "post_cap_inc_targeted_fleet_relief": "166.410006"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "0",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "0"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "6.98875",
+            "settlement_002_elec_demand_kwh_per_day": "955.379466",
+            "settlement_002_elec_net_kwh_per_day": "-835.379466",
+            "settlement_002_elec_supply_kwh_per_day": "120"
+          },
+          "farm_continuous_thermal_equiv_kw": "32.733333",
+          "farm_led_and_cea_electricity_kwh_per_day": "785.6",
+          "floor_area_m2": "320",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "11417.293151",
+          "site_id": "moon-subsurface",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "14.533214",
+          "synthetic_kcal_per_l_makeup": "68.020811",
+          "tier": "priority_integrated",
+          "water_makeup_l_per_day": "167.85"
+        },
+        {
+          "applicability": "applicable",
+          "cea_scale_factor": "1",
+          "cea_scale_tier": "full_4_zones_1.0x",
+          "cea_zone_count": 4,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "948.217892",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-828.217892",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.828502",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "82.8502",
+            "oce_workshop_ref_kwh_per_day": "16.468571",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "22",
+                "post_cap_inc_full_fleet_relief": "100",
+                "post_cap_inc_same_fleet": "88.950008",
+                "post_cap_inc_targeted_fleet_relief": "100"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "88.950008",
+                "post_cap_inc_full_fleet_relief": "172.950008",
+                "post_cap_inc_same_fleet": "88.950008",
+                "post_cap_inc_targeted_fleet_relief": "172.950008"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "0",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "0"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "6.98875",
+            "settlement_002_elec_demand_kwh_per_day": "955.206642",
+            "settlement_002_elec_net_kwh_per_day": "-835.206642",
+            "settlement_002_elec_supply_kwh_per_day": "120"
+          },
+          "farm_continuous_thermal_equiv_kw": "32.733333",
+          "farm_led_and_cea_electricity_kwh_per_day": "785.6",
+          "floor_area_m2": "320",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "11417.293151",
+          "site_id": "mars-subsurface",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "14.533214",
+          "synthetic_kcal_per_l_makeup": "68.020811",
+          "tier": "priority_integrated",
+          "water_makeup_l_per_day": "167.85"
+        },
+        {
+          "applicability": "limited_envelope",
+          "cea_scale_factor": "0.5",
+          "cea_scale_tier": "compact_2_zones_0.5x",
+          "cea_zone_count": 2,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "610.279036",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-478.279036",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.64364",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "64.364",
+            "oce_workshop_ref_kwh_per_day": "4.9",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "28",
+                "post_cap_inc_full_fleet_relief": "82",
+                "post_cap_inc_same_fleet": "76",
+                "post_cap_inc_targeted_fleet_relief": "76"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "84",
+                "post_cap_inc_full_fleet_relief": "168",
+                "post_cap_inc_same_fleet": "84",
+                "post_cap_inc_targeted_fleet_relief": "84"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "6",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "84"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "6.98875",
+            "settlement_002_elec_demand_kwh_per_day": "617.267786",
+            "settlement_002_elec_net_kwh_per_day": "-485.267786",
+            "settlement_002_elec_supply_kwh_per_day": "132"
+          },
+          "farm_continuous_thermal_equiv_kw": "16.366667",
+          "farm_led_and_cea_electricity_kwh_per_day": "392.8",
+          "floor_area_m2": "120",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "5708.646575",
+          "site_id": "earth-underwater",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "14.533214",
+          "synthetic_kcal_per_l_makeup": "68.020811",
+          "tier": "comparative_exploration",
+          "water_makeup_l_per_day": "83.925"
+        },
+        {
+          "applicability": "limited_envelope",
+          "cea_scale_factor": "0.25",
+          "cea_scale_tier": "compact_1_zone_0.25x",
+          "cea_zone_count": 1,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "311.047819",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-207.047819",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.631414",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "63.1414",
+            "oce_workshop_ref_kwh_per_day": "3.675",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "28",
+                "post_cap_inc_full_fleet_relief": "73",
+                "post_cap_inc_same_fleet": "42",
+                "post_cap_inc_targeted_fleet_relief": "73"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "42",
+                "post_cap_inc_full_fleet_relief": "84",
+                "post_cap_inc_same_fleet": "42",
+                "post_cap_inc_targeted_fleet_relief": "84"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "0",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "0"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "6.98875",
+            "settlement_002_elec_demand_kwh_per_day": "318.036569",
+            "settlement_002_elec_net_kwh_per_day": "-214.036569",
+            "settlement_002_elec_supply_kwh_per_day": "104"
+          },
+          "farm_continuous_thermal_equiv_kw": "8.183333",
+          "farm_led_and_cea_electricity_kwh_per_day": "196.4",
+          "floor_area_m2": "60",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "2854.323288",
+          "site_id": "orbital-station",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "14.533214",
+          "synthetic_kcal_per_l_makeup": "68.020811",
+          "tier": "comparative_exploration",
+          "water_makeup_l_per_day": "41.9625"
+        },
+        {
+          "applicability": "limited_envelope",
+          "cea_scale_factor": "0.25",
+          "cea_scale_tier": "compact_1_zone_0.25x",
+          "cea_zone_count": 1,
+          "energy_thermal_overlay": {
+            "adjusted_14_repo_elec_demand_kwh_per_day": "293.264401",
+            "adjusted_14_repo_elec_net_kwh_per_day": "-233.264401",
+            "farm_share_of_adjusted_14_repo_elec_demand_fraction": "0.669703",
+            "farm_share_of_adjusted_14_repo_elec_demand_pct": "66.9703",
+            "oce_workshop_ref_kwh_per_day": "3.92",
+            "overlay_note": "Frozen settlement-002 electrical ledger with pruned organoid-oxygen-lab and organoid-phenotyping demand isolated read-only.",
+            "pocket_pal_charging": {
+              "allocated_kwh_per_week": {
+                "baseline_r0": "34",
+                "post_cap_inc_full_fleet_relief": "86",
+                "post_cap_inc_same_fleet": "74",
+                "post_cap_inc_targeted_fleet_relief": "74"
+              },
+              "capacity_kwh_per_week": {
+                "baseline_r0": "84",
+                "post_cap_inc_full_fleet_relief": "168",
+                "post_cap_inc_same_fleet": "84",
+                "post_cap_inc_targeted_fleet_relief": "84"
+              },
+              "targeted_vs_full_allocated_savings_kwh_per_week": "12",
+              "targeted_vs_full_capacity_savings_kwh_per_week": "84"
+            },
+            "pruned_retired_elec_demand_kwh_per_day": "6.98875",
+            "settlement_002_elec_demand_kwh_per_day": "300.253151",
+            "settlement_002_elec_net_kwh_per_day": "-240.253151",
+            "settlement_002_elec_supply_kwh_per_day": "60"
+          },
+          "farm_continuous_thermal_equiv_kw": "8.183333",
+          "farm_led_and_cea_electricity_kwh_per_day": "196.4",
+          "floor_area_m2": "60",
+          "nutrient_loop_status": "not_assessed",
+          "reference_food_kcal_per_day": "2854.323288",
+          "site_id": "sky-island",
+          "source_refs": [
+            "examples/settlement-002/contribution.json",
+            "examples/settlement-005/allocation/energy-thermal-overlay.csv"
+          ],
+          "synthetic_kcal_per_kwh": "14.533214",
+          "synthetic_kcal_per_l_makeup": "68.020811",
+          "tier": "comparative_exploration",
+          "water_makeup_l_per_day": "41.9625"
+        }
+      ]
+    },
+    "uncrewed_reference_site": {
+      "farm_demand_hours_per_week": "0",
+      "farm_electricity_kwh_per_day": "0",
+      "farm_task_unit_count": 0,
+      "note": "Uncrewed platform hosts no agricultural module; carried explicitly so all 9 sites reconcile identically.",
+      "pruned_retired_elec_demand_kwh_per_day": "0",
+      "reference_food_kcal_per_day": "0",
+      "regime_id": "uncrewed_no_farm_module",
+      "site_adjusted_14_repo_elec_demand_kwh_per_day": "50.24",
+      "site_id": "satellite-platform",
+      "tier": "comparative_exploration",
+      "water_makeup_l_per_day": "0"
+    }
+  },
+  "repo": "rural-florida-agriculture",
+  "scenario_id": "settlement-005",
+  "scenario_sha256": "0be359efe13d7fd471f9e825d8a384507638dda0080895e984ff94ad61611217",
+  "schema": "floridafarm-water-thermal-nutrient-ledger/1",
+  "simulation_only": true,
+  "sterile_fluid_path": false,
+  "sustainability": "not_assessed",
+  "synthetic": true,
+  "zone_id": "farm"
+}
