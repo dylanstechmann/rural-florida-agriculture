@@ -22,6 +22,12 @@ control: `substitutes_for_environmental_control: false`.
 - `base-editing-evidence` repository, `examples/coverage-audit/report.json`
   (schema `baseevidence-coverage-audit/1`): a descriptive catalog-coverage
   snapshot that includes the plant addendum binding and correction linkage.
+- Companion general hub [`base-editing-hub`](https://github.com/dylanstechmann/base-editing-hub)
+  (interactive reference: https://dylanstechmann.github.io/base-editing-hub/,
+  guide: [`applications/crops-and-habitats.md`](https://github.com/dylanstechmann/base-editing-hub/blob/main/applications/crops-and-habitats.md)):
+  carries the same link-only separation (`substitutes_for_environmental_control: false`)
+  and general crop-editing reference summaries without importing or altering any
+  `floridafarm` environmental-control model.
 
 Citation identifiers (PMIDs and DOIs) for these cards live in the sibling
 repository's addendum and receipts; this page deliberately repeats only the
